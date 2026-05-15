@@ -10,6 +10,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     
     <script>
         tailwind.config = {
@@ -118,9 +122,13 @@
                 <div class="flex space-x-1 sm:space-x-4 bg-slate-800 p-1 rounded-lg">
                     <button onclick="switchTab('home')" id="tab-home" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium bg-primary text-white transition-colors"><i class="fa-solid fa-list mr-1"></i> <span class="hidden sm:inline">รายการ</span></button>
                     <button onclick="switchTab('flashcard')" id="tab-flashcard" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white transition-colors"><i class="fa-solid fa-layer-group mr-1"></i> <span class="hidden sm:inline">แฟลชการ์ด</span></button>
-
                     <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white transition-colors"><i class="fa-solid fa-clipboard-question mr-1"></i> <span class="hidden sm:inline">ทดสอบ</span></button>
                 </div>
+                <!-- Auth Button -->
+                <button onclick="handleAuth()" id="auth-btn" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs px-3 py-1.5 rounded-lg transition-colors">
+                    <img id="auth-avatar" src="" class="w-5 h-5 rounded-full hidden">
+                    <span id="auth-label"><i class="fa-brands fa-google mr-1"></i>Sign In</span>
+                </button>
             </div>
         </div>
     </nav>
@@ -2737,11 +2745,28 @@
         let quizStartTime = null;
 
         // ==========================================
+        // FIREBASE SETUP
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBGavEect2BDdju_HOOA8VdfGfnJDrppUU",
+            authDomain: "econ-vocab-a041b.firebaseapp.com",
+            projectId: "econ-vocab-a041b",
+            storageBucket: "econ-vocab-a041b.firebasestorage.app",
+            messagingSenderId: "404283493290",
+            appId: "1:404283493290:web:84b6f500df2f294289f9d3"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        let currentUser = null;
+        let isSyncing = false;
+
+        // ==========================================
         // LOCAL STORAGE
         // ==========================================
         const STORAGE_KEY = 'econ_vocab_words_v2';
 
-        function loadWords() {
+        function loadWordsLocal() {
             const stored = localStorage.getItem(STORAGE_KEY);
             if (stored) {
                 words = JSON.parse(stored);
@@ -2749,14 +2774,70 @@
             if (words.length === 0) {
                 seedBaseData();
             }
-            words.sort((a, b) => b.createdAt - a.createdAt);
-            document.getElementById('listLoading').classList.add('hidden');
-            document.getElementById('wordListContainer').classList.remove('hidden');
-            renderWordList();
+        }
+
+        function saveWordsLocal() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+        }
+
+        // ==========================================
+        // FIREBASE SYNC
+        // ==========================================
+        function getUserDocRef() {
+            if (!currentUser) return null;
+            return db.collection('users').doc(currentUser.uid);
+        }
+
+        async function saveWordsCloud() {
+            const ref = getUserDocRef();
+            if (!ref || isSyncing) return;
+            try {
+                // Split into chunks of 800 (Firestore 1MB doc limit)
+                const chunkSize = 800;
+                if (words.length <= chunkSize) {
+                    await ref.set({ words: words, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                } else {
+                    const batch = db.batch();
+                    batch.set(ref, { chunkCount: Math.ceil(words.length / chunkSize), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    for (let i = 0; i < words.length; i += chunkSize) {
+                        const chunkRef = ref.collection('chunks').doc('chunk_' + Math.floor(i / chunkSize));
+                        batch.set(chunkRef, { words: words.slice(i, i + chunkSize) });
+                    }
+                    await batch.commit();
+                }
+            } catch (e) {
+                console.error('Cloud save error:', e);
+            }
+        }
+
+        async function loadWordsCloud() {
+            const ref = getUserDocRef();
+            if (!ref) return false;
+            try {
+                const doc = await ref.get();
+                if (!doc.exists) return false;
+                const data = doc.data();
+                if (data.words) {
+                    words = data.words;
+                } else if (data.chunkCount) {
+                    words = [];
+                    for (let i = 0; i < data.chunkCount; i++) {
+                        const chunkDoc = await ref.collection('chunks').doc('chunk_' + i).get();
+                        if (chunkDoc.exists) words = words.concat(chunkDoc.data().words);
+                    }
+                } else {
+                    return false;
+                }
+                return true;
+            } catch (e) {
+                console.error('Cloud load error:', e);
+                return false;
+            }
         }
 
         function saveWords() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+            saveWordsLocal();
+            if (currentUser) saveWordsCloud();
         }
 
         function seedBaseData() {
@@ -2769,18 +2850,63 @@
                 example: item.example || '',
                 createdAt: Date.now() - (rawVocabData.length - i)
             }));
-            saveWords();
+            saveWordsLocal();
+        }
+
+        function loadWords() {
+            loadWordsLocal();
+            words.sort((a, b) => b.createdAt - a.createdAt);
+            document.getElementById('listLoading').classList.add('hidden');
+            document.getElementById('wordListContainer').classList.remove('hidden');
+            renderWordList();
+        }
+
+        // ==========================================
+        // AUTH
+        // ==========================================
+        function updateAuthUI() {
+            const btn = document.getElementById('auth-btn');
+            const avatar = document.getElementById('auth-avatar');
+            const label = document.getElementById('auth-label');
+            const status = document.getElementById('connection-status');
+
+            if (currentUser) {
+                if (currentUser.photoURL) {
+                    avatar.src = currentUser.photoURL;
+                    avatar.classList.remove('hidden');
+                }
+                label.textContent = currentUser.displayName ? currentUser.displayName.split(' ')[0] : 'Sign Out';
+                status.innerHTML = '<i class="fa-solid fa-cloud text-emerald-400"></i> <span class="text-emerald-400">Synced (' + words.length + ' คำ)</span>';
+            } else {
+                avatar.classList.add('hidden');
+                avatar.src = '';
+                label.innerHTML = '<i class="fa-brands fa-google mr-1"></i>Sign In';
+                status.innerHTML = '<i class="fa-solid fa-hard-drive text-yellow-400"></i> <span class="text-yellow-400">Local (' + words.length + ' คำ)</span>';
+            }
+        }
+
+        async function handleAuth() {
+            if (currentUser) {
+                if (confirm('ต้องการออกจากระบบ? (ข้อมูลบนเครื่องยังอยู่)')) {
+                    await auth.signOut();
+                }
+            } else {
+                try {
+                    const provider = new firebase.auth.GoogleAuthProvider();
+                    await auth.signInWithPopup(provider);
+                } catch (e) {
+                    if (e.code !== 'auth/popup-closed-by-user') {
+                        showToast('เข้าสู่ระบบไม่สำเร็จ: ' + e.message, 'error');
+                    }
+                }
+            }
         }
 
         // ==========================================
         // INITIALIZATION
         // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
-            // Update UI for offline mode
-            document.getElementById('connection-status').innerHTML =
-                '<i class="fa-solid fa-hard-drive text-emerald-400"></i> <span class="text-emerald-400">Local (' + rawVocabData.length + ' คำ)</span>';
-
-            // Enable form (no auth needed)
+            // Enable form
             document.getElementById('wordInput').disabled = false;
             document.getElementById('meaningInput').disabled = false;
             document.getElementById('contextInput').disabled = false;
@@ -2790,8 +2916,30 @@
             const seedBtn = document.getElementById('seedBtn');
             if (seedBtn) seedBtn.innerHTML = '<i class="fa-solid fa-download"></i> โหลดคำศัพท์ ECON พื้นฐาน ' + rawVocabData.length + ' คำ';
 
-            // Load words from localStorage (auto-seeds if empty)
+            // Load from localStorage first (fast, instant)
             loadWords();
+
+            // Listen for auth state
+            auth.onAuthStateChanged(async (user) => {
+                currentUser = user;
+                if (user) {
+                    isSyncing = true;
+                    document.getElementById('connection-status').innerHTML =
+                        '<i class="fa-solid fa-rotate spinner text-sky-400"></i> <span class="text-sky-400">กำลัง sync...</span>';
+                    const hasCloud = await loadWordsCloud();
+                    if (hasCloud) {
+                        // Cloud has data → use cloud data, update localStorage
+                        words.sort((a, b) => b.createdAt - a.createdAt);
+                        saveWordsLocal();
+                        renderWordList();
+                    } else {
+                        // No cloud data yet → upload local data to cloud
+                        await saveWordsCloud();
+                    }
+                    isSyncing = false;
+                }
+                updateAuthUI();
+            });
 
             // Form submit handler
             document.getElementById('addWordForm').addEventListener('submit', async (e) => {
@@ -2924,6 +3072,7 @@
             const container = document.getElementById('wordListContainer');
             const emptyState = document.getElementById('emptyState');
             document.getElementById('wordCount').textContent = words.length;
+            updateAuthUI();
 
             if (words.length === 0) {
                 container.innerHTML = '';
