@@ -2885,25 +2885,20 @@
             }
         }
 
-        function isMobile() {
-            return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
-        }
-
         async function handleAuth() {
             if (currentUser) {
                 if (confirm('ต้องการออกจากระบบ? (ข้อมูลบนเครื่องยังอยู่)')) {
                     await auth.signOut();
                 }
             } else {
+                const provider = new firebase.auth.GoogleAuthProvider();
                 try {
-                    const provider = new firebase.auth.GoogleAuthProvider();
-                    if (isMobile()) {
-                        await auth.signInWithRedirect(provider);
-                    } else {
-                        await auth.signInWithPopup(provider);
-                    }
+                    await auth.signInWithPopup(provider);
                 } catch (e) {
-                    if (e.code !== 'auth/popup-closed-by-user') {
+                    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
+                        // Popup ถูกบล็อค → ใช้ redirect แทน
+                        await auth.signInWithRedirect(provider);
+                    } else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
                         showToast('เข้าสู่ระบบไม่สำเร็จ: ' + e.message, 'error');
                     }
                 }
