@@ -2885,6 +2885,10 @@
             }
         }
 
+        function isMobile() {
+            return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+        }
+
         async function handleAuth() {
             if (currentUser) {
                 if (confirm('ต้องการออกจากระบบ? (ข้อมูลบนเครื่องยังอยู่)')) {
@@ -2893,7 +2897,11 @@
             } else {
                 try {
                     const provider = new firebase.auth.GoogleAuthProvider();
-                    await auth.signInWithPopup(provider);
+                    if (isMobile()) {
+                        await auth.signInWithRedirect(provider);
+                    } else {
+                        await auth.signInWithPopup(provider);
+                    }
                 } catch (e) {
                     if (e.code !== 'auth/popup-closed-by-user') {
                         showToast('เข้าสู่ระบบไม่สำเร็จ: ' + e.message, 'error');
@@ -2918,6 +2926,13 @@
 
             // Load from localStorage first (fast, instant)
             loadWords();
+
+            // Handle redirect result (mobile sign-in)
+            auth.getRedirectResult().catch(function(e) {
+                if (e.code && e.code !== 'auth/popup-closed-by-user') {
+                    showToast('เข้าสู่ระบบไม่สำเร็จ: ' + e.message, 'error');
+                }
+            });
 
             // Listen for auth state
             auth.onAuthStateChanged(async (user) => {
