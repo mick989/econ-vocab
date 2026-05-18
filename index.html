@@ -10,9 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Firebase SDK -->
+    <!-- Firebase SDK (Firestore only, no Auth needed) -->
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     
     <script>
@@ -124,10 +123,10 @@
                     <button onclick="switchTab('flashcard')" id="tab-flashcard" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white transition-colors"><i class="fa-solid fa-layer-group mr-1"></i> <span class="hidden sm:inline">แฟลชการ์ด</span></button>
                     <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-tab px-3 py-1.5 rounded-md text-sm font-medium text-slate-300 hover:text-white transition-colors"><i class="fa-solid fa-clipboard-question mr-1"></i> <span class="hidden sm:inline">ทดสอบ</span></button>
                 </div>
-                <!-- Auth Button -->
-                <button onclick="handleAuth()" id="auth-btn" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs px-3 py-1.5 rounded-lg transition-colors">
-                    <img id="auth-avatar" src="" class="w-5 h-5 rounded-full hidden">
-                    <span id="auth-label"><i class="fa-brands fa-google mr-1"></i>Sign In</span>
+                <!-- Room Code Button -->
+                <button onclick="showRoomModal()" id="room-btn" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs px-3 py-1.5 rounded-lg transition-colors">
+                    <i class="fa-solid fa-link text-sky-400"></i>
+                    <span id="room-label">เชื่อมต่อ</span>
                 </button>
             </div>
         </div>
@@ -402,6 +401,24 @@
     </main>
 
     <!-- Toast Notification Container -->
+    <!-- Room Code Modal -->
+    <div id="room-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center hidden">
+        <div class="bg-cardBg border border-slate-600 rounded-2xl p-6 w-full max-w-sm mx-4 shadow-2xl">
+            <h3 class="text-lg font-bold text-white mb-2 text-center"><i class="fa-solid fa-link text-primary mr-2"></i>เชื่อมต่อข้ามอุปกรณ์</h3>
+            <p class="text-xs text-slate-400 mb-4 text-center">ใช้รหัสเดียวกันบนทุกเครื่อง เพื่อ sync คำศัพท์</p>
+            <input type="text" id="room-code-input" placeholder="กรอกรหัส เช่น 999mick999"
+                class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block p-3 outline-none mb-4 text-center tracking-widest font-mono" autocomplete="off">
+            <div class="flex gap-3">
+                <button onclick="closeRoomModal()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white text-sm py-2.5 rounded-lg transition-colors">ยกเลิก</button>
+                <button onclick="connectRoom()" id="room-connect-btn" class="flex-1 bg-primary hover:bg-primaryHover text-white text-sm py-2.5 rounded-lg transition-colors font-medium">เชื่อมต่อ</button>
+            </div>
+            <div id="room-status" class="mt-3 text-center text-xs text-slate-400 hidden"></div>
+            <button onclick="disconnectRoom()" id="room-disconnect-btn" class="mt-3 w-full text-xs text-red-400 hover:text-red-300 hidden">
+                <i class="fa-solid fa-right-from-bracket mr-1"></i>ยกเลิกการเชื่อมต่อ (กลับเป็น Local)
+            </button>
+        </div>
+    </div>
+
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
 
@@ -2720,6 +2737,216 @@
     "category": "Microeconomics",
     "translation": "ต้นทุนค่าเสียโอกาส",
     "example": "สิ่งที่ต้องเสียไปเมื่อเลือกทำสิ่งหนึ่งแทนอีกสิ่งหนึ่ง"
+  },
+  {
+    "term": "Crowding In",
+    "category": "ECON Added",
+    "translation": "รัฐกู้เงินมาตอนที่ดอกต่ำเพื่อกระตุ้น",
+    "example": "Deep recession and near zero rate รัฐสามารถกู้เงินมาใช้จ่ายเพื่อกระตุ้นกำลังซื้อ (Demand) ได้โดยที่ดอกเบี้ยแทบไม่ขยับขึ้นเลย พอเศรษฐกิจเริ่มมีกำลังซื้อ ความเชื่อมั่นทางธุรกิจกลับมา เอกชนก็จะเริ่มกล้าลงทุนตาม"
+  },
+  {
+    "term": "Public Choice Theory",
+    "category": "ECON Added",
+    "translation": "มนุษย์ทุกคนทำเพื่อตนเอง",
+    "example": "นักการเมืองหรือกลุ่มทุนทำเพื่อผลประโยชน์ตนเองทำให้เกิดนโยบายไร้ประสิทธิภาพ"
+  },
+  {
+    "term": "arise",
+    "category": "ECON Added",
+    "translation": "เกิดขึ้น",
+    "example": "According to public choice theory, government failure can arise because"
+  },
+  {
+    "term": "able",
+    "category": "ECON Added",
+    "translation": "สามารถ",
+    "example": "be able to identify different consumer groups with different elasticities"
+  },
+  {
+    "term": "inadequate",
+    "category": "ECON Added",
+    "translation": "ไม่เพียงพอ",
+    "example": "inadequate education"
+  },
+  {
+    "term": "weak",
+    "category": "ECON Added",
+    "translation": "อ่อนแอ",
+    "example": "The child was too weak to move the boulder."
+  },
+  {
+    "term": "imitation",
+    "category": "ECON Added",
+    "translation": "การเลียนแบบ",
+    "example": "imitation lose competitiveness as wages rise"
+  },
+  {
+    "term": "cheap",
+    "category": "ECON Added",
+    "translation": "ราคาถูก",
+    "example": "Countries that grew through cheap labor"
+  },
+  {
+    "term": "Middle-Income Trap",
+    "category": "ECON Added",
+    "translation": "กับดักรายได้ปานกลาง",
+    "example": "ประเทศที่ในช่วงแรกเติบโตมาได้จากการใช้แรงงานราคาถูก แต่พอประเทศรวยขึ้นระดับหนึ่ง ค่าแรงก็สูงขึ้น ทำให้สูญเสียความได้เปรียบด้านราคาไป"
+  },
+  {
+    "term": "phenomenon?",
+    "category": "ECON Added",
+    "translation": "ปรากฏการณ์?",
+    "example": null
+  },
+  {
+    "term": "stagnated",
+    "category": "ECON Added",
+    "translation": "หยุดนิ่ง",
+    "example": null
+  },
+  {
+    "term": "rapid",
+    "category": "ECON Added",
+    "translation": "รวดเร็ว",
+    "example": "a rapid stream"
+  },
+  {
+    "term": "Abundant",
+    "category": "ECON Added",
+    "translation": "มากมาย",
+    "example": "Abundant natural resources that can be exported for foreign currency."
+  },
+  {
+    "term": "Inclusive Institutions",
+    "category": "ECON Added",
+    "translation": "สถาบันแบบครอบคลุม/มีส่วนร่วม",
+    "example": "มีการคุ้มครองสิทธิในทรัพย์สิน (Property rights) อย่างเข้มแข็ง บังคับใช้สัญญาอย่างยุติธรรม และเปิดโอกาสให้ทุกคนเข้าถึงการแข่งขันทางเศรษฐกิจและการเมืองได้"
+  },
+  {
+    "term": "Extractive Institutions",
+    "category": "ECON Added",
+    "translation": "สถาบันแบบขูดรีด",
+    "example": "อำนาจและทรัพยากรไปกระจุกอยู่ที่คนกลุ่มเล็กๆ กฎหมายไม่คุ้มครองคนทั่วไป ทำให้คนไม่อยากลงทุนหรือคิดค้นนวัตกรรม"
+  },
+  {
+    "term": "sustained",
+    "category": "ECON Added",
+    "translation": "ยั่งยืน",
+    "example": "which factor is most important for sustained long-run economic growth"
+  },
+  {
+    "term": "Bond Duration",
+    "category": "ECON Added",
+    "translation": "ระยะเวลาถัวเฉลี่ยของพันธบัตร",
+    "example": "ราคาของพันธบัตรจะมีความอ่อนไหวต่อการเปลี่ยนแปลงของอัตราดอกเบี้ยตลาดมากน้อยแค่ไหน ระยะยาว - ดอกต่ำ - แกว่งแรง"
+  },
+  {
+    "term": "widely recognized limitation",
+    "category": "ECON Added",
+    "translation": "กว้างขวาง ได้รับการยอมรับ ข้อจำกัด",
+    "example": "Which of the following is a widely recognized limitation of GDP"
+  },
+  {
+    "term": "The J-Curve Effect",
+    "category": "ECON Added",
+    "translation": "ความสัมพันธ์ระหว่างค่าเงินกับดุลการค้าเมื่อเวลาผ่านไป",
+    "example": "เมื่อค่าเงินอ่อนตัวลง ดุลการค้าของประเทศจะไม่ได้ดีขึ้นทันที แต่มันจะแย่ลงก่อน แล้วถึงจะกลับมาดีขึ้น ทำให้เส้นกราฟมีรูปร่างเหมือนตัว J"
+  },
+  {
+    "term": "lack",
+    "category": "ECON Added",
+    "translation": "ขาด",
+    "example": "Governments often lack the information to identify which industries will become competitive"
+  },
+  {
+    "term": "Infant Industry Argument",
+    "category": "ECON Added",
+    "translation": "ข้อโต้แย้งเรื่องอุตสาหกรรมทารก/เกิดใหม่",
+    "example": "รัฐบาลควรตั้งกำแพงภาษีชั่วคราว เพื่อปกป้องอุตสาหกรรมในประเทศที่เพิ่งตั้งไข่ ให้รอดพ้นจากการแข่งขันของบริษัทต่างชาติรายใหญ่ไปก่อน"
+  },
+  {
+    "term": "Prisoner's Dilemma",
+    "category": "ECON Added",
+    "translation": "สภาวะกลืนไม่เข้าคายไม่ออกของนักโทษ",
+    "example": null
+  },
+  {
+    "term": "sufficiently",
+    "category": "ECON Added",
+    "translation": "เพียงพอ",
+    "example": "and both firms are sufficiently patient"
+  },
+  {
+    "term": "Dominant Strategy",
+    "category": "ECON Added",
+    "translation": "กลยุทธ์เด่น",
+    "example": "ทางเลือกที่ให้ผลลัพธ์ดีที่สุดสำหรับตัวเองเสมอ โดยไม่สนว่าอีกฝ่ายจะเลือกอะไร"
+  },
+  {
+    "term": "entrants",
+    "category": "ECON Added",
+    "translation": "ผู้เข้าร่วม",
+    "example": "A contestable market where potential entrants can enter and exit at low cost"
+  },
+  {
+    "term": "assigns,rights",
+    "category": "ECON Added",
+    "translation": "มอบหมาย,สิทธิ",
+    "example": "Only if the government assigns property rights to the farm"
+  },
+  {
+    "term": "legislation?",
+    "category": "ECON Added",
+    "translation": "กฎหมาย?",
+    "example": null
+  },
+  {
+    "term": "automatic fiscal stabilizers",
+    "category": "ECON Added",
+    "translation": "กลไกการรักษาเสถียรภาพทางการคลังอัตโนมัติ",
+    "example": null
+  },
+  {
+    "term": "abandoning",
+    "category": "ECON Added",
+    "translation": "การละทิ้ง",
+    "example": "Many baby girls have been abandoned on the streets of Beijing."
+  },
+  {
+    "term": "announces",
+    "category": "ECON Added",
+    "translation": "ประกาศ",
+    "example": "Central Bank X announces a disinflation program"
+  },
+  {
+    "term": "demand-side policy",
+    "category": "ECON Added",
+    "translation": "นโยบายด้านอุปสงค์",
+    "example": null
+  },
+  {
+    "term": "conventional",
+    "category": "ECON Added",
+    "translation": "ธรรมดา",
+    "example": "Which statement best describes why conventional demand-side policy alone cannot resolve this situation?"
+  },
+  {
+    "term": "dilemma.",
+    "category": "ECON Added",
+    "translation": "ภาวะกลืนไม่เข้าคายไม่ออก",
+    "example": "A policymaker faces a dilemma."
+  },
+  {
+    "term": "independent",
+    "category": "ECON Added",
+    "translation": "เป็นอิสระ",
+    "example": "the independent candidate"
+  },
+  {
+    "term": "conduct",
+    "category": "ECON Added",
+    "translation": "จัดการ",
+    "example": "conduct independent monetary policy"
   }
 ];
 
@@ -2756,10 +2983,10 @@
             appId: "1:404283493290:web:84b6f500df2f294289f9d3"
         };
         firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
         const db = firebase.firestore();
-        let currentUser = null;
+        let roomCode = null;
         let isSyncing = false;
+        const ROOM_KEY = 'econ_vocab_room';
 
         // ==========================================
         // LOCAL STORAGE
@@ -2781,54 +3008,40 @@
         }
 
         // ==========================================
-        // FIREBASE SYNC
+        // CLOUD SYNC (ROOM CODE)
         // ==========================================
-        function getUserDocRef() {
-            if (!currentUser) return null;
-            return db.collection('users').doc(currentUser.uid);
+        function getRoomRef() {
+            if (!roomCode) return null;
+            return db.collection('rooms').doc(roomCode);
         }
 
         async function saveWordsCloud() {
-            const ref = getUserDocRef();
+            const ref = getRoomRef();
             if (!ref || isSyncing) return;
             try {
-                // Split into chunks of 800 (Firestore 1MB doc limit)
-                const chunkSize = 800;
-                if (words.length <= chunkSize) {
-                    await ref.set({ words: words, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-                } else {
-                    const batch = db.batch();
-                    batch.set(ref, { chunkCount: Math.ceil(words.length / chunkSize), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-                    for (let i = 0; i < words.length; i += chunkSize) {
-                        const chunkRef = ref.collection('chunks').doc('chunk_' + Math.floor(i / chunkSize));
-                        batch.set(chunkRef, { words: words.slice(i, i + chunkSize) });
-                    }
-                    await batch.commit();
-                }
+                await ref.set({
+                    words: words,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    wordCount: words.length
+                });
             } catch (e) {
                 console.error('Cloud save error:', e);
+                showToast('Sync ล้มเหลว: ' + e.message, 'error');
             }
         }
 
         async function loadWordsCloud() {
-            const ref = getUserDocRef();
+            const ref = getRoomRef();
             if (!ref) return false;
             try {
                 const doc = await ref.get();
                 if (!doc.exists) return false;
                 const data = doc.data();
-                if (data.words) {
+                if (data.words && data.words.length > 0) {
                     words = data.words;
-                } else if (data.chunkCount) {
-                    words = [];
-                    for (let i = 0; i < data.chunkCount; i++) {
-                        const chunkDoc = await ref.collection('chunks').doc('chunk_' + i).get();
-                        if (chunkDoc.exists) words = words.concat(chunkDoc.data().words);
-                    }
-                } else {
-                    return false;
+                    return true;
                 }
-                return true;
+                return false;
             } catch (e) {
                 console.error('Cloud load error:', e);
                 return false;
@@ -2837,78 +3050,115 @@
 
         function saveWords() {
             saveWordsLocal();
-            if (currentUser) saveWordsCloud();
+            if (roomCode) saveWordsCloud();
         }
 
         function seedBaseData() {
-            words = rawVocabData.map((item, i) => ({
-                id: 'base_' + i,
-                word: item.term || '',
-                phonetic: '',
-                pos: item.category || 'ECON',
-                definition: item.translation || '',
-                example: item.example || '',
-                createdAt: Date.now() - (rawVocabData.length - i)
-            }));
+            words = rawVocabData.map(function(item, i) {
+                return {
+                    id: 'base_' + i,
+                    word: item.term || '',
+                    phonetic: '',
+                    pos: item.category || 'ECON',
+                    definition: item.translation || '',
+                    example: item.example || '',
+                    createdAt: Date.now() - (rawVocabData.length - i)
+                };
+            });
             saveWordsLocal();
         }
 
         function loadWords() {
             loadWordsLocal();
-            words.sort((a, b) => b.createdAt - a.createdAt);
+            words.sort(function(a, b) { return b.createdAt - a.createdAt; });
             document.getElementById('listLoading').classList.add('hidden');
             document.getElementById('wordListContainer').classList.remove('hidden');
             renderWordList();
         }
 
         // ==========================================
-        // AUTH
+        // ROOM CODE UI
         // ==========================================
-        function updateAuthUI() {
-            const btn = document.getElementById('auth-btn');
-            const avatar = document.getElementById('auth-avatar');
-            const label = document.getElementById('auth-label');
-            const status = document.getElementById('connection-status');
-
-            if (currentUser) {
-                if (currentUser.photoURL) {
-                    avatar.src = currentUser.photoURL;
-                    avatar.classList.remove('hidden');
-                }
-                label.textContent = currentUser.displayName ? currentUser.displayName.split(' ')[0] : 'Sign Out';
+        function updateRoomUI() {
+            var label = document.getElementById('room-label');
+            var status = document.getElementById('connection-status');
+            if (roomCode) {
+                label.innerHTML = '<i class="fa-solid fa-cloud mr-1"></i>' + roomCode;
                 status.innerHTML = '<i class="fa-solid fa-cloud text-emerald-400"></i> <span class="text-emerald-400">Synced (' + words.length + ' คำ)</span>';
             } else {
-                avatar.classList.add('hidden');
-                avatar.src = '';
-                label.innerHTML = '<i class="fa-brands fa-google mr-1"></i>Sign In';
+                label.innerHTML = 'เชื่อมต่อ';
                 status.innerHTML = '<i class="fa-solid fa-hard-drive text-yellow-400"></i> <span class="text-yellow-400">Local (' + words.length + ' คำ)</span>';
             }
         }
 
-        async function handleAuth() {
-            if (currentUser) {
-                if (confirm('ต้องการออกจากระบบ? (ข้อมูลบนเครื่องยังอยู่)')) {
-                    await auth.signOut();
-                }
+        function showRoomModal() {
+            var modal = document.getElementById('room-modal');
+            var input = document.getElementById('room-code-input');
+            var disconnectBtn = document.getElementById('room-disconnect-btn');
+            var statusEl = document.getElementById('room-status');
+            modal.classList.remove('hidden');
+            statusEl.classList.add('hidden');
+            if (roomCode) {
+                input.value = roomCode;
+                disconnectBtn.classList.remove('hidden');
             } else {
-                const provider = new firebase.auth.GoogleAuthProvider();
-                try {
-                    await auth.signInWithPopup(provider);
-                } catch (e) {
-                    if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
-                        // Popup ถูกบล็อค → ใช้ redirect แทน
-                        await auth.signInWithRedirect(provider);
-                    } else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') {
-                        showToast('เข้าสู่ระบบไม่สำเร็จ: ' + e.message, 'error');
-                    }
-                }
+                input.value = '';
+                disconnectBtn.classList.add('hidden');
             }
+            setTimeout(function() { input.focus(); }, 100);
+        }
+
+        function closeRoomModal() {
+            document.getElementById('room-modal').classList.add('hidden');
+        }
+
+        async function connectRoom() {
+            var code = document.getElementById('room-code-input').value.trim();
+            if (!code) {
+                showToast('กรุณากรอกรหัส', 'warning');
+                return;
+            }
+            var btn = document.getElementById('room-connect-btn');
+            var statusEl = document.getElementById('room-status');
+            btn.disabled = true;
+            btn.textContent = 'กำลังเชื่อมต่อ...';
+            statusEl.innerHTML = '<i class="fa-solid fa-rotate spinner text-sky-400"></i> กำลังดึงข้อมูลจาก Cloud...';
+            statusEl.classList.remove('hidden');
+
+            roomCode = code;
+            localStorage.setItem(ROOM_KEY, code);
+
+            isSyncing = true;
+            var hasCloud = await loadWordsCloud();
+            if (hasCloud) {
+                words.sort(function(a, b) { return b.createdAt - a.createdAt; });
+                saveWordsLocal();
+                renderWordList();
+                showToast('ดึงข้อมูลจาก Cloud สำเร็จ! (' + words.length + ' คำ)', 'success');
+            } else {
+                await saveWordsCloud();
+                showToast('อัปโหลดข้อมูล ' + words.length + ' คำ ไป Cloud สำเร็จ!', 'success');
+            }
+            isSyncing = false;
+
+            btn.disabled = false;
+            btn.textContent = 'เชื่อมต่อ';
+            updateRoomUI();
+            closeRoomModal();
+        }
+
+        function disconnectRoom() {
+            roomCode = null;
+            localStorage.removeItem(ROOM_KEY);
+            updateRoomUI();
+            closeRoomModal();
+            showToast('ยกเลิกการเชื่อมต่อแล้ว (ใช้ Local)', 'success');
         }
 
         // ==========================================
         // INITIALIZATION
         // ==========================================
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', function() {
             // Enable form
             document.getElementById('wordInput').disabled = false;
             document.getElementById('meaningInput').disabled = false;
@@ -2916,50 +3166,54 @@
             document.getElementById('addBtn').disabled = false;
 
             // Update seed button
-            const seedBtn = document.getElementById('seedBtn');
+            var seedBtn = document.getElementById('seedBtn');
             if (seedBtn) seedBtn.innerHTML = '<i class="fa-solid fa-download"></i> โหลดคำศัพท์ ECON พื้นฐาน ' + rawVocabData.length + ' คำ';
 
             // Load from localStorage first (fast, instant)
             loadWords();
 
-            // Handle redirect result (mobile sign-in)
-            auth.getRedirectResult().catch(function(e) {
-                if (e.code && e.code !== 'auth/popup-closed-by-user') {
-                    showToast('เข้าสู่ระบบไม่สำเร็จ: ' + e.message, 'error');
-                }
-            });
-
-            // Listen for auth state
-            auth.onAuthStateChanged(async (user) => {
-                currentUser = user;
-                if (user) {
+            // Auto-reconnect if previously connected
+            var savedRoom = localStorage.getItem(ROOM_KEY);
+            if (savedRoom) {
+                roomCode = savedRoom;
+                updateRoomUI();
+                // Sync from cloud in background
+                (async function() {
                     isSyncing = true;
                     document.getElementById('connection-status').innerHTML =
-                        '<i class="fa-solid fa-rotate spinner text-sky-400"></i> <span class="text-sky-400">กำลัง sync...</span>';
-                    const hasCloud = await loadWordsCloud();
+                        '<i class="fa-solid fa-rotate spinner text-sky-400"></i> <span class="text-sky-400">Syncing...</span>';
+                    var hasCloud = await loadWordsCloud();
                     if (hasCloud) {
-                        // Cloud has data → use cloud data, update localStorage
-                        words.sort((a, b) => b.createdAt - a.createdAt);
+                        words.sort(function(a, b) { return b.createdAt - a.createdAt; });
                         saveWordsLocal();
                         renderWordList();
-                    } else {
-                        // No cloud data yet → upload local data to cloud
-                        await saveWordsCloud();
                     }
                     isSyncing = false;
-                }
-                updateAuthUI();
+                    updateRoomUI();
+                })();
+            } else {
+                updateRoomUI();
+            }
+
+            // Close modal on backdrop click
+            document.getElementById('room-modal').addEventListener('click', function(e) {
+                if (e.target === this) closeRoomModal();
+            });
+
+            // Enter key in room code input
+            document.getElementById('room-code-input').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') connectRoom();
             });
 
             // Form submit handler
-            document.getElementById('addWordForm').addEventListener('submit', async (e) => {
+            document.getElementById('addWordForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
-                const wordText = document.getElementById('wordInput').value.trim();
-                const meaningText = document.getElementById('meaningInput').value.trim();
-                const contextText = document.getElementById('contextInput').value.trim();
+                var wordText = document.getElementById('wordInput').value.trim();
+                var meaningText = document.getElementById('meaningInput').value.trim();
+                var contextText = document.getElementById('contextInput').value.trim();
                 if (!wordText || !meaningText) return;
 
-                if (words.some(w => w.word.toLowerCase() === wordText.toLowerCase())) {
+                if (words.some(function(w) { return w.word.toLowerCase() === wordText.toLowerCase(); })) {
                     showToast('คำศัพท์นี้มีอยู่ในคลังแล้ว', 'warning');
                     return;
                 }
@@ -3082,7 +3336,7 @@
             const container = document.getElementById('wordListContainer');
             const emptyState = document.getElementById('emptyState');
             document.getElementById('wordCount').textContent = words.length;
-            updateAuthUI();
+            updateRoomUI();
 
             if (words.length === 0) {
                 container.innerHTML = '';
