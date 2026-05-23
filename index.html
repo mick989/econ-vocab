@@ -142,7 +142,7 @@
         <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
             <div class="flex items-center gap-2 text-sm">
                 <i class="fa-solid fa-eye text-amber-400"></i>
-                <span class="text-amber-200">กำลังดูคำศัพท์ของ <strong id="viewing-name" class="text-white">-</strong> (<span id="viewing-count">0</span> คำ) — <span class="text-amber-400">Read Only</span></span>
+                <span class="text-amber-200">กำลังดูคำศัพท์ของ <strong id="viewing-name" class="text-white">-</strong> (<span id="viewing-count">0</span> คำ) — <span id="viewing-mode-label" class="text-amber-400">Read Only</span></span>
             </div>
             <button onclick="viewMyVocab()" class="text-xs bg-primary hover:bg-primaryHover text-white px-3 py-1 rounded-lg transition-colors">
                 <i class="fa-solid fa-arrow-left mr-1"></i>กลับคำศัพท์ของฉัน
@@ -3156,7 +3156,9 @@
         let currentUser = null;
         let viewingUser = null;
         let isOwner = false;
+        let isAdmin = false;
         const AUTH_KEY = 'econ_vocab_auth';
+        const ADMIN_USER = 'Mick';
 
         // ==========================================
         // FIREBASE SETUP
@@ -3199,14 +3201,24 @@
         async function saveWordsCloud() {
             if (!currentUser || !isOwner || isSyncing) return;
             try {
-                var authData = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
-                await getUserRef(currentUser).set({
-                    password: authData.password || '',
-                    words: words,
-                    wordCount: words.length,
-                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
-                await updateUserIndex(currentUser, words.length);
+                var targetUser = viewingUser || currentUser;
+                if (targetUser === currentUser) {
+                    var authData = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
+                    await getUserRef(targetUser).set({
+                        password: authData.password || '',
+                        words: words,
+                        wordCount: words.length,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                } else {
+                    // Admin editing another user — update words only, keep their password
+                    await getUserRef(targetUser).set({
+                        words: words,
+                        wordCount: words.length,
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                }
+                await updateUserIndex(targetUser, words.length);
             } catch (e) {
                 console.error('Cloud save error:', e);
                 showToast('Sync ล้มเหลว: ' + e.message, 'error');
@@ -3298,6 +3310,7 @@
                     currentUser = username;
                     viewingUser = username;
                     isOwner = true;
+                    isAdmin = (username === ADMIN_USER);
                     localStorage.setItem(AUTH_KEY, JSON.stringify({ username: username, password: password }));
                     if (data.words && data.words.length > 0) {
                         words = data.words;
@@ -3308,7 +3321,7 @@
                     updateAuthUI();
                     updateViewingUI();
                     closeLoginModal();
-                    showToast('เข้าสู่ระบบสำเร็จ! (' + words.length + ' คำ)', 'success');
+                    showToast('เข้าสู่ระบบสำเร็จ!' + (isAdmin ? ' (Admin)' : '') + ' (' + words.length + ' คำ)', 'success');
                 } else {
                     // Register new user - upload current local words
                     await ref.set({
@@ -3322,6 +3335,7 @@
                     currentUser = username;
                     viewingUser = username;
                     isOwner = true;
+                    isAdmin = (username === ADMIN_USER);
                     localStorage.setItem(AUTH_KEY, JSON.stringify({ username: username, password: password }));
                     renderWordList();
                     updateAuthUI();
@@ -3342,6 +3356,7 @@
             currentUser = null;
             viewingUser = null;
             isOwner = false;
+            isAdmin = false;
             words = [];
             localStorage.removeItem(AUTH_KEY);
             updateAuthUI();
@@ -3365,7 +3380,7 @@
                 words = [];
             }
             viewingUser = username;
-            isOwner = (currentUser === username);
+            isOwner = (currentUser === username) || isAdmin;
 
             document.getElementById('listLoading').classList.add('hidden');
             document.getElementById('wordListContainer').classList.remove('hidden');
@@ -3375,7 +3390,7 @@
             updateAuthUI();
             isSyncing = false;
             if (currentTab !== 'home') switchTab('home');
-            showToast('กำลังดูคำศัพท์ของ ' + username + ' (' + words.length + ' คำ)', 'success');
+            showToast((isAdmin && currentUser !== username ? '[Admin] ' : '') + 'กำลังดูคำศัพท์ของ ' + username + ' (' + words.length + ' คำ)', 'success');
         }
 
         async function viewMyVocab() {
@@ -3409,7 +3424,7 @@
             var label = document.getElementById('auth-label');
             var status = document.getElementById('connection-status');
             if (currentUser) {
-                label.innerHTML = '<i class="fa-solid fa-user mr-1"></i>' + currentUser;
+                label.innerHTML = '<i class="fa-solid fa-' + (isAdmin ? 'shield-halved' : 'user') + ' mr-1"></i>' + currentUser;
                 if (isOwner) {
                     status.innerHTML = '<i class="fa-solid fa-cloud text-emerald-400"></i> <span class="text-emerald-400">Synced (' + words.length + ' คำ)</span>';
                 }
@@ -3424,11 +3439,24 @@
             var addCard = document.getElementById('addWordCard');
             var listActions = document.getElementById('list-actions');
 
-            if (viewingUser && viewingUser !== currentUser) {
+            if (viewingUser && viewingUser !== currentUser && isAdmin) {
+                // Admin viewing another user — full control with admin banner
+                isOwner = true;
+                banner.classList.remove('hidden');
+                document.getElementById('viewing-name').textContent = viewingUser;
+                document.getElementById('viewing-count').textContent = words.length;
+                document.getElementById('viewing-mode-label').innerHTML = '<i class="fa-solid fa-shield-halved mr-1"></i>Admin';
+                document.getElementById('viewing-mode-label').className = 'text-emerald-400 font-semibold';
+                addCard.classList.remove('hidden');
+                if (listActions) listActions.classList.remove('hidden');
+            } else if (viewingUser && viewingUser !== currentUser) {
+                // Normal user viewing another — read only
                 isOwner = false;
                 banner.classList.remove('hidden');
                 document.getElementById('viewing-name').textContent = viewingUser;
                 document.getElementById('viewing-count').textContent = words.length;
+                document.getElementById('viewing-mode-label').innerHTML = 'Read Only';
+                document.getElementById('viewing-mode-label').className = 'text-amber-400';
                 addCard.classList.add('hidden');
                 if (listActions) listActions.classList.add('hidden');
             } else if (currentUser && (!viewingUser || viewingUser === currentUser)) {
@@ -3509,13 +3537,14 @@
                     var isMe = r.username === currentUser;
                     var isViewing = r.username === viewingUser;
                     var badge = isMe ? ' <span class="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-full">คุณ</span>' : '';
-                    var viewBadge = isViewing ? ' <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded-full">กำลังดู</span>' : '';
+                    var adminBadge = r.username === ADMIN_USER ? ' <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-shield-halved mr-0.5"></i>Admin</span>' : '';
+                    var viewBadge = isViewing ? ' <span class="text-[10px] bg-sky-500/20 text-sky-400 px-1.5 py-0.5 rounded-full">กำลังดู</span>' : '';
                     var safeName = r.username.replace(/'/g, "\\'").replace(/</g, '&lt;');
                     return '<button onclick="viewUser(\'' + safeName + '\')" ' +
                         'class="w-full flex items-center justify-between p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-slate-500 transition-all text-left">' +
                         '<div class="flex items-center gap-3">' +
                         '<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-lg">' + r.username.charAt(0).toUpperCase() + '</div>' +
-                        '<div><span class="text-white font-medium">' + safeName + '</span>' + badge + viewBadge +
+                        '<div><span class="text-white font-medium">' + safeName + '</span>' + badge + adminBadge + viewBadge +
                         '<p class="text-xs text-slate-400 mt-0.5">' + r.wordCount + ' คำศัพท์</p></div>' +
                         '</div>' +
                         '<i class="fa-solid fa-chevron-right text-slate-500"></i>' +
@@ -3549,6 +3578,7 @@
                     currentUser = auth.username;
                     viewingUser = auth.username;
                     isOwner = true;
+                    isAdmin = (auth.username === ADMIN_USER);
 
                     // Load local words first (instant)
                     loadWords();
