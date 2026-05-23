@@ -468,2318 +468,146 @@
     <!-- Offline Scripts (localStorage) -->
     <script>
         // ==========================================
-        // BASE VOCABULARY DATA (385 words)
+        // BASE VOCABULARY DATA (443 words)
         // ==========================================
         const rawVocabData = [
   {
-    "term": "High-Yield Savings",
+    "term": "introduce",
     "category": "ECON Added",
-    "translation": "(เงินฝากดอกเบี้ยสูง): มักมาในรูปแบบ Digital Banking ที่ไม่มีสาขา",
-    "example": null
+    "translation": "แนะนำ",
+    "example": "Let me introduce you to my friends."
   },
   {
-    "term": "Fixed Deposit / Certificate of Deposit",
+    "term": "previous",
     "category": "ECON Added",
-    "translation": "(เงินฝากประจำ): ต้องฝากเงินไว้ตามระยะที่กำหนด (เช่น 6 เดือน, 1 ปี) แลกกับดอกเบี้ยที่สูงขึ้น",
-    "example": null
+    "translation": "ก่อนหน้า",
+    "example": "CPI always uses the previous year as a base, automatically underweighting older goods.(NOT REAL)"
   },
   {
-    "term": "Savings Account",
+    "term": "Discount retailers",
     "category": "ECON Added",
-    "translation": "ออมทรัพย์): สภาพคล่องสูงที่สุด ถอนเมื่อไหร่ก็ได้",
-    "example": null
+    "translation": "ร้านค้าปลีกที่ลดราคา",
+    "example": "Outlet bias — consumers shift to discount retailers not captured in the index."
   },
   {
-    "term": "Bank Run",
+    "term": "replaces",
     "category": "ECON Added",
-    "translation": "คนแห่ถอนเงิน",
-    "example": null
+    "translation": "แทนที่",
+    "example": "A factory replaces 40% of its assembly workers with robots"
   },
   {
-    "term": "quarterly",
+    "term": "critique",
     "category": "ECON Added",
-    "translation": "ไตรมาส",
-    "example": "Nadia invests 100,000 baht in an account paying 8% annual interest, compounded quarterly."
+    "translation": "วิจารณ์",
+    "example": "Which critique of this nudge policy is the weakest (least valid)?"
   },
   {
-    "term": "drougt",
+    "term": "pension",
     "category": "ECON Added",
-    "translation": "ความแห้งแล้ง",
-    "example": "A severe drought destroys a significant portion of agricultural output"
+    "translation": "เงินบำนาญ",
+    "example": "pension fund enrollment forms"
   },
   {
-    "term": "duration",
+    "term": "carbon border adjustment mechanism",
     "category": "ECON Added",
-    "translation": "ระยะเวลา",
-    "example": "longer duration"
+    "translation": "กลไกการปรับภาษีคาร์บอนชายแดน เก็บภาษีนำเข้าตามปริมาณคาร์บอนในสินค้า",
+    "example": "Implement a carbon border adjustment mechanism (CBAM) that taxes imports based on their carbon content,"
   },
   {
-    "term": "intermediate goods",
+    "term": "unilateral",
     "category": "ECON Added",
-    "translation": "สินค้าขั้นกลาง",
-    "example": null
+    "translation": "ฝ่ายเดียว",
+    "example": "Industry groups argue that a unilateral carbon price will cause “carbon leakage"
   },
   {
-    "term": "peg",
+    "term": "relevant, contestability",
     "category": "ECON Added",
-    "translation": "ตรึง",
-    "example": "the central bank must buy foreign reserves to maintain the peg."
+    "translation": "ที่เกี่ยวข้อง,ความสามารถในการแข่งขัน",
+    "example": "the relevant test is whether the platform faces contestability"
   },
   {
-    "term": "patents",
+    "term": "indicate",
     "category": "ECON Added",
-    "translation": "สิทธิบัตร",
-    "example": "A firm holds patents that prevent competitors from entering the market"
+    "translation": "ระบุ",
+    "example": "high concentration does NOT necessarily indicate consumer harm."
   },
   {
-    "term": "critical",
+    "term": "dominance",
     "category": "ECON Added",
-    "translation": "วิกฤต",
-    "example": "One firm controls a critical natural resource such as a diamond mine"
+    "translation": "การครอบงำ",
+    "example": "GrabFood’s growing market dominance could harm consumers."
   },
   {
-    "term": "grants",
+    "term": "recurring",
     "category": "ECON Added",
-    "translation": "เงินอุดหนุน",
-    "example": "The government grants exclusive production rights to a single firm."
+    "translation": "เกิดซ้ำ",
+    "example": "The theme of the prodigal son recurs later in the third act."
   },
   {
-    "term": "equal",
+    "term": "frequency.",
     "category": "ECON Added",
-    "translation": "เท่ากัน(=)",
-    "example": "This beer has no equal."
+    "translation": "ความถี่.",
+    "example": "increasing customer lock-in and purchase frequency"
   },
   {
-    "term": "downstream",
+    "term": "enforce",
     "category": "ECON Added",
-    "translation": "ปลายน้ำ",
-    "example": "reducing fish populations for downstream fishermen"
+    "translation": "บังคับใช้",
+    "example": "The police are there to enforce the law."
   },
   {
-    "term": "discharges",
+    "term": "rivals",
     "category": "ECON Added",
-    "translation": "การปล่อย",
-    "example": "A paper mill discharges waste into a river"
+    "translation": "คู่แข่ง",
+    "example": "Chris is my biggest rival in the 400-metre race."
   },
   {
-    "term": "recently",
+    "term": "guarantees",
     "category": "ECON Added",
-    "translation": "ล่าสุด",
-    "example": "The economy has recently experienced technological progress"
+    "translation": "การรับประกัน",
+    "example": "cap-and-trade guarantees a specific quantity of emission"
   },
   {
-    "term": "adjust",
+    "term": "below, above",
     "category": "ECON Added",
-    "translation": "ปรับ",
-    "example": "How does the economy naturally adjust to correct an inflationary gap and return to long-run equilibrium?"
+    "translation": "ข้าล่างหรือต่ำกว่า ข้างนหรือสูงกว่า",
+    "example": ""
   },
   {
-    "term": "winhdraw money",
-    "category": "ECON Added",
-    "translation": "ถอนเงิน",
-    "example": "return to banks more often to withdraw money?"
-  },
-  {
-    "term": "shrink",
-    "category": "ECON Added",
-    "translation": "หด",
-    "example": "Allowing the balance sheet to shrink"
-  },
-  {
-    "term": "committed",
-    "category": "ECON Added",
-    "translation": "มุ่งมั่น",
-    "example": "Federal Reserve remains committed to mandate of price stability"
-  },
-  {
-    "term": "contribute",
-    "category": "ECON Added",
-    "translation": "มีส่วนช่วย",
-    "example": "C)Individuals benefit from a national defense system regardless of whether they contribute to its funding through taxes"
-  },
-  {
-    "term": "appraisal",
-    "category": "ECON Added",
-    "translation": "การประเมิน",
-    "example": "Under which investment appraisal method"
-  },
-  {
-    "term": "abnormal",
-    "category": "ECON Added",
-    "translation": "ผิดปกติ",
-    "example": "what is the stock's abnormal return"
-  },
-  {
-    "term": "exclusively",
-    "category": "ECON Added",
-    "translation": "โดยเฉพาะ",
-    "example": "A retiree invests exclusively in short-term money market funds"
-  },
-  {
-    "term": "demonstrates",
-    "category": "ECON Added",
-    "translation": "แสดงให้เห็น",
-    "example": "Which of the following scenarios best demonstrates an effective strategy"
-  },
-  {
-    "term": "annualv",
-    "category": "ECON Added",
-    "translation": "ประจำปี",
-    "example": "A credit card has an annual percentage rate (APR) of 18%."
-  },
-  {
-    "term": "appropriate.",
-    "category": "ECON Added",
-    "translation": "เหมาะสม",
-    "example": "what type of policy action would be most appropriate"
-  },
-  {
-    "term": "regardless.",
-    "category": "ECON Added",
-    "translation": "โดยไม่คำนึงถึง",
-    "example": "Jack consistently allocates exactly 500 baht each month to purchasing shirts, regardless of the price per shirt."
-  },
-  {
-    "term": "absence",
-    "category": "ECON Added",
-    "translation": "การขาดหายไป",
-    "example": "absence of technological progress"
-  },
-  {
-    "term": "Keynesian Liquidity Preference Theory",
-    "category": "ECON Added",
-    "translation": "คนถือเงินเพราะ 3 เหตุผล: ใช้จ่าย, เผื่อฉุกเฉิน, เก็งกำไร",
-    "example": "เมื่อ ดอกเบี้ยสูง → คนไม่อยากถือเงิน (ไปลงทุน) เมื่อ ดอกเบี้ยต่ำ → คนอยากถือเงินมากขึ้น"
-  },
-  {
-    "term": "Quantity Theory of Money",
-    "category": "ECON Added",
-    "translation": "สมการ: MV = PY ถ้า V คงที่ → เงิน (M) เพิ่ม → ราคา (P) เพิ่ม",
-    "example": "เงินเพิ่ม = เงินเฟ้อ (ระยะยาว)"
-  },
-  {
-    "term": "Ricardian Equivalence Hypothesis",
-    "category": "ECON Added",
-    "translation": "รัฐบาลลดภาษีแล้วกู้เงิน → คนคาดว่าอนาคตต้องเสียภาษีเพิ่ม → จึงออมแทนใช้",
-    "example": "การบริโภคไม่เปลี่ยน นโยบายการคลังไม่มีผลต่ออุปสงค์รวม"
-  },
-  {
-    "term": "Fisher Effect",
-    "category": "ECON Added",
-    "translation": "อธิบายความสัมพันธ์ของดอกเบี้ยและเงินเฟ้อ",
-    "example": null
-  },
-  {
-    "term": "Neutrality of Money",
-    "category": "ECON Added",
-    "translation": "เป็นแนวคิดที่ว่าปริมาณเงินไม่กระทบตัวแปรที่แท้จริงในระยะยาว",
-    "example": null
-  },
-  {
-    "term": "uncertainty",
-    "category": "ECON Added",
-    "translation": "ความไม่แน่นอน",
-    "example": "During a period of high inflation uncertainty"
-  },
-  {
-    "term": "Demand Deposit",
-    "category": "ECON Added",
-    "translation": "เงินฝากกระแสรายวัน",
-    "example": null
-  },
-  {
-    "term": "temporary",
-    "category": "ECON Added",
-    "translation": "ชั่วคราว",
-    "example": "temporary targeted fiscal transfers to vulnerable consumers"
-  },
-  {
-    "term": "regime",
-    "category": "ECON Added",
-    "translation": "ระบบ",
-    "example": "forward guidance regime"
-  },
-  {
-    "term": "Gradualism",
-    "category": "ECON Added",
-    "translation": "การค่อยเป็นค่อยไป",
-    "example": "Gradual interest rate increases"
-  },
-  {
-    "term": "rational,imperfect,credibility",
-    "category": "ECON Added",
-    "translation": "มีเหตุผล,ไม่สมบูรณ์,ความน่าเชื่อถือ",
-    "example": "assuming rational expectations and imperfect credibility of the central bank?"
-  },
-  {
-    "term": "severely",
-    "category": "ECON Added",
-    "translation": "อย่างรุนแรง",
-    "example": "achieving disinflation without severely damaging short-run output"
-  },
-  {
-    "term": "disinflation",
-    "category": "ECON Added",
-    "translation": "เงินฝืด",
-    "example": null
-  },
-  {
-    "term": "consistent.",
-    "category": "ECON Added",
-    "translation": "สอดคล้องกัน / ไปในทิศทางเดียวกัน / ไม่ขัดแย้งกัน",
-    "example": "Which of the following policy combinations is most consistent"
-  },
-  {
-    "term": "policy combinations",
-    "category": "ECON Added",
-    "translation": "ชุดของนโยบายที่ใช้ร่วมกัน นโยบายAช้พร้อมกับ B",
-    "example": "นโยบายการเงินแบบตึงตัว + นโยบายการคลังแบบขยายตัว"
-  },
-  {
-    "term": "unanchored inflation expectations.",
-    "category": "ECON Added",
-    "translation": "ความคาดหวังเงินเฟ้อที่ไม่แน่นอน",
-    "example": null
-  },
-  {
-    "term": "triggering",
-    "category": "ECON Added",
-    "translation": "การกระตุ้น",
-    "example": "triggering a recession through excessive tightening"
-  },
-  {
-    "term": "concerned",
-    "category": "ECON Added",
-    "translation": "น่ากังวล",
-    "example": "Assume policymakers are concerned about triggering a recession"
-  },
-  {
-    "term": "surge",
-    "category": "ECON Added",
-    "translation": "พุ่งสูงขึ้น",
-    "example": "a surge in long-term inflation expectations (to above 4.5%, highest since 1991)."
-  },
-  {
-    "term": "deteriorating",
-    "category": "ECON Added",
-    "translation": "เสื่อมโทรมลง",
-    "example": "The US economy in 2025 faces both deteriorating consumer sentiment"
-  },
-  {
-    "term": "Expanding quantitative easing .",
-    "category": "ECON Added",
-    "translation": "การขยายมาตรการผ่อนคลายเชิงปริมาณ(QE)",
-    "example": "Expanding quantitative easing to provide additional liquidity in the face of falling consumer sentiment."
-  },
-  {
-    "term": "accommodative monetary policy.",
-    "category": "ECON Added",
-    "translation": "นโยบายการเงินแบบผ่อนปรน\"",
-    "example": "Issuing forward guidance indicating a prolonged period of accommodative monetary policy."
-  },
-  {
-    "term": "prolonged",
-    "category": "ECON Added",
-    "translation": "ยืดเยื้อ",
-    "example": "The government shouldn't prolong deciding on this issue any further."
-  },
-  {
-    "term": "indicating",
-    "category": "ECON Added",
-    "translation": "บ่งชี้",
-    "example": "The guard blew his whistle to indicate imminent departure."
-  },
-  {
-    "term": "guidance",
-    "category": "ECON Added",
-    "translation": "คำแนะนำ",
-    "example": "divine guidance"
-  },
-  {
-    "term": "Issuing",
-    "category": "ECON Added",
-    "translation": "การออก",
-    "example": "The rents issuing from the land permitted him to live as a man of independent means."
-  },
-  {
-    "term": "securities",
-    "category": "ECON Added",
-    "translation": "หลักทรัพย์",
-    "example": "Conducting open market sales of government securities to reduce excess reserves in the banking system"
-  },
-  {
-    "term": "existing",
-    "category": "ECON Added",
-    "translation": "ที่มีอยู่จริง",
-    "example": "reducing the real burden of existing debt"
-  },
-  {
-    "term": "potentially",
-    "category": "ECON Added",
-    "translation": "อาจเป็นไปได้",
-    "example": "potentially stimulating more borrowing."
-  },
-  {
-    "term": "remain",
-    "category": "ECON Added",
-    "translation": "ยังคง",
-    "example": "nominal rates remain unchanged"
-  },
-  {
-    "term": "consumer sentiment index",
-    "category": "ECON Added",
-    "translation": "ดัชนีความเชื่อมั่นผู้บริโภค",
-    "example": null
-  },
-  {
-    "term": "regarding",
-    "category": "ECON Added",
-    "translation": "เกี่ยวกับ",
-    "example": "which of the following statements is true regarding the market equilibrium compared to the socially optimal equilibrium?"
-  },
-  {
-    "term": "depletes",
-    "category": "ECON Added",
-    "translation": "ทำให้หมดไป",
-    "example": "A fishing company depletes a common fishing ground"
-  },
-  {
-    "term": "attainable",
-    "category": "ECON Added",
-    "translation": "สามารถเข้าถึงได้",
-    "example": "point Y is currently unattainable but could become attainable with technological advancement."
-  },
-  {
-    "term": "underutilization",
-    "category": "ECON Added",
-    "translation": "การใช้ประโยชน์ไม่เต็มที่",
-    "example": "Producing at point Z results in the underutilization of resources"
-  },
-  {
-    "term": "currently",
-    "category": "ECON Added",
-    "translation": "ตอนนี้",
-    "example": "Assume that domestic consumption needs are currently fully met"
-  },
-  {
-    "term": "initially",
-    "category": "ECON Added",
-    "translation": "ในตอนแรก",
-    "example": "LRAS initially shifts right but faces downward pressure in the longer term due to demographic constraints"
-  },
-  {
-    "term": "proportion",
-    "category": "ECON Added",
-    "translation": "สัดส่วน",
-    "example": "he proportion of citizens over 65 expected to reach nearly 30% of the population."
-  },
-  {
-    "term": "population",
-    "category": "ECON Added",
-    "translation": "ประชากร",
-    "example": "Thailand's working-age population is projected to decline by 11%"
-  },
-  {
-    "term": "initiative",
-    "category": "ECON Added",
-    "translation": "ความคิดริเริ่ม",
-    "example": "initiative has successfully attracted advanced electronics and EV manufacturing investments"
-  },
-  {
-    "term": "requiring",
-    "category": "ECON Added",
-    "translation": "ต้องใช้",
-    "example": "Instead of requiring them to opt in to a savings plan"
-  },
-  {
-    "term": "according",
-    "category": "ECON Added",
-    "translation": "ตาม",
-    "example": "according to Mundell-Fleming Model"
-  },
-  {
-    "term": "consequence",
-    "category": "ECON Added",
-    "translation": "ผลที่ตามมา",
-    "example": "which of the following is the most likely consequence for this economy"
-  },
-  {
-    "term": "mobility",
-    "category": "ECON Added",
-    "translation": "คล่องตัว",
-    "example": "perfect capital mobility"
-  },
-  {
-    "term": "undertakes",
-    "category": "ECON Added",
-    "translation": "ดำเนินการ",
-    "example": "economy undertakes a significant expansionary fiscal policy"
-  },
-  {
-    "term": "prevent",
-    "category": "ECON Added",
-    "translation": "ป้องกัน",
-    "example": "implement capital controls to prevent further outflows"
-  },
-  {
-    "term": "devalue",
-    "category": "ECON Added",
-    "translation": "ลดค่า",
-    "example": "devalue the currency to improve competitiveness"
-  },
-  {
-    "term": "dapendably",
-    "category": "ECON Added",
-    "translation": "เชื่อถือได้",
-    "example": "how dependably it maintains its value"
-  },
-  {
-    "term": "continuous",
-    "category": "ECON Added",
-    "translation": "ต่อเนื่อง",
-    "example": "continuous expansion of the money supply to finance government budget deficits"
-  },
-  {
-    "term": "allocate",
-    "category": "ECON Added",
-    "translation": "จัดสรรร",
-    "example": "Allocation of public goods by the government"
-  },
-  {
-    "term": "access",
-    "category": "ECON Added",
-    "translation": "เข้าถึง",
-    "example": "increasing access to bank loans"
-  },
-  {
-    "term": "steadily",
-    "category": "ECON Added",
-    "translation": "อย่างต่อเนื่อง",
-    "example": "gini coefficient has been steadily increasing"
-  },
-  {
-    "term": "tangent",
-    "category": "ECON Added",
-    "translation": "สัมผัส",
-    "example": "tangent to the budget constraint"
-  },
-  {
-    "term": "eventually",
-    "category": "ECON Added",
-    "translation": "ท้ายที่สุด",
-    "example": "eventually occur"
-  },
-  {
-    "term": "condition",
-    "category": "ECON Added",
-    "translation": "เงื่อนไข",
-    "example": "under what condition"
-  },
-  {
-    "term": "worse",
-    "category": "ECON Added",
-    "translation": "แย่ลง",
-    "example": "worse without making another person worse off"
-  },
-  {
-    "term": "associated",
-    "category": "ECON Added",
-    "translation": "ที่เกี่ยวข้อง",
-    "example": "associated with the opportunity cost"
-  },
-  {
-    "term": "Subsidy",
-    "category": "ECON Added",
-    "translation": "เงินอุดหนุด",
-    "example": "Subsidy from governments"
-  },
-  {
-    "term": "Price Maker",
-    "category": "ECON Added",
-    "translation": "ผู้กำหนดราคา",
-    "example": null
-  },
-  {
-    "term": "Price taker",
-    "category": "ECON Added",
-    "translation": "ยอมรับราคา",
-    "example": "ในตลาดแข่งขันสมบูณร์ทุกคนยอมรับราคา"
-  },
-  {
-    "term": "Liability",
-    "category": "ECON Added",
-    "translation": "ความรับผิดชอบต่อคนภายนอก",
-    "example": "การประกันความเสียหายที่เราไปก่อให้กับผู้อื่น"
-  },
-  {
-    "term": "deductible",
-    "category": "ECON Added",
-    "translation": "ค่าเสียหายส่วนแรก",
-    "example": "จ่ายหน้างานก่อนประกันค่อยจ่าย"
-  },
-  {
-    "term": "coverage",
-    "category": "ECON Added",
-    "translation": "วงเงินคุ้มครอง",
-    "example": "มุลค่ามากที่สุดที่บริษัทประกันจะจ่าย"
-  },
-  {
-    "term": "Capital Gains",
-    "category": "ECON Added",
-    "translation": "กำไรจากส่วนต่างราคา",
-    "example": null
-  },
-  {
-    "term": "Dividends",
-    "category": "ECON Added",
-    "translation": "เงินปันผล",
-    "example": "In \"42 ÷ 3\" the dividend is the 42."
-  },
-  {
-    "term": "Amortization",
-    "category": "ECON Added",
-    "translation": "กระบวนการผ่อนชำระที่แบ่งเป็นเงินต้นและดอกเบี้ยในแต่ละงวด",
-    "example": null
-  },
-  {
-    "term": "Installment Credit Secured",
-    "category": "ECON Added",
-    "translation": "สินเชื่อผ่อนชำระที่มีหลักประกัน",
-    "example": "เช่น บ้าน/รถ ถ้าไม่จ่ายจะถูกยึด ดอกเบี้ยจึงมักจะ \"ต่ำ"
-  },
-  {
-    "term": "Installment Credit Unsecured",
-    "category": "ECON Added",
-    "translation": "สินเชื่อผ่อนชำระแบบไม่มีหลักประกัน",
-    "example": "เช่น สินเชื่อส่วนบุคคล ดอกเบี้ยจะ \"สูง\" เพราะผู้ให้กู้มีความเสี่ยงสูงกว่า"
-  },
-  {
-    "term": "Installment Credit",
-    "category": "ECON Added",
-    "translation": "สินเชื่อผ่อนชำระ",
-    "example": "มักมาในรูปแบบที่มีกำหนดระยะเวลาแน่นอน เช่น สินเชื่อบ้าน (Mortgage) หรือสินเชื่อรถ:"
-  },
-  {
-    "term": "Credit Utilization Ratio",
-    "category": "ECON Added",
-    "translation": "สัดส่วนการใช้เงินเทียบกับวงเงิน",
-    "example": "(เช่น วงเงิน 1 แสน ใช้ไป 8 หมื่น = 80%) หากสูงเกิน 30% จะส่งผลเสียต่อคะแนนเครดิตทันที"
-  },
-  {
-    "term": "Minimum Payment Trap",
-    "category": "ECON Added",
-    "translation": "การชำระขั้นต่ำ (มักจะ 5-10%)",
-    "example": "จะถูกนำไปตัด \"ดอกเบี้ย\" ก่อน แล้วค่อยไปตัด \"เงินต้น\" เพียงเล็กน้อย ทำให้หนี้พอกพูนเป็นดอกเบี้ยทบต้นในฝั่งลบ"
-  },
-  {
-    "term": "Grace Period",
-    "category": "ECON Added",
-    "translation": "ระยะเวลาปลอดดอกเบี้ย",
-    "example": "หากคุณชำระเต็มจำนวนตามกำหนด คุณจะได้ใช้เงินฟรีๆ (ดอกเบี้ย 0%)"
-  },
-  {
-    "term": "Open Market Operations (OMO)",
-    "category": "ECON Added",
-    "translation": "การซื้อ-ขายพันธบัตรรัฐบาลเพื่อเพิ่ม/ลดปริมาณเงินในระบบ",
-    "example": null
-  },
-  {
-    "term": "Lender of Last Resort",
-    "category": "ECON Added",
-    "translation": "ผู้ให้กู้ยืมแหล่งสุดท้าย",
-    "example": "The Central Bank is lender of last resort for protection financial system"
-  },
-  {
-    "term": "Loans",
-    "category": "ECON Added",
-    "translation": "สินเชื่อ",
-    "example": "(สินทรัพย์ของธนาคาร): เงินที่ธนาคารปล่อยกู้เพื่อการลงทุนหรือบริโภค ธนาคารจะได้รับดอกเบี้ย"
-  },
-  {
-    "term": "human capital",
-    "category": "ECON Added",
-    "translation": "ความสามารถในการทำเงินในอนาคต",
-    "example": null
-  },
-  {
-    "term": "Debt Avalanche",
-    "category": "ECON Added",
-    "translation": "ปิดหนี้ที่ดอกเบี้ยสูงที่สุดก่อน (Rational Choice - เสียน้อยที่สุด)",
-    "example": null
-  },
-  {
-    "term": "Debt Snowball",
-    "category": "ECON Added",
-    "translation": "ปิดยอดเล็กก่อนเพื่อสร้างกำลังใจ",
-    "example": null
-  },
-  {
-    "term": "permanent",
-    "category": "ECON Added",
-    "translation": "ถาวร",
-    "example": "LRAS shifts right due to permanent productivity gains"
-  },
-  {
-    "term": "manufacturing",
-    "category": "ECON Added",
-    "translation": "การผลิต",
-    "example": "which raises the cost of electricity for all manufacturing firms"
-  },
-  {
-    "term": "significantly",
-    "category": "ECON Added",
-    "translation": "อย่างมีนัยสำคัญ",
-    "example": "This shift increases the efficiency of labor significantly"
-  },
-  {
-    "term": "sectors",
-    "category": "ECON Added",
-    "translation": "ภาคส่วน",
-    "example": "which is integrated into 80% of its service sectors."
-  },
-  {
-    "term": "citizens",
-    "category": "ECON Added",
-    "translation": "พลเมือง",
-    "example": "citizens toward better habits"
-  },
-  {
-    "term": "Policymakers",
-    "category": "ECON Added",
-    "translation": "ผู้กำหนดนโยบาย",
-    "example": "Policymakers can use this knowledge to nudge citizens toward better habits"
-  },
-  {
-    "term": "meaning",
-    "category": "ECON Added",
-    "translation": "ความหมาย",
-    "example": "meaning they feel more pain from losing $100 than joy from gaining $100"
-  },
-  {
-    "term": "Furthermore",
-    "category": "ECON Added",
-    "translation": "นอกจากนี้",
-    "example": "He skillfully took charge of the event, and furthermore, he stayed late after it to clean up."
-  },
-  {
-    "term": "sudden",
-    "category": "ECON Added",
-    "translation": "กระทันหัน",
-    "example": "sudden price drops"
-  },
-  {
-    "term": "Attractive",
-    "category": "ECON Added",
-    "translation": "น่าสนใจ",
-    "example": "making older bonds less attractive"
-  },
-  {
-    "term": "distinguish",
-    "category": "ECON Added",
-    "translation": "แยกแยะ",
-    "example": "investors must distinguish"
-  },
-  {
-    "term": "crucial",
-    "category": "ECON Added",
-    "translation": "สำคัญ",
-    "example": "interest rates and asset prices is crucial for financial planning."
-  },
-  {
-    "term": "Relative to",
-    "category": "ECON Added",
-    "translation": "เมื่อเทียบกับ",
-    "example": "Thailand’s real interest rates rise relative to other countries"
-  },
-  {
-    "term": "seek",
-    "category": "ECON Added",
-    "translation": "แสวงหา",
-    "example": "foreign investors seek higher returns"
-  },
-  {
-    "term": "floating exchange rate system",
-    "category": "ECON Added",
-    "translation": "ระบบอัตราแลกเปลี่ยนลอยตัว",
-    "example": null
-  },
-  {
-    "term": "principle",
-    "category": "ECON Added",
-    "translation": "หลักการ",
-    "example": "The principle of comparative advantage"
-  },
-  {
-    "term": "excessive",
-    "category": "ECON Added",
-    "translation": "มากเกินไป",
-    "example": "the economy does not experience excessive inflation"
-  },
-  {
-    "term": "portion",
-    "category": "ECON Added",
-    "translation": "ส่วน",
-    "example": "the bank must keep a portion as required reserves"
-  },
-  {
-    "term": "retirement",
-    "category": "ECON Added",
-    "translation": "การเกษียณอายุ",
-    "example": "helps in designing better financial planning goals for retirement."
-  },
-  {
-    "term": "stick",
-    "category": "ECON Added",
-    "translation": "ยืด",
-    "example": "where people tend to stick with the default option"
-  },
-  {
-    "term": "tend",
-    "category": "ECON Added",
-    "translation": "มีแนวโน้ม",
-    "example": "where people tend to stick with the default option"
-  },
-  {
-    "term": "relies",
-    "category": "ECON Added",
-    "translation": "พึ่งพา",
-    "example": "This policy relies on the status quo bias,"
-  },
-  {
-    "term": "automatic enrollment",
-    "category": "ECON Added",
-    "translation": "การลงทะเบียนอัตตโนมัติ",
-    "example": "automatic enrollment in savings plans."
-  },
-  {
-    "term": "forcing",
-    "category": "ECON Added",
-    "translation": "การบังคับ",
-    "example": "Instead of forcing people"
-  },
-  {
-    "term": "ratio",
-    "category": "ECON Added",
-    "translation": "อัตราส่วน",
-    "example": "which determines the ratio at which goods are exchanged."
-  },
-  {
-    "term": "determines",
-    "category": "ECON Added",
-    "translation": "เป็นตัวกำหนด",
-    "example": "which determines the ratio at which goods are exchanged."
-  },
-  {
-    "term": "price discrimination",
-    "category": "ECON Added",
-    "translation": "การเลือกปฏิบัติทางราคา",
-    "example": "form of price discrimination aimed at capturing the maximum consumer surplus."
-  },
-  {
-    "term": "Leveraging",
-    "category": "ECON Added",
-    "translation": "การใช้ประโยชน์จาก...",
-    "example": "personalized pricing by leveraging data"
-  },
-  {
-    "term": "personalized pricing",
-    "category": "ECON Added",
-    "translation": "การกำหนดราคาแต่ละคน",
-    "example": "firms often use personalized pricing"
-  },
-  {
-    "term": "intergrated",
-    "category": "ECON Added",
-    "translation": "บูรณาการ",
-    "example": "which is integrated into 80% of its service sectors."
-  },
-  {
-    "term": "breakthrough",
-    "category": "ECON Added",
-    "translation": "ความก้าวหน้า",
-    "example": "Technoland experiences a massive breakthrough in AI"
-  },
-  {
-    "term": "quickly",
-    "category": "ECON Added",
-    "translation": "อย่างรวดเร็ว",
-    "example": "How quickly it can be transferred across international borders"
-  },
-  {
-    "term": "Encourage",
-    "category": "ECON Added",
-    "translation": "จูงใจ/สนับสนุน",
-    "example": "lower interest rates to encourage borrowing and investment."
-  },
-  {
-    "term": "Conversely",
-    "category": "ECON Added",
-    "translation": "ในทางตรงกันข้าม",
-    "example": "low down spending in the economy. Conversely, when the economy is in a recession"
-  },
-  {
-    "term": "stability",
-    "category": "ECON Added",
-    "translation": "เสถียรภาพ/ความมั่นคง",
-    "example": "manages the money supply to maintain price stability"
-  },
-  {
-    "term": "worth",
-    "category": "ECON Added",
-    "translation": "คุณค่า",
-    "example": "which states that money available now is worth more than the same amount in the future"
-  },
-  {
-    "term": "through",
-    "category": "ECON Added",
-    "translation": "ผ่าน",
-    "example": "potential earning capacity through interest rates"
-  },
-  {
-    "term": "volatility",
-    "category": "ECON Added",
-    "translation": "ความผันผวน",
-    "example": "which are known for high volatility"
-  },
-  {
-    "term": "Step in",
-    "category": "ECON Added",
-    "translation": "เข้ามาแทรกแซง/มีบทบาท",
-    "example": "Governments often step in to provide public goods"
-  },
-  {
-    "term": "private companies",
-    "category": "ECON Added",
-    "translation": "บริษัทเอกชน",
-    "example": "these goods would not be produced enough by private companies."
-  },
-  {
-    "term": "provide",
-    "category": "ECON Added",
-    "translation": "จัดเตรียม",
-    "example": "Governments often step in to provide public goods"
-  },
-  {
-    "term": "harms",
-    "category": "ECON Added",
-    "translation": "อันตราย",
-    "example": "a negative externality that harms the health"
-  },
-  {
-    "term": "finished goods",
-    "category": "ECON Added",
-    "translation": "สินค้าสำเร็จรูป",
-    "example": "finished goods produced within a country"
-  },
-  {
-    "term": "Struggling",
-    "category": "ECON Added",
-    "translation": "ประสบปัญหา/ดิ้นรน",
-    "example": "unemployment rate often signals that the economy is struggling"
-  },
-  {
-    "term": "misleading",
-    "category": "ECON Added",
-    "translation": "ทำให้เข้าใจผิด",
-    "example": "nominal GDP can be misleading"
-  },
-  {
-    "term": "Rivalry in consumption",
-    "category": "ECON Added",
-    "translation": "การแข่งขันในการบริโภค(เป็นปรปักษ์)",
-    "example": "ใช้ทรัพยากรอย่างนึงแล้วไปลดโอกาสของอีกคน"
-  },
-  {
-    "term": "identical",
-    "category": "ECON Added",
-    "translation": "เหมือนกัน",
-    "example": null
-  },
-  {
-    "term": "excess capacity",
-    "category": "ECON Added",
-    "translation": "กำลังการผลิตส่วนเกิน",
-    "example": null
-  },
-  {
-    "term": "barriers",
-    "category": "ECON Added",
-    "translation": "กีดขวาง",
-    "example": null
-  },
-  {
-    "term": "exactly",
+    "term": "definitely",
     "category": "ECON Added",
     "translation": "อย่างแน่นอน",
-    "example": "He divided the coins exactly in half."
+    "example": "Joe definitely doesn't know how to drive a tractor."
   },
   {
-    "term": "each",
+    "term": "legal",
     "category": "ECON Added",
-    "translation": "แต่ละ",
-    "example": "The apples cost 50 cents each."
+    "translation": "ถูกกฎหมาย",
+    "example": "Legal wants this in writing."
   },
   {
-    "term": "estimate",
+    "term": "adopted",
     "category": "ECON Added",
-    "translation": "ประมาณการ",
-    "example": null
+    "translation": "นำมาใช้",
+    "example": "He adopted a new look in order to fit in with his new workmates."
   },
   {
-    "term": "precisely",
+    "term": "accurately",
     "category": "ECON Added",
-    "translation": "แม่นยำ",
-    "example": "I always try to express myself precisely."
+    "translation": "ถูกต้อง",
+    "example": ""
   },
   {
-    "term": "diminishing",
+    "term": "genuine savings(GS)",
     "category": "ECON Added",
-    "translation": "ลดลง",
-    "example": null
+    "translation": "การออมที่แท้จริง",
+    "example": "เงินออมมวลรวม + ลงทุนในทุนมนุษย์ - ค่าเสื่อมสภาพ - หดตัวของทรพยากร - ความเสียหายจากมลพิษ"
   },
   {
-    "term": "prohibits",
+    "term": "versus",
     "category": "ECON Added",
-    "translation": "ห้าม",
-    "example": "government prohibits all imports of good y"
-  },
-  {
-    "term": "burden",
-    "category": "ECON Added",
-    "translation": "ภาระ",
-    "example": "a ship of a hundred tons burden"
-  },
-  {
-    "term": "military",
-    "category": "ECON Added",
-    "translation": "ทหาร",
-    "example": "increased military spending"
-  },
-  {
-    "term": "mandatory",
-    "category": "ECON Added",
-    "translation": "บังคับ",
-    "example": "elimination of mandatory school attendance laws"
-  },
-  {
-    "term": "elimination",
-    "category": "ECON Added",
-    "translation": "การกำจัด",
-    "example": null
-  },
-  {
-    "term": "residents",
-    "category": "ECON Added",
-    "translation": "ผู้อยู่อาศัย",
-    "example": "The tiger lily is a resident of Asia."
-  },
-  {
-    "term": "excludable",
-    "category": "ECON Added",
-    "translation": "กีดกัน หรือ ยกเว้นไได้",
-    "example": "Whatt kinds of goods are excludable"
-  },
-  {
-    "term": "Lenders",
-    "category": "ECON Added",
-    "translation": "ผู้ให้กู้",
-    "example": null
-  },
-  {
-    "term": "expected",
-    "category": "ECON Added",
-    "translation": "ที่คาดหวัง",
-    "example": "unexpected inflation"
-  },
-  {
-    "term": "propensity",
-    "category": "ECON Added",
-    "translation": "ความโน้มเอียง",
-    "example": "He has a propensity for lengthy discussions of certain favorite topics."
-  },
-  {
-    "term": "must either",
-    "category": "ECON Added",
-    "translation": "ต้องอย่างใดอย่างหนึ่ง",
-    "example": null
-  },
-  {
-    "term": "exceeds",
-    "category": "ECON Added",
-    "translation": "เกินกว่า,มากกว่า",
-    "example": "Price exceeds marginal cost(P>MC)"
-  },
-  {
-    "term": "restricting",
-    "category": "ECON Added",
-    "translation": "การจำกัด",
-    "example": "restricting imports"
-  },
-  {
-    "term": "illustrates",
-    "category": "ECON Added",
-    "translation": "แสดงให้เห็น",
-    "example": "We illustrate our definitions by including quotations or simple examples."
-  },
-  {
-    "term": "converted",
-    "category": "ECON Added",
-    "translation": "แปลงแล้ว",
-    "example": "How easily it can be converted into cash"
-  },
-  {
-    "term": "easily",
-    "category": "ECON Added",
-    "translation": "อย่างง่ายดาย",
-    "example": "How easily it can be converted into cash"
-  },
-  {
-    "term": "refers",
-    "category": "ECON Added",
-    "translation": "หมายถึง",
-    "example": "The liquidity of an asset refers to"
-  },
-  {
-    "term": "expenditures",
-    "category": "ECON Added",
-    "translation": "ค่าใช้จ่าย",
-    "example": "Lower government expenditures in thailand"
-  },
-  {
-    "term": "struggle",
-    "category": "ECON Added",
-    "translation": "ต่อสู้",
-    "example": "struggle with behavioral biases"
-  },
-  {
-    "term": "measure",
-    "category": "ECON Added",
-    "translation": "มาตรการ",
-    "example": "measure aim"
-  },
-  {
-    "term": "contractionary",
-    "category": "ECON Added",
-    "translation": "การหดตัว",
-    "example": "contractionary monetary policy"
-  },
-  {
-    "term": "circumstances",
-    "category": "ECON Added",
-    "translation": "สถานการณ์",
-    "example": null
-  },
-  {
-    "term": "simultaneously",
-    "category": "ECON Added",
-    "translation": "พร้อมกัน",
-    "example": "simultaneously fising inflation and rising unemployment"
-  },
-  {
-    "term": "cooperation",
-    "category": "ECON Added",
-    "translation": "การร่วมมือ",
-    "example": "without cooperation(ไม่มีการร่วมมือ)"
-  },
-  {
-    "term": "imposes",
-    "category": "ECON Added",
-    "translation": "imposes",
-    "example": "a country imposes a tariff"
-  },
-  {
-    "term": "essential",
-    "category": "ECON Added",
-    "translation": "จำเป็น",
-    "example": "understanding is essential"
-  },
-  {
-    "term": "financial instruments",
-    "category": "ECON Added",
-    "translation": "เครื่องมือทางการเงิน",
-    "example": null
-  },
-  {
-    "term": "practices",
-    "category": "ECON Added",
-    "translation": "การปฎิบัติ",
-    "example": "He will need lots of practice with the lines before he performs them."
-  },
-  {
-    "term": "vital role",
-    "category": "ECON Added",
-    "translation": "บทบาทสำคัญ",
-    "example": "exchange rate plays a vital role"
-  },
-  {
-    "term": "However",
-    "category": "ECON Added",
-    "translation": "อย่างไรก็ตาม",
-    "example": "He told me not to do it. I, however, did it anyway. / I did it anyway, however. / (sometimes proscribed:) However, I did it anyway."
-  },
-  {
-    "term": "negotiates",
-    "category": "ECON Added",
-    "translation": "เจรจา",
-    "example": "the government negotiates to redduce tariffs"
-  },
-  {
-    "term": "such",
-    "category": "ECON Added",
-    "translation": "เช่น",
-    "example": null
-  },
-  {
-    "term": "elsewhere",
-    "category": "ECON Added",
-    "translation": "ที่อื่น",
-    "example": null
-  },
-  {
-    "term": "warehous",
-    "category": "ECON Added",
-    "translation": "คลังสินค้า",
-    "example": "in a cold storage warehous"
-  },
-  {
-    "term": "storage",
-    "category": "ECON Added",
-    "translation": "การจัดเก็บ",
-    "example": "in a cold storage warehous"
-  },
-  {
-    "term": "Collude",
-    "category": "ECON Added",
-    "translation": "สมรู้ร่วมคิด",
-    "example": "firms do not collude"
-  },
-  {
-    "term": "aggregate",
-    "category": "ECON Added",
-    "translation": "การรวมกัน",
-    "example": "aaggregate demand"
-  },
-  {
-    "term": "incentive",
-    "category": "ECON Added",
-    "translation": "แรงจูงใจ",
-    "example": "I have no incentive to do housework right now."
-  },
-  {
-    "term": "depositing",
-    "category": "ECON Added",
-    "translation": "การฝาก",
-    "example": "A crocodile deposits her eggs in the sand."
-  },
-  {
-    "term": "hold",
-    "category": "ECON Added",
-    "translation": "ถือ",
-    "example": "Keep a firm hold on the handlebars."
-  },
-  {
-    "term": "due",
-    "category": "ECON Added",
-    "translation": "เนื่องจาก",
-    "example": "Give him his due — he is a good actor."
-  },
-  {
-    "term": "response",
-    "category": "ECON Added",
-    "translation": "การตอบสนอง",
-    "example": null
-  },
-  {
-    "term": "rightward",
-    "category": "ECON Added",
-    "translation": "ไปทางขวา",
-    "example": "the rightward shift"
-  },
-  {
-    "term": "borrowing",
-    "category": "ECON Added",
-    "translation": "กู้",
-    "example": "to borrow the style, manner, or opinions of another"
-  },
-  {
-    "term": "constant",
-    "category": "ECON Added",
-    "translation": "คงที่",
-    "example": "the price level will be constant"
-  },
-  {
-    "term": "comletely flexible",
-    "category": "ECON Added",
-    "translation": "ยืดหยุ่นอย่างสมบูรณ์",
-    "example": null
-  },
-  {
-    "term": "wages",
-    "category": "ECON Added",
-    "translation": "ค่าจ้าง",
-    "example": "Before her promotion, her wages were 20% less."
-  },
-  {
-    "term": "against",
-    "category": "ECON Added",
-    "translation": "ต่อต้าน",
-    "example": "It is hard work to swim against the current."
-  },
-  {
-    "term": "domestic",
-    "category": "ECON Added",
-    "translation": "ในประเทศ",
-    "example": "2005: Bellingham-Whatcom County Commission Against Domestic Violence, Domestic Violence in Whatcom County (read on the Whatcom County website athttps//web.archive.org/web/20060618212243/http://www.co.whatcom.wa.us/boards/dv_whatcom042505.pdf on 20 May 2006) - The number of “verbal domestics” (where law enforcement determines that no assault has occurred and where no arrest is made), decreased significantly."
-  },
-  {
-    "term": "permission",
-    "category": "ECON Added",
-    "translation": "การอนุณาติ",
-    "example": "the permission of a central bank"
-  },
-  {
-    "term": "depends",
-    "category": "ECON Added",
-    "translation": "ขึ้นอยู่กับ",
-    "example": "We would like to go skiing, but it depends on the amount of snow."
-  },
-  {
-    "term": "commercial",
-    "category": "ECON Added",
-    "translation": "เชิงพาณิชย์(การค้า)",
-    "example": null
-  },
-  {
-    "term": "fuel",
-    "category": "ECON Added",
-    "translation": "เชื้อเพลิง",
-    "example": "His books were fuel for the revolution."
-  },
-  {
-    "term": "shortages",
-    "category": "ECON Added",
-    "translation": "ความขาดแคลน",
-    "example": null
-  },
-  {
-    "term": "widespread",
-    "category": "ECON Added",
-    "translation": "แพร่หลาย",
-    "example": null
-  },
-  {
-    "term": "harvests",
-    "category": "ECON Added",
-    "translation": "การเก็บเกี่ยว",
-    "example": "Harvest is usually very damp and rainy."
-  },
-  {
-    "term": "typically",
-    "category": "ECON Added",
-    "translation": "โดยทั่วไป",
-    "example": null
-  },
-  {
-    "term": "Laissez Faire Economic Theory",
-    "category": "ECON Added",
-    "translation": "ทุนนิยม",
-    "example": "รัฐไม่ยุ่งเลย"
-  },
-  {
-    "term": "Neoliberal Theory",
-    "category": "ECON Added",
-    "translation": "เสรีนิยม",
-    "example": null
-  },
-  {
-    "term": "Marxist theory",
-    "category": "ECON Added",
-    "translation": "สังคมนิยม",
-    "example": null
-  },
-  {
-    "term": "Depenency Theory",
-    "category": "ECON Added",
-    "translation": "ประเทศที่กำลังพัฒนาต้องพึ่งประเทศอื่น",
-    "example": null
-  },
-  {
-    "term": "multinational",
-    "category": "ECON Added",
-    "translation": "หลายชาติ",
-    "example": "เช่นบริษัทข้ามชาติ"
-  },
-  {
-    "term": "argument",
-    "category": "ECON Added",
-    "translation": "การถเถียง",
-    "example": "Parameters are like labeled fillable blanks used to define a function whereas arguments are passed to a function when calling it, filling in those blanks."
-  },
-  {
-    "term": "counted",
-    "category": "ECON Added",
-    "translation": "นับ",
-    "example": "Can you count to a hundred?"
-  },
-  {
-    "term": "Ricardo's tradeoff",
-    "category": "ECON Added",
-    "translation": "ทฤษฎีเรื่องการผลิต",
-    "example": "ควรผลิตสิ่งที่ถนัดและเสียโอกาสน้อยยกว่า"
-  },
-  {
-    "term": "short-run disequilibrium",
-    "category": "ECON Added",
-    "translation": "ความไม่สมดุลในระยะสั้น",
-    "example": "AD != AS"
-  },
-  {
-    "term": "recession",
-    "category": "ECON Added",
-    "translation": "ภาวะเศรษฐกิจถดถอย",
-    "example": "ขายของไม่ออก"
-  },
-  {
-    "term": "Nationalize",
-    "category": "ECON Added",
-    "translation": "โอนกิจการ",
-    "example": "ทำให้เป็นของรัฐ"
-  },
-  {
-    "term": "pricing",
-    "category": "ECON Added",
-    "translation": "การกำหนดราคา",
-    "example": "to price eggs"
-  },
-  {
-    "term": "Regulate",
-    "category": "ECON Added",
-    "translation": "ควบคุม",
-    "example": "to regulate a watch, i.e. adjust its rate of running so that it will keep approximately standard time"
-  },
-  {
-    "term": "whether",
-    "category": "ECON Added",
-    "translation": "ไม่ว่าจะ",
-    "example": "He chose the correct answer, but I don't know whether it was by luck or (whether it was) by skill."
-  },
-  {
-    "term": "elastic",
-    "category": "ECON Added",
-    "translation": "E > 1",
-    "example": "running shorts use elastic to eliminate the need for a belt"
-  },
-  {
-    "term": "separate",
-    "category": "ECON Added",
-    "translation": "แยก",
-    "example": "แยก2บริษัท"
-  },
-  {
-    "term": "likely",
-    "category": "ECON Added",
-    "translation": "มีแนวโน้ม",
-    "example": "Rain is likely later this afternoon."
-  },
-  {
-    "term": "expansion",
-    "category": "ECON Added",
-    "translation": "การขยายตัว",
-    "example": "การขยายตัวงบประมาณของรัฐ"
-  },
-  {
-    "term": "favorable",
-    "category": "ECON Added",
-    "translation": "เอื้ออำนวย",
-    "example": "The candidate wearing the business suite made a favourable impression."
-  },
-  {
-    "term": "redduction",
-    "category": "ECON Added",
-    "translation": "การลดลง",
-    "example": null
-  },
-  {
-    "term": "operates",
-    "category": "ECON Added",
-    "translation": "operates",
-    "example": "to operate a machine"
-  },
-  {
-    "term": "resources",
-    "category": "ECON Added",
-    "translation": "ทรัพยากร",
-    "example": "a man/woman of resource"
-  },
-  {
-    "term": "since",
-    "category": "ECON Added",
-    "translation": "since",
-    "example": "A short/long time since"
-  },
-  {
-    "term": "fewer",
-    "category": "ECON Added",
-    "translation": "น้อยลง",
-    "example": null
-  },
-  {
-    "term": "individuals",
-    "category": "ECON Added",
-    "translation": "บุคคล",
-    "example": "He is an unusual individual."
-  },
-  {
-    "term": "less",
-    "category": "ECON Added",
-    "translation": "น้อยลง",
-    "example": "I have less to do today than yesterday."
-  },
-  {
-    "term": "ensure",
-    "category": "ECON Added",
-    "translation": "ทำให้มั่นใจ",
-    "example": "I use an alarm clock to ensure that I get up on time."
-  },
-  {
-    "term": "intervene",
-    "category": "ECON Added",
-    "translation": "แทรกแซง",
-    "example": "The police had to be called to intervene in the fight."
-  },
-  {
-    "term": "effective",
-    "category": "ECON Added",
-    "translation": "ประสิทธิภาพ",
-    "example": "The pill is an effective method of birth control."
-  },
-  {
-    "term": "Austerity",
-    "category": "Exam Logic",
-    "translation": "นโยบายรัดเข็มขัดทางการคลัง",
-    "example": "การลดรายจ่ายรัฐบาลหรือขึ้นภาษีเพื่อแก้หนี้สาธารณะ"
-  },
-  {
-    "term": "Heuristic",
-    "category": "Exam Logic",
-    "translation": "ทางลัดทางความคิด",
-    "example": "การคิดเอาเองแบบรวดเร็ว ซึ่งอาจนำไปสู่ความลำเอียง"
-  },
-  {
-    "term": "Fractional Reserve",
-    "category": "Exam Logic",
-    "translation": "การสำรองเงินสดไว้เพียงบางส่วน",
-    "example": "หลักการที่ธนาคารไม่ต้องเก็บเงินฝากไว้ 100%"
-  },
-  {
-    "term": "Differentiated",
-    "category": "Exam Logic",
-    "translation": "มีความแตกต่างกัน",
-    "example": "ลักษณะของสินค้าในตลาดกึ่งผูกขาด"
-  },
-  {
-    "term": "Rectangular hyperbola",
-    "category": "Exam Logic",
-    "translation": "ไฮเพอร์โบลาแบบมุมฉาก",
-    "example": "รูปทรงเส้น Demand ที่มีความยืดหยุ่นเท่ากับ 1 เสมอ"
-  },
-  {
-    "term": "Steady state",
-    "category": "Exam Logic",
-    "translation": "สภาวะคงตัว",
-    "example": "จุดที่การลงทุนใหม่เท่ากับค่าเสื่อมสภาพ ทำให้รายได้ต่อหัวคงที่"
-  },
-  {
-    "term": "Anticipate",
-    "category": "Exam Logic",
-    "translation": "คาดการณ์ไว้ล่วงหน้า",
-    "example": "ความคาดหวังของประชาชนซึ่งมีผลต่อนโยบายรัฐ"
-  },
-  {
-    "term": "Default",
-    "category": "Exam Logic",
-    "translation": "ผิดนัดชำระหนี้ / ค่าตั้งต้น",
-    "example": "ใช้ในการเงินคือเบี้ยวหนี้ ใช้ในพฤติกรรมคือตัวเลือกดั้งเดิม"
-  },
-  {
-    "term": "Offset",
-    "category": "Exam Logic",
-    "translation": "ชดเชย / หักล้างกัน",
-    "example": "ผลกระทบหนึ่งหักล้างกับอีกผลกระทบหนึ่ง"
-  },
-  {
-    "term": "Straight line",
-    "category": "Exam Logic",
-    "translation": "เส้นตรง",
-    "example": "มักสื่อถึงอัตราที่คงที่ เช่น Opportunity cost คงที่"
-  },
-  {
-    "term": "Bowed outward",
-    "category": "Exam Logic",
-    "translation": "โค้งออกจากจุดกำเนิด",
-    "example": "ลักษณะเส้น PPF ที่แสดงถึงต้นทุนค่าเสียโอกาสที่เพิ่มขึ้น"
-  },
-  {
-    "term": "Ambiguous",
-    "category": "Exam Logic",
-    "translation": "กำกวม / สรุปไม่ได้แน่นอน",
-    "example": "คำนี้มักโผล่ในช้อยส์เมื่อทิศทางกราฟไม่ชัดเจน"
-  },
-  {
-    "term": "Cryptocurrencies",
-    "category": "Digital Finance",
-    "translation": "เงินตราดิจิทัล",
-    "example": "สกุลเงินเข้ารหัสที่ใช้บล็อกเชน"
-  },
-  {
-    "term": "Ponzi Scheme",
-    "category": "Digital Finance",
-    "translation": "แชร์ลูกโซ่",
-    "example": "การนำเงินจากนักลงทุนรายใหม่มาจ่ายรายเก่าเป็นทอดๆ"
-  },
-  {
-    "term": "Phishing",
-    "category": "Digital Finance",
-    "translation": "การฟิชชิง",
-    "example": "การหลอกลวงเพื่อขโมยข้อมูลส่วนตัวออนไลน์"
-  },
-  {
-    "term": "Decentralized Finance (DeFi)",
-    "category": "Digital Finance",
-    "translation": "การเงินแบบกระจายศูนย์",
-    "example": "บริการทางการเงินที่ไม่ต้องผ่านตัวกลางอย่างธนาคาร"
-  },
-  {
-    "term": "Blockchain",
-    "category": "Digital Finance",
-    "translation": "บล็อกเชน",
-    "example": "เทคโนโลยีเบื้องหลังคริปโตที่เน้นความปลอดภัยและกระจายศูนย์"
-  },
-  {
-    "term": "Crowdfunding",
-    "category": "Digital Finance",
-    "translation": "การระดมทุนมวลชน",
-    "example": "มีทั้งแบบ Donation (บริจาค) และ Equity (ถือหุ้น)"
-  },
-  {
-    "term": "Deductible Expenses",
-    "category": "Finance",
-    "translation": "ค่าใช้จ่ายที่หักลดหย่อนได้",
-    "example": "ส่วนที่นำมาลบออกจากรายได้เพื่อลดภาระภาษี"
-  },
-  {
-    "term": "Taxable Income",
-    "category": "Finance",
-    "translation": "เงินได้พึงประเมิน",
-    "example": "รายได้ที่เหลือหลังหักค่าใช้จ่ายและลดหย่อนเพื่อนำมาคำนวณภาษี"
-  },
-  {
-    "term": "Progressive Tax",
-    "category": "Finance",
-    "translation": "ภาษีอัตราก้าวหน้า",
-    "example": "ยิ่งมีรายได้มาก ยิ่งต้องจ่ายภาษีในอัตราที่สูงขึ้น"
-  },
-  {
-    "term": "Unsystematic Risk",
-    "category": "Finance",
-    "translation": "ความเสี่ยงเฉพาะตัว",
-    "example": "ความเสี่ยงที่ลดได้ด้วยการกระจายการลงทุน (Diversification)"
-  },
-  {
-    "term": "Systematic Risk (Beta)",
-    "category": "Finance",
-    "translation": "ความเสี่ยงที่เป็นระบบ",
-    "example": "ความเสี่ยงที่เกิดจากตลาดรวม (กระจายความเสี่ยงไม่ได้) วัดด้วยค่า Beta"
-  },
-  {
-    "term": "Payback Period",
-    "category": "Finance",
-    "translation": "ระยะเวลาคืนทุน",
-    "example": "ระยะเวลาที่เงินสดรับจากโครงการจะเท่ากับเงินลงทุนเริ่มแรก"
-  },
-  {
-    "term": "Required Rate of Return (RRR)",
-    "category": "Finance",
-    "translation": "อัตราผลตอบแทนที่ต้องการ",
-    "example": "เกณฑ์ขั้นต่ำที่นักลงทุนจะยอมรับเพื่อลงทุนในโครงการ"
-  },
-  {
-    "term": "Portfolio",
-    "category": "Finance",
-    "translation": "พอร์ตการลงทุน",
-    "example": "กลุ่มสินทรัพย์ทั้งหมดที่นักลงทุนถือครอง"
-  },
-  {
-    "term": "Risk Neutral",
-    "category": "Finance",
-    "translation": "เฉยๆ ต่อความเสี่ยง",
-    "example": "นักลงทุนที่สนใจแค่ผลตอบแทนคาดหวัง ไม่สนใจระดับความเสี่ยง"
-  },
-  {
-    "term": "Risk Averse",
-    "category": "Finance",
-    "translation": "กลัวความเสี่ยง",
-    "example": "นักลงทุนที่ต้องการผลตอบแทนชดเชยหากต้องรับความเสี่ยงเพิ่ม"
-  },
-  {
-    "term": "Liquidity",
-    "category": "Finance",
-    "translation": "สภาพคล่อง",
-    "example": "ความง่ายในการเปลี่ยนสินทรัพย์เป็นเงินสด"
-  },
-  {
-    "term": "Premiums",
-    "category": "Finance",
-    "translation": "ค่าเบี้ยประกัน",
-    "example": "เงินที่ต้องจ่ายเพื่อซื้อความคุ้มครองความเสี่ยง"
-  },
-  {
-    "term": "Derivatives",
-    "category": "Finance",
-    "translation": "ตราสารอนุพันธ์",
-    "example": "สัญญาที่มูลค่าขึ้นอยู่กับสินทรัพย์อ้างอิง"
-  },
-  {
-    "term": "Diversification",
-    "category": "Finance",
-    "translation": "การกระจายความเสี่ยง",
-    "example": "การลงทุนในสินทรัพย์หลากหลายประเภท (อย่าใส่ไข่ไว้ในตะกร้าใบเดียว)"
-  },
-  {
-    "term": "Bonds",
-    "category": "Finance",
-    "translation": "พันธบัตร",
-    "example": "ตราสารหนี้ที่ออกโดยรัฐบาลหรือเอกชน"
-  },
-  {
-    "term": "Stocks",
-    "category": "Finance",
-    "translation": "หุ้น",
-    "example": "ตราสารแสดงความเป็นเจ้าของในบริษัท"
-  },
-  {
-    "term": "Time Value of Money",
-    "category": "Finance",
-    "translation": "มูลค่าของเงินตามเวลา",
-    "example": "เงิน 1 บาทวันนี้มีค่ามากกว่า 1 บาทในอนาคต"
-  },
-  {
-    "term": "Risk Management",
-    "category": "Finance",
-    "translation": "การจัดการความเสี่ยง",
-    "example": "การควบคุมผลกระทบจากความไม่แน่นอน"
-  },
-  {
-    "term": "Investment",
-    "category": "Finance",
-    "translation": "การลงทุน",
-    "example": "การนำเงินไปใช้เพื่อแสวงหาผลตอบแทน"
-  },
-  {
-    "term": "Credit Score",
-    "category": "Finance",
-    "translation": "คะแนนเครดิต",
-    "example": "ตัวชี้วัดความน่าเชื่อถือในการชำระหนี้"
-  },
-  {
-    "term": "Compound Interest",
-    "category": "Finance",
-    "translation": "ดอกเบี้ยทบต้น",
-    "example": "ดอกเบี้ยที่คิดจากเงินต้นบวกดอกเบี้ยสะสม"
-  },
-  {
-    "term": "Central Bank",
-    "category": "Finance",
-    "translation": "ธนาคารกลาง",
-    "example": "สถาบันควบคุมนโยบายการเงินของประเทศ"
-  },
-  {
-    "term": "Budgeting",
-    "category": "Finance",
-    "translation": "การทำงบประมาณ",
-    "example": "การวางแผนรายรับรายจ่าย"
-  },
-  {
-    "term": "Debt Management",
-    "category": "Finance",
-    "translation": "การจัดการหนี้สิน",
-    "example": "การบริหารหนี้ให้มีประสิทธิภาพ"
-  },
-  {
-    "term": "Financial Planning",
-    "category": "Finance",
-    "translation": "การวางแผนการเงิน",
-    "example": "การกำหนดเป้าหมายและจัดสรรการเงิน"
-  },
-  {
-    "term": "Currency Union",
-    "category": "Int. Economics",
-    "translation": "สหภาพศุลกากร/เงินตรา",
-    "example": "กลุ่มประเทศที่ใช้เงินสกุลเดียวกัน เช่น ยูโรโซน"
-  },
-  {
-    "term": "Capital Flight",
-    "category": "Int. Economics",
-    "translation": "เงินทุนไหลออกฉับพลัน",
-    "example": "มักเกิดเมื่อนักลงทุนตกใจกลัววิกฤตเศรษฐกิจในประเทศนั้น"
-  },
-  {
-    "term": "Currency Board",
-    "category": "Int. Economics",
-    "translation": "ระบบคณะกรรมการเงินตรา",
-    "example": "การผูกค่าเงินตัวเองไว้กับสกุลเงินอื่นอย่างถาวร (เช่น ฮ่องกง)"
-  },
-  {
-    "term": "World Bank",
-    "category": "Int. Economics",
-    "translation": "ธนาคารโลก",
-    "example": "องค์กรให้กู้ยืมเพื่อการพัฒนา"
-  },
-  {
-    "term": "Terms of Trade (TOT)",
-    "category": "Int. Economics",
-    "translation": "อัตราการแลกเปลี่ยนสินค้า",
-    "example": "อัตราส่วนระหว่างราคาสินค้าส่งออกต่อราคาสินค้านำเข้า"
-  },
-  {
-    "term": "Absolute Advantage",
-    "category": "Int. Economics",
-    "translation": "การได้เปรียบเด็ดขาด",
-    "example": "การผลิตสินค้าได้มากกว่าด้วยทรัพยากรเท่ากัน"
-  },
-  {
-    "term": "Comparative Advantage",
-    "category": "Int. Economics",
-    "translation": "การได้เปรียบโดยเปรียบเทียบ",
-    "example": "การผลิตสินค้าด้วยต้นทุนค่าเสียโอกาสที่ต่ำกว่า"
-  },
-  {
-    "term": "Current Account",
-    "category": "Int. Economics",
-    "translation": "บัญชีเดินสะพัด",
-    "example": "บันทึกการส่งออก-นำเข้าสินค้า บริการ และรายได้ระหว่างประเทศ"
-  },
-  {
-    "term": "Depreciate",
-    "category": "Int. Economics",
-    "translation": "ค่าเงินอ่อนค่าลง",
-    "example": "ค่าเงินมีมูลค่าลดลงเมื่อเทียบกับสกุลอื่น"
-  },
-  {
-    "term": "Appreciate",
-    "category": "Int. Economics",
-    "translation": "ค่าเงินแข็งค่าขึ้น",
-    "example": "ค่าเงินมีมูลค่าเพิ่มขึ้นเมื่อเทียบกับสกุลอื่น"
-  },
-  {
-    "term": "Trade Deficit",
-    "category": "Int. Economics",
-    "translation": "การขาดดุลการค้า",
-    "example": "มูลค่าสินค้านำเข้ามากกว่าสินค้าส่งออก"
-  },
-  {
-    "term": "Tariffs",
-    "category": "Int. Economics",
-    "translation": "กำแพงภาษีนำเข้า",
-    "example": "ภาษีที่เก็บจากสินค้านำเข้า"
-  },
-  {
-    "term": "Interest Rate Parity",
-    "category": "Int. Economics",
-    "translation": "ความเท่าเทียมกันของอัตราดอกเบี้ย",
-    "example": "ทฤษฎีที่บอกว่าส่วนต่างดอกเบี้ยสองประเทศสัมพันธ์กับค่าเงินล่วงหน้า"
-  },
-  {
-    "term": "Exchange Rates",
-    "category": "Int. Economics",
-    "translation": "อัตราแลกเปลี่ยน",
-    "example": "ราคาของสกุลเงินหนึ่งเมื่อเทียบกับอีกสกุลเงินหนึ่ง"
-  },
-  {
-    "term": "Currencies",
-    "category": "Int. Economics",
-    "translation": "สกุลเงิน",
-    "example": "เงินตราที่ใช้เป็นสื่อกลางในการแลกเปลี่ยน"
-  },
-  {
-    "term": "Protectionism",
-    "category": "Int. Economics",
-    "translation": "นโยบายการปกป้องทางการค้า",
-    "example": "การกีดกันการนำเข้าเพื่อปกป้องอุตสาหกรรมในประเทศ"
-  },
-  {
-    "term": "Gains from Trade",
-    "category": "Int. Economics",
-    "translation": "ผลประโยชน์จากการค้า",
-    "example": "กำไรหรือประโยชน์ที่เกิดขึ้นเมื่อมีการค้าขายระหว่างกัน"
-  },
-  {
-    "term": "Specialization",
-    "category": "Int. Economics",
-    "translation": "การแบ่งงานกันทำตามความถนัด",
-    "example": "การมุ่งเน้นผลิตสิ่งที่ตนเองถนัดที่สุด"
-  },
-  {
-    "term": "Laffer Curve",
-    "category": "Macroeconomics",
-    "translation": "เส้นโค้งแลฟเฟอร์",
-    "example": "แสดงความสัมพันธ์ระหว่างอัตราภาษีกับรายได้ภาษีของรัฐ"
-  },
-  {
-    "term": "Mundell-Fleming Model",
-    "category": "Macroeconomics",
-    "translation": "แบบจำลองมุนเดลล์-เฟลมมิง",
-    "example": "วิเคราะห์ผลของนโยบายเงิน/คลังภายใต้ระบบแลกเปลี่ยนต่างๆ"
-  },
-  {
-    "term": "Steady State",
-    "category": "Macroeconomics",
-    "translation": "สภาวะคงตัว",
-    "example": "จุดที่การลงทุนใหม่เท่ากับค่าเสื่อมสภาพ ทำให้รายได้ต่อหัวคงที่"
-  },
-  {
-    "term": "Solow Growth Model",
-    "category": "Macroeconomics",
-    "translation": "แบบจำลองการเติบโตของโซโลว์",
-    "example": "เน้นการออม การเพิ่มประชากร และเทคโนโลยีที่มีผลต่อความมั่งคั่ง"
-  },
-  {
-    "term": "Liquidity Trap",
-    "category": "Macroeconomics",
-    "translation": "กับดักสภาพคล่อง",
-    "example": "ช่วงที่ดอกเบี้ยต่ำมากจนนโยบายการเงินกระตุ้นเศรษฐกิจไม่ได้"
-  },
-  {
-    "term": "Gini Coefficient",
-    "category": "Macroeconomics",
-    "translation": "สัมประสิทธิ์จีนี",
-    "example": "ดัชนีวัดความเหลื่อมล้ำ (0 = เท่าเทียม, 1 = เหลื่อมล้ำสุด)"
-  },
-  {
-    "term": "Shoe Leather Costs",
-    "category": "Macroeconomics",
-    "translation": "ต้นทุนจากการถือเงินสดลดลง",
-    "example": "ต้นทุนที่เกิดจากการต้องวิ่งไปธนาคารบ่อยขึ้นช่วงเงินเฟ้อ"
-  },
-  {
-    "term": "Hyperinflation",
-    "category": "Macroeconomics",
-    "translation": "เงินเฟ้อรุนแรง",
-    "example": "เงินเฟ้อที่สูงมากจนเงินแทบไร้ค่า"
-  },
-  {
-    "term": "Multiplier",
-    "category": "Macroeconomics",
-    "translation": "ตัวคูณทางเศรษฐกิจ",
-    "example": "การใช้จ่ายเพิ่มขึ้น 1 หน่วย ทำให้รายได้รวมเพิ่มขึ้นหลายเท่า"
-  },
-  {
-    "term": "Budget Deficit",
-    "category": "Macroeconomics",
-    "translation": "การขาดดุลงบประมาณ",
-    "example": "รัฐบาลใช้จ่ายมากกว่ารายได้ที่เก็บได้"
-  },
-  {
-    "term": "Keynesian Economist",
-    "category": "Macroeconomics",
-    "translation": "นักเศรษฐศาสตร์แนวเคนส์",
-    "example": "กลุ่มที่เชื่อว่ารัฐควรแทรกแซงเมื่อเศรษฐกิจตกต่ำ"
-  },
-  {
-    "term": "Phillips Curve",
-    "category": "Macroeconomics",
-    "translation": "เส้นโค้งฟิลลิปส์",
-    "example": "แสดงความสัมพันธ์ที่ต้องแลกกัน (Trade-off) ระหว่างเงินเฟ้อกับการว่างงาน"
-  },
-  {
-    "term": "Crowding-out Effect",
-    "category": "Macroeconomics",
-    "translation": "ผลของการแย่งชิงเงินทุนของภาครัฐ",
-    "example": "รัฐกู้เงินมากทำให้ดอกเบี้ยขึ้น เอกชนจึงลงทุนลดลง"
-  },
-  {
-    "term": "Discount Rate",
-    "category": "Macroeconomics",
-    "translation": "อัตราดอกเบี้ยเงินกู้ยืมจากธนาคารกลาง",
-    "example": "ดอกเบี้ยที่ธนาคารกลางคิดกับธนาคารพาณิชย์"
-  },
-  {
-    "term": "Open Market Purchase",
-    "category": "Macroeconomics",
-    "translation": "การซื้อคืนพันธบัตรโดยธนาคารกลาง",
-    "example": "นโยบายเพิ่มปริมาณเงินในระบบ"
-  },
-  {
-    "term": "Reserve Requirements",
-    "category": "Macroeconomics",
-    "translation": "อัตราเงินสำรองที่ต้องดำรง",
-    "example": "สัดส่วนเงินฝากที่ธนาคารพาณิชย์ต้องเก็บไว้กับธนาคารกลาง"
-  },
-  {
-    "term": "Money Supply",
-    "category": "Macroeconomics",
-    "translation": "ปริมาณเงิน",
-    "example": "จำนวนเงินทั้งหมดที่หมุนเวียนในระบบเศรษฐกิจ"
-  },
-  {
-    "term": "GDP (Gross Domestic Product)",
-    "category": "Macroeconomics",
-    "translation": "ผลิตภัณฑ์มวลรวมในประเทศ",
-    "example": "มูลค่าตลาดของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตในประเทศ"
-  },
-  {
-    "term": "Stagflation",
-    "category": "Macroeconomics",
-    "translation": "เงินเฟ้อสูงขณะเศรษฐกิจถดถอย",
-    "example": "สภาวะที่เงินเฟ้อสูงและการว่างงานสูงพร้อมกัน"
-  },
-  {
-    "term": "Inequality",
-    "category": "Macroeconomics",
-    "translation": "ความเหลื่อมล้ำ",
-    "example": "ความไม่เท่าเทียมทางรายได้และสินทรัพย์"
-  },
-  {
-    "term": "Institutions",
-    "category": "Macroeconomics",
-    "translation": "สถาบัน",
-    "example": "กฎเกณฑ์หรือองค์กรที่เป็นกรอบการทำงานของเศรษฐกิจ"
-  },
-  {
-    "term": "Crises",
-    "category": "Macroeconomics",
-    "translation": "วิกฤตการณ์",
-    "example": "ภาวะตกต่ำทางเศรษฐกิจอย่างรุนแรง"
-  },
-  {
-    "term": "Economic Fluctuations",
-    "category": "Macroeconomics",
-    "translation": "ความผันผวนทางเศรษฐกิจ",
-    "example": "วัฏจักรเศรษฐกิจขึ้นๆ ลงๆ"
-  },
-  {
-    "term": "Fiscal Policy",
-    "category": "Macroeconomics",
-    "translation": "นโยบายการคลัง",
-    "example": "การใช้จ่ายและภาษีของรัฐบาล"
-  },
-  {
-    "term": "Monetary Policy",
-    "category": "Macroeconomics",
-    "translation": "นโยบายการเงิน",
-    "example": "การควบคุมปริมาณเงินและดอกเบี้ยโดยธนาคารกลาง"
-  },
-  {
-    "term": "AD-AS Model",
-    "category": "Macroeconomics",
-    "translation": "แบบจำลองอุปสงค์-อุปทานรวม",
-    "example": "ใช้ดูความสัมพันธ์ระหว่างระดับราคากับผลผลิตรวม"
-  },
-  {
-    "term": "Long-run Growth",
-    "category": "Macroeconomics",
-    "translation": "การเติบโตระยะยาว",
-    "example": "การขยายตัวของระดับการผลิตในระยะยาว"
-  },
-  {
-    "term": "Unemployment",
-    "category": "Macroeconomics",
-    "translation": "การว่างงาน",
-    "example": "ผู้ที่อยู่ในวัยแรงงาน ต้องการทำงาน แต่หางานทำไม่ได้"
-  },
-  {
-    "term": "Inflation",
-    "category": "Macroeconomics",
-    "translation": "เงินเฟ้อ",
-    "example": "ภาวะที่ระดับราคาสินค้าทั่วไปเพิ่มขึ้นอย่างต่อเนื่อง"
-  },
-  {
-    "term": "Income",
-    "category": "Macroeconomics",
-    "translation": "รายได้",
-    "example": "ผลตอบแทนจากการทำงานหรือการลงทุน"
-  },
-  {
-    "term": "Macroeconomic Data",
-    "category": "Macroeconomics",
-    "translation": "ข้อมูลเศรษฐกิจมหภาค",
-    "example": "ตัวเลขสถิติภาพรวม เช่น GDP, เงินเฟ้อ"
-  },
-  {
-    "term": "Nudge",
-    "category": "Behavioral Econ",
-    "translation": "การสะกิด",
-    "example": "นโยบายที่จูงใจให้คนทำสิ่งที่ดีโดยไม่ใช้ออกกฎบังคับ"
-  },
-  {
-    "term": "Availability Heuristic",
-    "category": "Behavioral Econ",
-    "translation": "การตัดสินใจจากสิ่งที่นึกออกง่าย",
-    "example": "การคิดว่าเหตุการณ์นั้นเกิดบ่อยเพราะเพิ่งเห็นข่าว (เช่น กลัวเครื่องบินตก)"
-  },
-  {
-    "term": "Anchoring Bias",
-    "category": "Behavioral Econ",
-    "translation": "การยึดติดกับสมอ",
-    "example": "การตัดสินใจโดยอิงจากตัวเลขแรกที่เห็น แม้ตัวเลขนั้นจะไม่เกี่ยวกัน"
-  },
-  {
-    "term": "Loss Aversion",
-    "category": "Behavioral Econ",
-    "translation": "การเกลียดชังความสูญเสีย",
-    "example": "ความรู้สึกเจ็บปวดจากการเสียเงิน 100 บาท มากกว่าความดีใจที่ได้เงิน 100 บาท"
-  },
-  {
-    "term": "Status Quo Bias",
-    "category": "Behavioral Econ",
-    "translation": "ความลำเอียงต่อสถานะเดิม",
-    "example": "แนวโน้มที่คนจะเลือกตัวเลือกเดิม (Default) มากกว่าการเปลี่ยนใหม่"
-  },
-  {
-    "term": "Negative Externality",
-    "category": "Market Failures",
-    "translation": "ผลกระทบภายนอกเชิงลบ",
-    "example": "เช่น โรงงานปล่อยควันพิษทำให้เพื่อนบ้านป่วย"
-  },
-  {
-    "term": "Positive Externality",
-    "category": "Market Failures",
-    "translation": "ผลกระทบภายนอกเชิงบวก",
-    "example": "เช่น การฉีดวัคซีนที่ช่วยลดการแพร่เชื้อให้คนอื่นด้วย"
-  },
-  {
-    "term": "Pigouvian Tax",
-    "category": "Market Failures",
-    "translation": "ภาษีปิกู",
-    "example": "ภาษีที่เก็บเพื่อแก้ปัญหาผลกระทบภายนอกเชิงลบ เช่น ภาษีคาร์บอน"
-  },
-  {
-    "term": "Tragedy of the Commons",
-    "category": "Market Failures",
-    "translation": "โศกนาฏกรรมของทรัพยากรร่วม",
-    "example": "การที่คนใช้ทรัพยากรฟรีจนหมดสิ้น เช่น การจับปลาเกินขนาด"
-  },
-  {
-    "term": "Moral Hazard",
-    "category": "Market Failures",
-    "translation": "การผิดธรรมจรรยา",
-    "example": "เกิดหลังทำสัญญา เช่น พอมีประกันแล้วขับรถประมาทขึ้น"
-  },
-  {
-    "term": "Adverse Selection",
-    "category": "Market Failures",
-    "translation": "การคัดเลือกที่เป็นผลร้าย",
-    "example": "เกิดก่อนทำสัญญา เช่น คนสุขภาพไม่ดีแห่ไปทำประกัน (ข้อมูลไม่เท่ากัน)"
-  },
-  {
-    "term": "Deadweight Loss (DWL)",
-    "category": "Microeconomics",
-    "translation": "การสูญเสียส่วนเกินทางสังคม",
-    "example": "การสูญเสียประสิทธิภาพที่เกิดขึ้นเมื่อไม่มีดุลยภาพที่เหมาะสม"
-  },
-  {
-    "term": "Price Ceiling",
-    "category": "Microeconomics",
-    "translation": "การกำหนดราคาขั้นสูง",
-    "example": "เพดานราคาที่รัฐกำหนด (มักทำให้เกิดสินค้าขาดแคลน)"
-  },
-  {
-    "term": "Pareto Efficient",
-    "category": "Microeconomics",
-    "translation": "ประสิทธิภาพแบบพาเรโต",
-    "example": "การจัดสรรที่ทำให้ใครดีขึ้นไม่ได้ โดยไม่ทำให้อีกคนแย่ลง"
-  },
-  {
-    "term": "Shut Down Point",
-    "category": "Microeconomics",
-    "translation": "จุดเลิกกิจการชั่วคราว",
-    "example": "จุดที่ราคาสินค้าเท่ากับต้นทุนผันแปรเฉลี่ย (P = AVC)"
-  },
-  {
-    "term": "Production Possibilities",
-    "category": "Microeconomics",
-    "translation": "ขีดความสามารถในการผลิต (PPF)",
-    "example": "เส้นที่แสดงทางเลือกที่เป็นไปได้สูงสุดในการผลิตสินค้า 2 ชนิด"
-  },
-  {
-    "term": "Perfect Competition",
-    "category": "Microeconomics",
-    "translation": "การแข่งขันสมบูรณ์",
-    "example": "ตลาดอุดมคติที่ทุกคนเป็นผู้รับราคา (Price Taker)"
-  },
-  {
-    "term": "Average Total Cost (ATC)",
-    "category": "Microeconomics",
-    "translation": "ต้นทุนรวมเฉลี่ย",
-    "example": "ต้นทุนรวมหารด้วยจำนวนหน่วยที่ผลิต"
-  },
-  {
-    "term": "Marginal Cost (MC)",
-    "category": "Microeconomics",
-    "translation": "ต้นทุนส่วนเพิ่ม",
-    "example": "ต้นทุนที่เพิ่มขึ้นจากการผลิตเพิ่ม 1 หน่วย"
-  },
-  {
-    "term": "Variable Cost",
-    "category": "Microeconomics",
-    "translation": "ต้นทุนผันแปร",
-    "example": "ต้นทุนที่แปรผันตามปริมาณการผลิต"
-  },
-  {
-    "term": "Fixed Cost",
-    "category": "Microeconomics",
-    "translation": "ต้นทุนคงที่",
-    "example": "ต้นทุนที่ไม่แปรผันตามปริมาณการผลิต"
-  },
-  {
-    "term": "Normal Good",
-    "category": "Microeconomics",
-    "translation": "สินค้าปกติ",
-    "example": "เมื่อรายได้เพิ่มขึ้น จะซื้อสินค้านี้เพิ่มขึ้น"
-  },
-  {
-    "term": "Inferior Good",
-    "category": "Microeconomics",
-    "translation": "สินค้าด้อย",
-    "example": "เมื่อรายได้เพิ่มขึ้น จะซื้อสินค้านี้น้อยลง"
-  },
-  {
-    "term": "Complements",
-    "category": "Microeconomics",
-    "translation": "สินค้าที่ต้องใช้ร่วมกัน",
-    "example": "สินค้าที่ใช้คู่กัน (ราคาสิ่งหนึ่งขึ้น อีกสิ่งจะขายลดลง)"
-  },
-  {
-    "term": "Substitutes",
-    "category": "Microeconomics",
-    "translation": "สินค้าทดแทนกัน",
-    "example": "สินค้าที่ใช้แทนกันได้ (ราคาสิ่งหนึ่งขึ้น อีกสิ่งจะขายดีขึ้น)"
-  },
-  {
-    "term": "Innovations",
-    "category": "Microeconomics",
-    "translation": "นวัตกรรม",
-    "example": "การสร้างสิ่งใหม่หรือพัฒนาของเดิมให้ดีขึ้น"
-  },
-  {
-    "term": "Game Theory",
-    "category": "Microeconomics",
-    "translation": "ทฤษฎีเกม",
-    "example": "การวิเคราะห์การตัดสินใจเชิงกลยุทธ์ระหว่างผู้เล่น"
-  },
-  {
-    "term": "Nash Equilibrium",
-    "category": "Microeconomics",
-    "translation": "ดุลยภาพของแนช",
-    "example": "จุดที่ไม่มีใครอยากเปลี่ยนกลยุทธ์ของตนเอง"
-  },
-  {
-    "term": "Asymmetric Information",
-    "category": "Market Failures",
-    "translation": "ข้อมูลที่ไม่สมมาตร",
-    "example": "สถานการณ์ที่ฝ่ายหนึ่งรู้ข้อมูลมากกว่าอีกฝ่าย"
-  },
-  {
-    "term": "Public Goods",
-    "category": "Market Failures",
-    "translation": "สินค้าสาธารณะ",
-    "example": "สินค้าที่ไม่สามารถกีดกันและไม่เป็นปรปักษ์ในการบริโภค"
-  },
-  {
-    "term": "Externalities",
-    "category": "Market Failures",
-    "translation": "ผลกระทบภายนอก",
-    "example": "ผลกระทบต่อบุคคลที่ 3 ที่ไม่ได้อยู่ในระบบตลาด"
-  },
-  {
-    "term": "Market Failures",
-    "category": "Market Failures",
-    "translation": "ความล้มเหลวของตลาด",
-    "example": "ภาวะที่กลไกตลาดไม่สามารถจัดสรรทรัพยากรได้อย่างมีประสิทธิภาพ"
-  },
-  {
-    "term": "Bundling",
-    "category": "Microeconomics",
-    "translation": "การขายควบ/รวมแพ็กเกจ",
-    "example": "การนำสินค้าหลายชิ้นมาขายรวมกันในราคาเดียว"
-  },
-  {
-    "term": "Freemium",
-    "category": "Microeconomics",
-    "translation": "บริการฟรีแต่เก็บเงินฟีเจอร์เพิ่ม",
-    "example": "กลยุทธ์การตั้งราคาแบบให้ใช้ฟรีบางส่วน"
-  },
-  {
-    "term": "Network Effects",
-    "category": "Microeconomics",
-    "translation": "ผลกระทบจากเครือข่าย",
-    "example": "มูลค่าของสินค้าเพิ่มขึ้นเมื่อมีผู้ใช้งานมากขึ้น"
-  },
-  {
-    "term": "Digital Platforms",
-    "category": "Microeconomics",
-    "translation": "แพลตฟอร์มดิจิทัล",
-    "example": "ตัวกลางทางเทคโนโลยีที่เชื่อมโยงกลุ่มคนเข้าด้วยกัน"
-  },
-  {
-    "term": "Monopolistic Competition",
-    "category": "Microeconomics",
-    "translation": "การแข่งขันกึ่งผูกขาด",
-    "example": "ตลาดที่มีผู้ขายมาก แต่สินค้ามีความแตกต่างกัน"
-  },
-  {
-    "term": "Oligopoly",
-    "category": "Microeconomics",
-    "translation": "ตลาดผู้ขายน้อยราย",
-    "example": "ตลาดที่มีบริษัทขนาดใหญ่ครอบงำเพียงไม่กี่แห่ง"
-  },
-  {
-    "term": "Monopoly",
-    "category": "Microeconomics",
-    "translation": "การผูกขาด",
-    "example": "ตลาดที่มีผู้ขายเพียงรายเดียว"
-  },
-  {
-    "term": "Firm's Behavior",
-    "category": "Microeconomics",
-    "translation": "พฤติกรรมของหน่วยผลิต",
-    "example": "การตัดสินใจของธุรกิจเพื่อกำไรสูงสุด"
-  },
-  {
-    "term": "Consumer's Choice",
-    "category": "Microeconomics",
-    "translation": "การตัดสินใจของผู้บริโภค",
-    "example": "การเลือกซื้อสินค้าเพื่อให้ได้รับความพอใจสูงสุด"
-  },
-  {
-    "term": "Equilibrium",
-    "category": "Microeconomics",
-    "translation": "ดุลยภาพ",
-    "example": "จุดที่อุปสงค์เท่ากับอุปทาน"
-  },
-  {
-    "term": "Elasticity",
-    "category": "Microeconomics",
-    "translation": "ความยืดหยุ่น",
-    "example": "การตอบสนองของปริมาณต่อการเปลี่ยนแปลงของราคา"
-  },
-  {
-    "term": "Demand and Supply",
-    "category": "Microeconomics",
-    "translation": "อุปสงค์และอุปทาน",
-    "example": "ความต้องการซื้อและความต้องการขาย"
-  },
-  {
-    "term": "Competitive Markets",
-    "category": "Microeconomics",
-    "translation": "ตลาดแข่งขัน",
-    "example": "ตลาดที่มีผู้ซื้อและผู้ขายจำนวนมาก"
-  },
-  {
-    "term": "Opportunity Cost",
-    "category": "Microeconomics",
-    "translation": "ต้นทุนค่าเสียโอกาส",
-    "example": "สิ่งที่ต้องเสียไปเมื่อเลือกทำสิ่งหนึ่งแทนอีกสิ่งหนึ่ง"
+    "translation": "เทียบกับ",
+    "example": "It is the Packers versus the Steelers in the Super Bowl."
   },
   {
     "term": "Crowding In",
@@ -2833,19 +661,19 @@
     "term": "Middle-Income Trap",
     "category": "ECON Added",
     "translation": "กับดักรายได้ปานกลาง",
-    "example": "ประเทศที่ในช่วงแรกเติบโตมาได้จากการใช้แรงงานราคาถูก แต่พอประเทศรวยขึ้นระดับหนึ่ง ค่าแรงก็สูงขึ้น ทำให้สูญเสียความได้เปรียบด้านราคาไป"
+    "example": "ประเทศที่ในช่วงแรกเติบโตมาได้จากการใช้ \"แรงงานราคาถูก (Cheap labor)\" หรือการรับจ้างผลิต/ลอกเลียนแบบเทคโนโลยีคนอื่น แต่พอประเทศรวยขึ้นระดับหนึ่ง ค่าครองชีพและ \"ค่าแรงก็สูงขึ้น\" ทำให้สูญเสียความได้เปรียบด้านราคาไป ในขณะเดียวกัน ประเทศก็ไม่สามารถยกระดับตัวเองไปสู่การเติบโตที่ขับเคลื่อนด้วย \"นวัตกรรม (Innovation)"
   },
   {
     "term": "phenomenon?",
     "category": "ECON Added",
     "translation": "ปรากฏการณ์?",
-    "example": null
+    "example": ""
   },
   {
     "term": "stagnated",
     "category": "ECON Added",
     "translation": "หยุดนิ่ง",
-    "example": null
+    "example": ""
   },
   {
     "term": "rapid",
@@ -2893,25 +721,25 @@
     "term": "The J-Curve Effect",
     "category": "ECON Added",
     "translation": "ความสัมพันธ์ระหว่างค่าเงินกับดุลการค้าเมื่อเวลาผ่านไป",
-    "example": "เมื่อค่าเงินอ่อนตัวลง ดุลการค้าของประเทศจะไม่ได้ดีขึ้นทันที แต่มันจะแย่ลงก่อน แล้วถึงจะกลับมาดีขึ้น ทำให้เส้นกราฟมีรูปร่างเหมือนตัว J"
+    "example": "เมื่อ \"ค่าเงินอ่อนตัวลง\" (เช่น เงินบาทอ่อน) ดุลการค้าของประเทศจะไม่ได้ดีขึ้นทันที แต่มันจะ \"แย่ลงก่อน แล้วถึงจะกลับมาดีขึ้น\" ทำให้เส้นกราฟมีรูปร่างเหมือนตัว J"
   },
   {
     "term": "lack",
     "category": "ECON Added",
     "translation": "ขาด",
-    "example": "Governments often lack the information to identify which industries will become competitive"
+    "example": "Governments often lack the information to identify which industries will become competitive, and temporary protections tend to become permanent due to political pressure."
   },
   {
     "term": "Infant Industry Argument",
     "category": "ECON Added",
-    "translation": "ข้อโต้แย้งเรื่องอุตสาหกรรมทารก/เกิดใหม่",
-    "example": "รัฐบาลควรตั้งกำแพงภาษีชั่วคราว เพื่อปกป้องอุตสาหกรรมในประเทศที่เพิ่งตั้งไข่ ให้รอดพ้นจากการแข่งขันของบริษัทต่างชาติรายใหญ่ไปก่อน"
+    "translation": "(ข้อโต้แย้งเรื่องอุตสาหกรรมทารก/เกิดใหม่)",
+    "example": "ฐบาลควรตั้งกำแพงภาษีชั่วคราว (Temporary tariffs) เพื่อปกป้องอุตสาหกรรมในประเทศที่เพิ่งตั้งไข่ ให้รอดพ้นจากการแข่งขันของบริษัทต่างชาติรายใหญ่ไปก่อน"
   },
   {
     "term": "Prisoner's Dilemma",
     "category": "ECON Added",
     "translation": "สภาวะกลืนไม่เข้าคายไม่ออกของนักโทษ",
-    "example": null
+    "example": ""
   },
   {
     "term": "sufficiently",
@@ -2923,13 +751,13 @@
     "term": "Dominant Strategy",
     "category": "ECON Added",
     "translation": "กลยุทธ์เด่น",
-    "example": "ทางเลือกที่ให้ผลลัพธ์ดีที่สุดสำหรับตัวเองเสมอ โดยไม่สนว่าอีกฝ่ายจะเลือกอะไร"
+    "example": "ทางเลือกที่ให้ผลลัพธ์ \"ดีที่สุดสำหรับตัวเองเสมอ\" โดยไม่สนว่าอีกฝ่ายจะเลือกอะไร"
   },
   {
     "term": "entrants",
     "category": "ECON Added",
     "translation": "ผู้เข้าร่วม",
-    "example": "A contestable market where potential entrants can enter and exit at low cost"
+    "example": "A contestable market where potential entrants can enter and exit at low cost, disciplining the incumbent."
   },
   {
     "term": "assigns,rights",
@@ -2941,13 +769,13 @@
     "term": "legislation?",
     "category": "ECON Added",
     "translation": "กฎหมาย?",
-    "example": null
+    "example": ""
   },
   {
     "term": "automatic fiscal stabilizers",
     "category": "ECON Added",
     "translation": "กลไกการรักษาเสถียรภาพทางการคลังอัตโนมัติ",
-    "example": null
+    "example": ""
   },
   {
     "term": "abandoning",
@@ -2965,7 +793,7 @@
     "term": "demand-side policy",
     "category": "ECON Added",
     "translation": "นโยบายด้านอุปสงค์",
-    "example": null
+    "example": ""
   },
   {
     "term": "conventional",
@@ -2990,6 +818,2316 @@
     "category": "ECON Added",
     "translation": "จัดการ",
     "example": "conduct independent monetary policy"
+  },
+  {
+    "term": "Opportunity Cost",
+    "category": "Microeconomics",
+    "translation": "ต้นทุนค่าเสียโอกาส",
+    "example": "สิ่งที่ต้องเสียไปเมื่อเลือกทำสิ่งหนึ่งแทนอีกสิ่งหนึ่ง"
+  },
+  {
+    "term": "Competitive Markets",
+    "category": "Microeconomics",
+    "translation": "ตลาดแข่งขัน",
+    "example": "ตลาดที่มีผู้ซื้อและผู้ขายจำนวนมาก"
+  },
+  {
+    "term": "Demand and Supply",
+    "category": "Microeconomics",
+    "translation": "อุปสงค์และอุปทาน",
+    "example": "ความต้องการซื้อและความต้องการขาย"
+  },
+  {
+    "term": "Elasticity",
+    "category": "Microeconomics",
+    "translation": "ความยืดหยุ่น",
+    "example": "การตอบสนองของปริมาณต่อการเปลี่ยนแปลงของราคา"
+  },
+  {
+    "term": "Equilibrium",
+    "category": "Microeconomics",
+    "translation": "ดุลยภาพ",
+    "example": "จุดที่อุปสงค์เท่ากับอุปทาน"
+  },
+  {
+    "term": "Consumer's Choice",
+    "category": "Microeconomics",
+    "translation": "การตัดสินใจของผู้บริโภค",
+    "example": "การเลือกซื้อสินค้าเพื่อให้ได้รับความพอใจสูงสุด"
+  },
+  {
+    "term": "Firm's Behavior",
+    "category": "Microeconomics",
+    "translation": "พฤติกรรมของหน่วยผลิต",
+    "example": "การตัดสินใจของธุรกิจเพื่อกำไรสูงสุด"
+  },
+  {
+    "term": "Monopoly",
+    "category": "Microeconomics",
+    "translation": "การผูกขาด",
+    "example": "ตลาดที่มีผู้ขายเพียงรายเดียว"
+  },
+  {
+    "term": "Oligopoly",
+    "category": "Microeconomics",
+    "translation": "ตลาดผู้ขายน้อยราย",
+    "example": "ตลาดที่มีบริษัทขนาดใหญ่ครอบงำเพียงไม่กี่แห่ง"
+  },
+  {
+    "term": "Monopolistic Competition",
+    "category": "Microeconomics",
+    "translation": "การแข่งขันกึ่งผูกขาด",
+    "example": "ตลาดที่มีผู้ขายมาก แต่สินค้ามีความแตกต่างกัน"
+  },
+  {
+    "term": "Digital Platforms",
+    "category": "Microeconomics",
+    "translation": "แพลตฟอร์มดิจิทัล",
+    "example": "ตัวกลางทางเทคโนโลยีที่เชื่อมโยงกลุ่มคนเข้าด้วยกัน"
+  },
+  {
+    "term": "Network Effects",
+    "category": "Microeconomics",
+    "translation": "ผลกระทบจากเครือข่าย",
+    "example": "มูลค่าของสินค้าเพิ่มขึ้นเมื่อมีผู้ใช้งานมากขึ้น"
+  },
+  {
+    "term": "Freemium",
+    "category": "Microeconomics",
+    "translation": "บริการฟรีแต่เก็บเงินฟีเจอร์เพิ่ม",
+    "example": "กลยุทธ์การตั้งราคาแบบให้ใช้ฟรีบางส่วน"
+  },
+  {
+    "term": "Bundling",
+    "category": "Microeconomics",
+    "translation": "การขายควบ/รวมแพ็กเกจ",
+    "example": "การนำสินค้าหลายชิ้นมาขายรวมกันในราคาเดียว"
+  },
+  {
+    "term": "Market Failures",
+    "category": "Market Failures",
+    "translation": "ความล้มเหลวของตลาด",
+    "example": "ภาวะที่กลไกตลาดไม่สามารถจัดสรรทรัพยากรได้อย่างมีประสิทธิภาพ"
+  },
+  {
+    "term": "Externalities",
+    "category": "Market Failures",
+    "translation": "ผลกระทบภายนอก",
+    "example": "ผลกระทบต่อบุคคลที่ 3 ที่ไม่ได้อยู่ในระบบตลาด"
+  },
+  {
+    "term": "Public Goods",
+    "category": "Market Failures",
+    "translation": "สินค้าสาธารณะ",
+    "example": "สินค้าที่ไม่สามารถกีดกันและไม่เป็นปรปักษ์ในการบริโภค"
+  },
+  {
+    "term": "Asymmetric Information",
+    "category": "Market Failures",
+    "translation": "ข้อมูลที่ไม่สมมาตร",
+    "example": "สถานการณ์ที่ฝ่ายหนึ่งรู้ข้อมูลมากกว่าอีกฝ่าย"
+  },
+  {
+    "term": "Nash Equilibrium",
+    "category": "Microeconomics",
+    "translation": "ดุลยภาพของแนช",
+    "example": "จุดที่ไม่มีใครอยากเปลี่ยนกลยุทธ์ของตนเอง"
+  },
+  {
+    "term": "Game Theory",
+    "category": "Microeconomics",
+    "translation": "ทฤษฎีเกม",
+    "example": "การวิเคราะห์การตัดสินใจเชิงกลยุทธ์ระหว่างผู้เล่น"
+  },
+  {
+    "term": "Innovations",
+    "category": "Microeconomics",
+    "translation": "นวัตกรรม",
+    "example": "การสร้างสิ่งใหม่หรือพัฒนาของเดิมให้ดีขึ้น"
+  },
+  {
+    "term": "Substitutes",
+    "category": "Microeconomics",
+    "translation": "สินค้าทดแทนกัน",
+    "example": "สินค้าที่ใช้แทนกันได้ (ราคาสิ่งหนึ่งขึ้น อีกสิ่งจะขายดีขึ้น)"
+  },
+  {
+    "term": "Complements",
+    "category": "Microeconomics",
+    "translation": "สินค้าที่ต้องใช้ร่วมกัน",
+    "example": "สินค้าที่ใช้คู่กัน (ราคาสิ่งหนึ่งขึ้น อีกสิ่งจะขายลดลง)"
+  },
+  {
+    "term": "Inferior Good",
+    "category": "Microeconomics",
+    "translation": "สินค้าด้อย",
+    "example": "เมื่อรายได้เพิ่มขึ้น จะซื้อสินค้านี้น้อยลง"
+  },
+  {
+    "term": "Normal Good",
+    "category": "Microeconomics",
+    "translation": "สินค้าปกติ",
+    "example": "เมื่อรายได้เพิ่มขึ้น จะซื้อสินค้านี้เพิ่มขึ้น"
+  },
+  {
+    "term": "Fixed Cost",
+    "category": "Microeconomics",
+    "translation": "ต้นทุนคงที่",
+    "example": "ต้นทุนที่ไม่แปรผันตามปริมาณการผลิต"
+  },
+  {
+    "term": "Variable Cost",
+    "category": "Microeconomics",
+    "translation": "ต้นทุนผันแปร",
+    "example": "ต้นทุนที่แปรผันตามปริมาณการผลิต"
+  },
+  {
+    "term": "Marginal Cost (MC)",
+    "category": "Microeconomics",
+    "translation": "ต้นทุนส่วนเพิ่ม",
+    "example": "ต้นทุนที่เพิ่มขึ้นจากการผลิตเพิ่ม 1 หน่วย"
+  },
+  {
+    "term": "Average Total Cost (ATC)",
+    "category": "Microeconomics",
+    "translation": "ต้นทุนรวมเฉลี่ย",
+    "example": "ต้นทุนรวมหารด้วยจำนวนหน่วยที่ผลิต"
+  },
+  {
+    "term": "Perfect Competition",
+    "category": "Microeconomics",
+    "translation": "การแข่งขันสมบูรณ์",
+    "example": "ตลาดอุดมคติที่ทุกคนเป็นผู้รับราคา (Price Taker)"
+  },
+  {
+    "term": "Production Possibilities",
+    "category": "Microeconomics",
+    "translation": "ขีดความสามารถในการผลิต (PPF)",
+    "example": "เส้นที่แสดงทางเลือกที่เป็นไปได้สูงสุดในการผลิตสินค้า 2 ชนิด"
+  },
+  {
+    "term": "Shut Down Point",
+    "category": "Microeconomics",
+    "translation": "จุดเลิกกิจการชั่วคราว",
+    "example": "จุดที่ราคาสินค้าเท่ากับต้นทุนผันแปรเฉลี่ย (P = AVC)"
+  },
+  {
+    "term": "Pareto Efficient",
+    "category": "Microeconomics",
+    "translation": "ประสิทธิภาพแบบพาเรโต",
+    "example": "การจัดสรรที่ทำให้ใครดีขึ้นไม่ได้ โดยไม่ทำให้อีกคนแย่ลง"
+  },
+  {
+    "term": "Price Ceiling",
+    "category": "Microeconomics",
+    "translation": "การกำหนดราคาขั้นสูง",
+    "example": "เพดานราคาที่รัฐกำหนด (มักทำให้เกิดสินค้าขาดแคลน)"
+  },
+  {
+    "term": "Deadweight Loss (DWL)",
+    "category": "Microeconomics",
+    "translation": "การสูญเสียส่วนเกินทางสังคม",
+    "example": "การสูญเสียประสิทธิภาพที่เกิดขึ้นเมื่อไม่มีดุลยภาพที่เหมาะสม"
+  },
+  {
+    "term": "Adverse Selection",
+    "category": "Market Failures",
+    "translation": "การคัดเลือกที่เป็นผลร้าย",
+    "example": "เกิดก่อนทำสัญญา เช่น คนสุขภาพไม่ดีแห่ไปทำประกัน (ข้อมูลไม่เท่ากัน)"
+  },
+  {
+    "term": "Moral Hazard",
+    "category": "Market Failures",
+    "translation": "การผิดธรรมจรรยา",
+    "example": "เกิดหลังทำสัญญา เช่น พอมีประกันแล้วขับรถประมาทขึ้น"
+  },
+  {
+    "term": "Tragedy of the Commons",
+    "category": "Market Failures",
+    "translation": "โศกนาฏกรรมของทรัพยากรร่วม",
+    "example": "การที่คนใช้ทรัพยากรฟรีจนหมดสิ้น เช่น การจับปลาเกินขนาด"
+  },
+  {
+    "term": "Pigouvian Tax",
+    "category": "Market Failures",
+    "translation": "ภาษีปิกู",
+    "example": "ภาษีที่เก็บเพื่อแก้ปัญหาผลกระทบภายนอกเชิงลบ เช่น ภาษีคาร์บอน"
+  },
+  {
+    "term": "Positive Externality",
+    "category": "Market Failures",
+    "translation": "ผลกระทบภายนอกเชิงบวก",
+    "example": "เช่น การฉีดวัคซีนที่ช่วยลดการแพร่เชื้อให้คนอื่นด้วย"
+  },
+  {
+    "term": "Negative Externality",
+    "category": "Market Failures",
+    "translation": "ผลกระทบภายนอกเชิงลบ",
+    "example": "เช่น โรงงานปล่อยควันพิษทำให้เพื่อนบ้านป่วย"
+  },
+  {
+    "term": "Status Quo Bias",
+    "category": "Behavioral Econ",
+    "translation": "ความลำเอียงต่อสถานะเดิม",
+    "example": "แนวโน้มที่คนจะเลือกตัวเลือกเดิม (Default) มากกว่าการเปลี่ยนใหม่"
+  },
+  {
+    "term": "Loss Aversion",
+    "category": "Behavioral Econ",
+    "translation": "การเกลียดชังความสูญเสีย",
+    "example": "ความรู้สึกเจ็บปวดจากการเสียเงิน 100 บาท มากกว่าความดีใจที่ได้เงิน 100 บาท"
+  },
+  {
+    "term": "Anchoring Bias",
+    "category": "Behavioral Econ",
+    "translation": "การยึดติดกับสมอ",
+    "example": "การตัดสินใจโดยอิงจากตัวเลขแรกที่เห็น แม้ตัวเลขนั้นจะไม่เกี่ยวกัน"
+  },
+  {
+    "term": "Availability Heuristic",
+    "category": "Behavioral Econ",
+    "translation": "การตัดสินใจจากสิ่งที่นึกออกง่าย",
+    "example": "การคิดว่าเหตุการณ์นั้นเกิดบ่อยเพราะเพิ่งเห็นข่าว (เช่น กลัวเครื่องบินตก)"
+  },
+  {
+    "term": "Nudge",
+    "category": "Behavioral Econ",
+    "translation": "การสะกิด",
+    "example": "นโยบายที่จูงใจให้คนทำสิ่งที่ดีโดยไม่ใช้ออกกฎบังคับ"
+  },
+  {
+    "term": "Macroeconomic Data",
+    "category": "Macroeconomics",
+    "translation": "ข้อมูลเศรษฐกิจมหภาค",
+    "example": "ตัวเลขสถิติภาพรวม เช่น GDP, เงินเฟ้อ"
+  },
+  {
+    "term": "Income",
+    "category": "Macroeconomics",
+    "translation": "รายได้",
+    "example": "ผลตอบแทนจากการทำงานหรือการลงทุน"
+  },
+  {
+    "term": "Inflation",
+    "category": "Macroeconomics",
+    "translation": "เงินเฟ้อ",
+    "example": "ภาวะที่ระดับราคาสินค้าทั่วไปเพิ่มขึ้นอย่างต่อเนื่อง"
+  },
+  {
+    "term": "Unemployment",
+    "category": "Macroeconomics",
+    "translation": "การว่างงาน",
+    "example": "ผู้ที่อยู่ในวัยแรงงาน ต้องการทำงาน แต่หางานทำไม่ได้"
+  },
+  {
+    "term": "Long-run Growth",
+    "category": "Macroeconomics",
+    "translation": "การเติบโตระยะยาว",
+    "example": "การขยายตัวของระดับการผลิตในระยะยาว"
+  },
+  {
+    "term": "AD-AS Model",
+    "category": "Macroeconomics",
+    "translation": "แบบจำลองอุปสงค์-อุปทานรวม",
+    "example": "ใช้ดูความสัมพันธ์ระหว่างระดับราคากับผลผลิตรวม"
+  },
+  {
+    "term": "Monetary Policy",
+    "category": "Macroeconomics",
+    "translation": "นโยบายการเงิน",
+    "example": "การควบคุมปริมาณเงินและดอกเบี้ยโดยธนาคารกลาง"
+  },
+  {
+    "term": "Fiscal Policy",
+    "category": "Macroeconomics",
+    "translation": "นโยบายการคลัง",
+    "example": "การใช้จ่ายและภาษีของรัฐบาล"
+  },
+  {
+    "term": "Economic Fluctuations",
+    "category": "Macroeconomics",
+    "translation": "ความผันผวนทางเศรษฐกิจ",
+    "example": "วัฏจักรเศรษฐกิจขึ้นๆ ลงๆ"
+  },
+  {
+    "term": "Crises",
+    "category": "Macroeconomics",
+    "translation": "วิกฤตการณ์",
+    "example": "ภาวะตกต่ำทางเศรษฐกิจอย่างรุนแรง"
+  },
+  {
+    "term": "Institutions",
+    "category": "Macroeconomics",
+    "translation": "สถาบัน",
+    "example": "กฎเกณฑ์หรือองค์กรที่เป็นกรอบการทำงานของเศรษฐกิจ"
+  },
+  {
+    "term": "Inequality",
+    "category": "Macroeconomics",
+    "translation": "ความเหลื่อมล้ำ",
+    "example": "ความไม่เท่าเทียมทางรายได้และสินทรัพย์"
+  },
+  {
+    "term": "Stagflation",
+    "category": "Macroeconomics",
+    "translation": "เงินเฟ้อสูงขณะเศรษฐกิจถดถอย",
+    "example": "สภาวะที่เงินเฟ้อสูงและการว่างงานสูงพร้อมกัน"
+  },
+  {
+    "term": "GDP (Gross Domestic Product)",
+    "category": "Macroeconomics",
+    "translation": "ผลิตภัณฑ์มวลรวมในประเทศ",
+    "example": "มูลค่าตลาดของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตในประเทศ"
+  },
+  {
+    "term": "Money Supply",
+    "category": "Macroeconomics",
+    "translation": "ปริมาณเงิน",
+    "example": "จำนวนเงินทั้งหมดที่หมุนเวียนในระบบเศรษฐกิจ"
+  },
+  {
+    "term": "Reserve Requirements",
+    "category": "Macroeconomics",
+    "translation": "อัตราเงินสำรองที่ต้องดำรง",
+    "example": "สัดส่วนเงินฝากที่ธนาคารพาณิชย์ต้องเก็บไว้กับธนาคารกลาง"
+  },
+  {
+    "term": "Open Market Purchase",
+    "category": "Macroeconomics",
+    "translation": "การซื้อคืนพันธบัตรโดยธนาคารกลาง",
+    "example": "นโยบายเพิ่มปริมาณเงินในระบบ"
+  },
+  {
+    "term": "Discount Rate",
+    "category": "Macroeconomics",
+    "translation": "อัตราดอกเบี้ยเงินกู้ยืมจากธนาคารกลาง",
+    "example": "ดอกเบี้ยที่ธนาคารกลางคิดกับธนาคารพาณิชย์"
+  },
+  {
+    "term": "Crowding-out Effect",
+    "category": "Macroeconomics",
+    "translation": "ผลของการแย่งชิงเงินทุนของภาครัฐ",
+    "example": "รัฐกู้เงินมากทำให้ดอกเบี้ยขึ้น เอกชนจึงลงทุนลดลง"
+  },
+  {
+    "term": "Phillips Curve",
+    "category": "Macroeconomics",
+    "translation": "เส้นโค้งฟิลลิปส์",
+    "example": "แสดงความสัมพันธ์ที่ต้องแลกกัน (Trade-off) ระหว่างเงินเฟ้อกับการว่างงาน"
+  },
+  {
+    "term": "Keynesian Economist",
+    "category": "Macroeconomics",
+    "translation": "นักเศรษฐศาสตร์แนวเคนส์",
+    "example": "กลุ่มที่เชื่อว่ารัฐควรแทรกแซงเมื่อเศรษฐกิจตกต่ำ"
+  },
+  {
+    "term": "Budget Deficit",
+    "category": "Macroeconomics",
+    "translation": "การขาดดุลงบประมาณ",
+    "example": "รัฐบาลใช้จ่ายมากกว่ารายได้ที่เก็บได้"
+  },
+  {
+    "term": "Multiplier",
+    "category": "Macroeconomics",
+    "translation": "ตัวคูณทางเศรษฐกิจ",
+    "example": "การใช้จ่ายเพิ่มขึ้น 1 หน่วย ทำให้รายได้รวมเพิ่มขึ้นหลายเท่า"
+  },
+  {
+    "term": "Hyperinflation",
+    "category": "Macroeconomics",
+    "translation": "เงินเฟ้อรุนแรง",
+    "example": "เงินเฟ้อที่สูงมากจนเงินแทบไร้ค่า"
+  },
+  {
+    "term": "Shoe Leather Costs",
+    "category": "Macroeconomics",
+    "translation": "ต้นทุนจากการถือเงินสดลดลง",
+    "example": "ต้นทุนที่เกิดจากการต้องวิ่งไปธนาคารบ่อยขึ้นช่วงเงินเฟ้อ"
+  },
+  {
+    "term": "Gini Coefficient",
+    "category": "Macroeconomics",
+    "translation": "สัมประสิทธิ์จีนี",
+    "example": "ดัชนีวัดความเหลื่อมล้ำ (0 = เท่าเทียม, 1 = เหลื่อมล้ำสุด)"
+  },
+  {
+    "term": "Liquidity Trap",
+    "category": "Macroeconomics",
+    "translation": "กับดักสภาพคล่อง",
+    "example": "ช่วงที่ดอกเบี้ยต่ำมากจนนโยบายการเงินกระตุ้นเศรษฐกิจไม่ได้"
+  },
+  {
+    "term": "Solow Growth Model",
+    "category": "Macroeconomics",
+    "translation": "แบบจำลองการเติบโตของโซโลว์",
+    "example": "เน้นการออม การเพิ่มประชากร และเทคโนโลยีที่มีผลต่อความมั่งคั่ง"
+  },
+  {
+    "term": "Steady State",
+    "category": "Macroeconomics",
+    "translation": "สภาวะคงตัว",
+    "example": "จุดที่การลงทุนใหม่เท่ากับค่าเสื่อมสภาพ ทำให้รายได้ต่อหัวคงที่"
+  },
+  {
+    "term": "Mundell-Fleming Model",
+    "category": "Macroeconomics",
+    "translation": "แบบจำลองมุนเดลล์-เฟลมมิง",
+    "example": "วิเคราะห์ผลของนโยบายเงิน/คลังภายใต้ระบบแลกเปลี่ยนต่างๆ"
+  },
+  {
+    "term": "Laffer Curve",
+    "category": "Macroeconomics",
+    "translation": "เส้นโค้งแลฟเฟอร์",
+    "example": "แสดงความสัมพันธ์ระหว่างอัตราภาษีกับรายได้ภาษีของรัฐ"
+  },
+  {
+    "term": "Specialization",
+    "category": "Int. Economics",
+    "translation": "การแบ่งงานกันทำตามความถนัด",
+    "example": "การมุ่งเน้นผลิตสิ่งที่ตนเองถนัดที่สุด"
+  },
+  {
+    "term": "Gains from Trade",
+    "category": "Int. Economics",
+    "translation": "ผลประโยชน์จากการค้า",
+    "example": "กำไรหรือประโยชน์ที่เกิดขึ้นเมื่อมีการค้าขายระหว่างกัน"
+  },
+  {
+    "term": "Protectionism",
+    "category": "Int. Economics",
+    "translation": "นโยบายการปกป้องทางการค้า",
+    "example": "การกีดกันการนำเข้าเพื่อปกป้องอุตสาหกรรมในประเทศ"
+  },
+  {
+    "term": "Currencies",
+    "category": "Int. Economics",
+    "translation": "สกุลเงิน",
+    "example": "เงินตราที่ใช้เป็นสื่อกลางในการแลกเปลี่ยน"
+  },
+  {
+    "term": "Exchange Rates",
+    "category": "Int. Economics",
+    "translation": "อัตราแลกเปลี่ยน",
+    "example": "ราคาของสกุลเงินหนึ่งเมื่อเทียบกับอีกสกุลเงินหนึ่ง"
+  },
+  {
+    "term": "Interest Rate Parity",
+    "category": "Int. Economics",
+    "translation": "ความเท่าเทียมกันของอัตราดอกเบี้ย",
+    "example": "ทฤษฎีที่บอกว่าส่วนต่างดอกเบี้ยสองประเทศสัมพันธ์กับค่าเงินล่วงหน้า"
+  },
+  {
+    "term": "Tariffs",
+    "category": "Int. Economics",
+    "translation": "กำแพงภาษีนำเข้า",
+    "example": "ภาษีที่เก็บจากสินค้านำเข้า"
+  },
+  {
+    "term": "Trade Deficit",
+    "category": "Int. Economics",
+    "translation": "การขาดดุลการค้า",
+    "example": "มูลค่าสินค้านำเข้ามากกว่าสินค้าส่งออก"
+  },
+  {
+    "term": "Appreciate",
+    "category": "Int. Economics",
+    "translation": "ค่าเงินแข็งค่าขึ้น",
+    "example": "ค่าเงินมีมูลค่าเพิ่มขึ้นเมื่อเทียบกับสกุลอื่น"
+  },
+  {
+    "term": "Depreciate",
+    "category": "Int. Economics",
+    "translation": "ค่าเงินอ่อนค่าลง",
+    "example": "ค่าเงินมีมูลค่าลดลงเมื่อเทียบกับสกุลอื่น"
+  },
+  {
+    "term": "Current Account",
+    "category": "Int. Economics",
+    "translation": "บัญชีเดินสะพัด",
+    "example": "บันทึกการส่งออก-นำเข้าสินค้า บริการ และรายได้ระหว่างประเทศ"
+  },
+  {
+    "term": "Comparative Advantage",
+    "category": "Int. Economics",
+    "translation": "การได้เปรียบโดยเปรียบเทียบ",
+    "example": "การผลิตสินค้าด้วยต้นทุนค่าเสียโอกาสที่ต่ำกว่า"
+  },
+  {
+    "term": "Absolute Advantage",
+    "category": "Int. Economics",
+    "translation": "การได้เปรียบเด็ดขาด",
+    "example": "การผลิตสินค้าได้มากกว่าด้วยทรัพยากรเท่ากัน"
+  },
+  {
+    "term": "Terms of Trade (TOT)",
+    "category": "Int. Economics",
+    "translation": "อัตราการแลกเปลี่ยนสินค้า",
+    "example": "อัตราส่วนระหว่างราคาสินค้าส่งออกต่อราคาสินค้านำเข้า"
+  },
+  {
+    "term": "World Bank",
+    "category": "Int. Economics",
+    "translation": "ธนาคารโลก",
+    "example": "องค์กรให้กู้ยืมเพื่อการพัฒนา"
+  },
+  {
+    "term": "Currency Board",
+    "category": "Int. Economics",
+    "translation": "ระบบคณะกรรมการเงินตรา",
+    "example": "การผูกค่าเงินตัวเองไว้กับสกุลเงินอื่นอย่างถาวร (เช่น ฮ่องกง)"
+  },
+  {
+    "term": "Capital Flight",
+    "category": "Int. Economics",
+    "translation": "เงินทุนไหลออกฉับพลัน",
+    "example": "มักเกิดเมื่อนักลงทุนตกใจกลัววิกฤตเศรษฐกิจในประเทศนั้น"
+  },
+  {
+    "term": "Currency Union",
+    "category": "Int. Economics",
+    "translation": "สหภาพศุลกากร/เงินตรา",
+    "example": "กลุ่มประเทศที่ใช้เงินสกุลเดียวกัน เช่น ยูโรโซน"
+  },
+  {
+    "term": "Financial Planning",
+    "category": "Finance",
+    "translation": "การวางแผนการเงิน",
+    "example": "การกำหนดเป้าหมายและจัดสรรการเงิน"
+  },
+  {
+    "term": "Debt Management",
+    "category": "Finance",
+    "translation": "การจัดการหนี้สิน",
+    "example": "การบริหารหนี้ให้มีประสิทธิภาพ"
+  },
+  {
+    "term": "Budgeting",
+    "category": "Finance",
+    "translation": "การทำงบประมาณ",
+    "example": "การวางแผนรายรับรายจ่าย"
+  },
+  {
+    "term": "Central Bank",
+    "category": "Finance",
+    "translation": "ธนาคารกลาง",
+    "example": "สถาบันควบคุมนโยบายการเงินของประเทศ"
+  },
+  {
+    "term": "Compound Interest",
+    "category": "Finance",
+    "translation": "ดอกเบี้ยทบต้น",
+    "example": "ดอกเบี้ยที่คิดจากเงินต้นบวกดอกเบี้ยสะสม"
+  },
+  {
+    "term": "Credit Score",
+    "category": "Finance",
+    "translation": "คะแนนเครดิต",
+    "example": "ตัวชี้วัดความน่าเชื่อถือในการชำระหนี้"
+  },
+  {
+    "term": "Investment",
+    "category": "Finance",
+    "translation": "การลงทุน",
+    "example": "การนำเงินไปใช้เพื่อแสวงหาผลตอบแทน"
+  },
+  {
+    "term": "Risk Management",
+    "category": "Finance",
+    "translation": "การจัดการความเสี่ยง",
+    "example": "การควบคุมผลกระทบจากความไม่แน่นอน"
+  },
+  {
+    "term": "Time Value of Money",
+    "category": "Finance",
+    "translation": "มูลค่าของเงินตามเวลา",
+    "example": "เงิน 1 บาทวันนี้มีค่ามากกว่า 1 บาทในอนาคต"
+  },
+  {
+    "term": "Stocks",
+    "category": "Finance",
+    "translation": "หุ้น",
+    "example": "ตราสารแสดงความเป็นเจ้าของในบริษัท"
+  },
+  {
+    "term": "Bonds",
+    "category": "Finance",
+    "translation": "พันธบัตร",
+    "example": "ตราสารหนี้ที่ออกโดยรัฐบาลหรือเอกชน"
+  },
+  {
+    "term": "Diversification",
+    "category": "Finance",
+    "translation": "การกระจายความเสี่ยง",
+    "example": "การลงทุนในสินทรัพย์หลากหลายประเภท (อย่าใส่ไข่ไว้ในตะกร้าใบเดียว)"
+  },
+  {
+    "term": "Derivatives",
+    "category": "Finance",
+    "translation": "ตราสารอนุพันธ์",
+    "example": "สัญญาที่มูลค่าขึ้นอยู่กับสินทรัพย์อ้างอิง"
+  },
+  {
+    "term": "Premiums",
+    "category": "Finance",
+    "translation": "ค่าเบี้ยประกัน",
+    "example": "เงินที่ต้องจ่ายเพื่อซื้อความคุ้มครองความเสี่ยง"
+  },
+  {
+    "term": "Liquidity",
+    "category": "Finance",
+    "translation": "สภาพคล่อง",
+    "example": "ความง่ายในการเปลี่ยนสินทรัพย์เป็นเงินสด"
+  },
+  {
+    "term": "Risk Averse",
+    "category": "Finance",
+    "translation": "กลัวความเสี่ยง",
+    "example": "นักลงทุนที่ต้องการผลตอบแทนชดเชยหากต้องรับความเสี่ยงเพิ่ม"
+  },
+  {
+    "term": "Risk Neutral",
+    "category": "Finance",
+    "translation": "เฉยๆ ต่อความเสี่ยง",
+    "example": "นักลงทุนที่สนใจแค่ผลตอบแทนคาดหวัง ไม่สนใจระดับความเสี่ยง"
+  },
+  {
+    "term": "Portfolio",
+    "category": "Finance",
+    "translation": "พอร์ตการลงทุน",
+    "example": "กลุ่มสินทรัพย์ทั้งหมดที่นักลงทุนถือครอง"
+  },
+  {
+    "term": "Required Rate of Return (RRR)",
+    "category": "Finance",
+    "translation": "อัตราผลตอบแทนที่ต้องการ",
+    "example": "เกณฑ์ขั้นต่ำที่นักลงทุนจะยอมรับเพื่อลงทุนในโครงการ"
+  },
+  {
+    "term": "Payback Period",
+    "category": "Finance",
+    "translation": "ระยะเวลาคืนทุน",
+    "example": "ระยะเวลาที่เงินสดรับจากโครงการจะเท่ากับเงินลงทุนเริ่มแรก"
+  },
+  {
+    "term": "Systematic Risk (Beta)",
+    "category": "Finance",
+    "translation": "ความเสี่ยงที่เป็นระบบ",
+    "example": "ความเสี่ยงที่เกิดจากตลาดรวม (กระจายความเสี่ยงไม่ได้) วัดด้วยค่า Beta"
+  },
+  {
+    "term": "Unsystematic Risk",
+    "category": "Finance",
+    "translation": "ความเสี่ยงเฉพาะตัว",
+    "example": "ความเสี่ยงที่ลดได้ด้วยการกระจายการลงทุน (Diversification)"
+  },
+  {
+    "term": "Progressive Tax",
+    "category": "Finance",
+    "translation": "ภาษีอัตราก้าวหน้า",
+    "example": "ยิ่งมีรายได้มาก ยิ่งต้องจ่ายภาษีในอัตราที่สูงขึ้น"
+  },
+  {
+    "term": "Taxable Income",
+    "category": "Finance",
+    "translation": "เงินได้พึงประเมิน",
+    "example": "รายได้ที่เหลือหลังหักค่าใช้จ่ายและลดหย่อนเพื่อนำมาคำนวณภาษี"
+  },
+  {
+    "term": "Deductible Expenses",
+    "category": "Finance",
+    "translation": "ค่าใช้จ่ายที่หักลดหย่อนได้",
+    "example": "ส่วนที่นำมาลบออกจากรายได้เพื่อลดภาระภาษี"
+  },
+  {
+    "term": "Crowdfunding",
+    "category": "Digital Finance",
+    "translation": "การระดมทุนมวลชน",
+    "example": "มีทั้งแบบ Donation (บริจาค) และ Equity (ถือหุ้น)"
+  },
+  {
+    "term": "Blockchain",
+    "category": "Digital Finance",
+    "translation": "บล็อกเชน",
+    "example": "เทคโนโลยีเบื้องหลังคริปโตที่เน้นความปลอดภัยและกระจายศูนย์"
+  },
+  {
+    "term": "Decentralized Finance (DeFi)",
+    "category": "Digital Finance",
+    "translation": "การเงินแบบกระจายศูนย์",
+    "example": "บริการทางการเงินที่ไม่ต้องผ่านตัวกลางอย่างธนาคาร"
+  },
+  {
+    "term": "Phishing",
+    "category": "Digital Finance",
+    "translation": "การฟิชชิง",
+    "example": "การหลอกลวงเพื่อขโมยข้อมูลส่วนตัวออนไลน์"
+  },
+  {
+    "term": "Ponzi Scheme",
+    "category": "Digital Finance",
+    "translation": "แชร์ลูกโซ่",
+    "example": "การนำเงินจากนักลงทุนรายใหม่มาจ่ายรายเก่าเป็นทอดๆ"
+  },
+  {
+    "term": "Cryptocurrencies",
+    "category": "Digital Finance",
+    "translation": "เงินตราดิจิทัล",
+    "example": "สกุลเงินเข้ารหัสที่ใช้บล็อกเชน"
+  },
+  {
+    "term": "Ambiguous",
+    "category": "Exam Logic",
+    "translation": "กำกวม / สรุปไม่ได้แน่นอน",
+    "example": "คำนี้มักโผล่ในช้อยส์เมื่อทิศทางกราฟไม่ชัดเจน"
+  },
+  {
+    "term": "Bowed outward",
+    "category": "Exam Logic",
+    "translation": "โค้งออกจากจุดกำเนิด",
+    "example": "ลักษณะเส้น PPF ที่แสดงถึงต้นทุนค่าเสียโอกาสที่เพิ่มขึ้น"
+  },
+  {
+    "term": "Straight line",
+    "category": "Exam Logic",
+    "translation": "เส้นตรง",
+    "example": "มักสื่อถึงอัตราที่คงที่ เช่น Opportunity cost คงที่"
+  },
+  {
+    "term": "Offset",
+    "category": "Exam Logic",
+    "translation": "ชดเชย / หักล้างกัน",
+    "example": "ผลกระทบหนึ่งหักล้างกับอีกผลกระทบหนึ่ง"
+  },
+  {
+    "term": "Default",
+    "category": "Exam Logic",
+    "translation": "ผิดนัดชำระหนี้ / ค่าตั้งต้น",
+    "example": "ใช้ในการเงินคือเบี้ยวหนี้ ใช้ในพฤติกรรมคือตัวเลือกดั้งเดิม"
+  },
+  {
+    "term": "Anticipate",
+    "category": "Exam Logic",
+    "translation": "คาดการณ์ไว้ล่วงหน้า",
+    "example": "ความคาดหวังของประชาชนซึ่งมีผลต่อนโยบายรัฐ"
+  },
+  {
+    "term": "Steady state",
+    "category": "Exam Logic",
+    "translation": "สภาวะคงตัว",
+    "example": "จุดที่การลงทุนใหม่เท่ากับค่าเสื่อมสภาพ ทำให้รายได้ต่อหัวคงที่"
+  },
+  {
+    "term": "Rectangular hyperbola",
+    "category": "Exam Logic",
+    "translation": "ไฮเพอร์โบลาแบบมุมฉาก",
+    "example": "รูปทรงเส้น Demand ที่มีความยืดหยุ่นเท่ากับ 1 เสมอ"
+  },
+  {
+    "term": "Differentiated",
+    "category": "Exam Logic",
+    "translation": "มีความแตกต่างกัน",
+    "example": "ลักษณะของสินค้าในตลาดกึ่งผูกขาด"
+  },
+  {
+    "term": "Fractional Reserve",
+    "category": "Exam Logic",
+    "translation": "การสำรองเงินสดไว้เพียงบางส่วน",
+    "example": "หลักการที่ธนาคารไม่ต้องเก็บเงินฝากไว้ 100%"
+  },
+  {
+    "term": "Heuristic",
+    "category": "Exam Logic",
+    "translation": "ทางลัดทางความคิด",
+    "example": "การคิดเอาเองแบบรวดเร็ว ซึ่งอาจนำไปสู่ความลำเอียง"
+  },
+  {
+    "term": "Austerity",
+    "category": "Exam Logic",
+    "translation": "นโยบายรัดเข็มขัดทางการคลัง",
+    "example": "การลดรายจ่ายรัฐบาลหรือขึ้นภาษีเพื่อแก้หนี้สาธารณะ"
+  },
+  {
+    "term": "effective",
+    "category": "ECON Added",
+    "translation": "ประสิทธิภาพ",
+    "example": "The pill is an effective method of birth control."
+  },
+  {
+    "term": "intervene",
+    "category": "ECON Added",
+    "translation": "แทรกแซง",
+    "example": "The police had to be called to intervene in the fight."
+  },
+  {
+    "term": "ensure",
+    "category": "ECON Added",
+    "translation": "ทำให้มั่นใจ",
+    "example": "I use an alarm clock to ensure that I get up on time."
+  },
+  {
+    "term": "less",
+    "category": "ECON Added",
+    "translation": "น้อยลง",
+    "example": "I have less to do today than yesterday."
+  },
+  {
+    "term": "individuals",
+    "category": "ECON Added",
+    "translation": "บุคคล",
+    "example": "He is an unusual individual."
+  },
+  {
+    "term": "fewer",
+    "category": "ECON Added",
+    "translation": "น้อยลง",
+    "example": ""
+  },
+  {
+    "term": "since",
+    "category": "ECON Added",
+    "translation": "since",
+    "example": "A short/long time since"
+  },
+  {
+    "term": "resources",
+    "category": "ECON Added",
+    "translation": "ทรัพยากร",
+    "example": "a man/woman of resource"
+  },
+  {
+    "term": "operates",
+    "category": "ECON Added",
+    "translation": "operates",
+    "example": "to operate a machine"
+  },
+  {
+    "term": "redduction",
+    "category": "ECON Added",
+    "translation": "การลดลง",
+    "example": ""
+  },
+  {
+    "term": "favorable",
+    "category": "ECON Added",
+    "translation": "เอื้ออำนวย",
+    "example": "The candidate wearing the business suite made a favourable impression."
+  },
+  {
+    "term": "expansion",
+    "category": "ECON Added",
+    "translation": "การขยายตัว",
+    "example": "การขยายตัวงบประมาณของรัฐ"
+  },
+  {
+    "term": "likely",
+    "category": "ECON Added",
+    "translation": "มีแนวโน้ม",
+    "example": "Rain is likely later this afternoon."
+  },
+  {
+    "term": "separate",
+    "category": "ECON Added",
+    "translation": "แยก",
+    "example": "แยก2บริษัท"
+  },
+  {
+    "term": "elastic",
+    "category": "ECON Added",
+    "translation": "E > 1",
+    "example": "running shorts use elastic to eliminate the need for a belt"
+  },
+  {
+    "term": "whether",
+    "category": "ECON Added",
+    "translation": "ไม่ว่าจะ",
+    "example": "He chose the correct answer, but I don't know whether it was by luck or (whether it was) by skill."
+  },
+  {
+    "term": "Regulate",
+    "category": "ECON Added",
+    "translation": "ควบคุม",
+    "example": "to regulate a watch, i.e. adjust its rate of running so that it will keep approximately standard time"
+  },
+  {
+    "term": "pricing",
+    "category": "ECON Added",
+    "translation": "การกำหนดราคา",
+    "example": "to price eggs"
+  },
+  {
+    "term": "Nationalize",
+    "category": "ECON Added",
+    "translation": "โอนกิจการ",
+    "example": "ทำให้เป็นของรัฐ"
+  },
+  {
+    "term": "recession",
+    "category": "ECON Added",
+    "translation": "ภาวะเศรษฐกิจถดถอย",
+    "example": "ขายของไม่ออก"
+  },
+  {
+    "term": "short-run disequilibrium",
+    "category": "ECON Added",
+    "translation": "ความไม่สมดุลในระยะสั้น",
+    "example": "AD != AS"
+  },
+  {
+    "term": "Ricardo's tradeoff",
+    "category": "ECON Added",
+    "translation": "ทฤษฎีเรื่องการผลิต",
+    "example": "ควรผลิตสิ่งที่ถนัดและเสียโอกาสน้อยยกว่า"
+  },
+  {
+    "term": "counted",
+    "category": "ECON Added",
+    "translation": "นับ",
+    "example": "Can you count to a hundred?"
+  },
+  {
+    "term": "argument",
+    "category": "ECON Added",
+    "translation": "การถเถียง",
+    "example": "Parameters are like labeled fillable blanks used to define a function whereas arguments are passed to a function when calling it, filling in those blanks."
+  },
+  {
+    "term": "multinational",
+    "category": "ECON Added",
+    "translation": "หลายชาติ",
+    "example": "เช่นบริษัทข้ามชาติ"
+  },
+  {
+    "term": "Depenency Theory",
+    "category": "ECON Added",
+    "translation": "ประเทศที่กำลังพัฒนาต้องพึ่งประเทศอื่น",
+    "example": ""
+  },
+  {
+    "term": "Marxist theory",
+    "category": "ECON Added",
+    "translation": "สังคมนิยม",
+    "example": ""
+  },
+  {
+    "term": "Neoliberal Theory",
+    "category": "ECON Added",
+    "translation": "เสรีนิยม",
+    "example": ""
+  },
+  {
+    "term": "Laissez Faire Economic Theory",
+    "category": "ECON Added",
+    "translation": "ทุนนิยม",
+    "example": "รัฐไม่ยุ่งเลย"
+  },
+  {
+    "term": "typically",
+    "category": "ECON Added",
+    "translation": "โดยทั่วไป",
+    "example": ""
+  },
+  {
+    "term": "harvests",
+    "category": "ECON Added",
+    "translation": "การเก็บเกี่ยว",
+    "example": "Harvest is usually very damp and rainy."
+  },
+  {
+    "term": "widespread",
+    "category": "ECON Added",
+    "translation": "แพร่หลาย",
+    "example": ""
+  },
+  {
+    "term": "shortages",
+    "category": "ECON Added",
+    "translation": "ความขาดแคลน",
+    "example": ""
+  },
+  {
+    "term": "fuel",
+    "category": "ECON Added",
+    "translation": "เชื้อเพลิง",
+    "example": "His books were fuel for the revolution."
+  },
+  {
+    "term": "commercial",
+    "category": "ECON Added",
+    "translation": "เชิงพาณิชย์(การค้า)",
+    "example": ""
+  },
+  {
+    "term": "depends",
+    "category": "ECON Added",
+    "translation": "ขึ้นอยู่กับ",
+    "example": "We would like to go skiing, but it depends on the amount of snow."
+  },
+  {
+    "term": "permission",
+    "category": "ECON Added",
+    "translation": "การอนุณาติ",
+    "example": "the permission of a central bank"
+  },
+  {
+    "term": "domestic",
+    "category": "ECON Added",
+    "translation": "ในประเทศ",
+    "example": "2005: Bellingham-Whatcom County Commission Against Domestic Violence, Domestic Violence in Whatcom County (read on the Whatcom County website athttps//web.archive.org/web/20060618212243/http://www.co.whatcom.wa.us/boards/dv_whatcom042505.pdf on 20 May 2006) - The number of “verbal domestics” (where law enforcement determines that no assault has occurred and where no arrest is made), decreased significantly."
+  },
+  {
+    "term": "against",
+    "category": "ECON Added",
+    "translation": "ต่อต้าน",
+    "example": "It is hard work to swim against the current."
+  },
+  {
+    "term": "wages",
+    "category": "ECON Added",
+    "translation": "ค่าจ้าง",
+    "example": "Before her promotion, her wages were 20% less."
+  },
+  {
+    "term": "comletely flexible",
+    "category": "ECON Added",
+    "translation": "ยืดหยุ่นอย่างสมบูรณ์",
+    "example": ""
+  },
+  {
+    "term": "constant",
+    "category": "ECON Added",
+    "translation": "คงที่",
+    "example": "the price level will be constant"
+  },
+  {
+    "term": "borrowing",
+    "category": "ECON Added",
+    "translation": "กู้",
+    "example": "to borrow the style, manner, or opinions of another"
+  },
+  {
+    "term": "rightward",
+    "category": "ECON Added",
+    "translation": "ไปทางขวา",
+    "example": "the rightward shift"
+  },
+  {
+    "term": "response",
+    "category": "ECON Added",
+    "translation": "การตอบสนอง",
+    "example": ""
+  },
+  {
+    "term": "due",
+    "category": "ECON Added",
+    "translation": "เนื่องจาก",
+    "example": "Give him his due — he is a good actor."
+  },
+  {
+    "term": "hold",
+    "category": "ECON Added",
+    "translation": "ถือ",
+    "example": "Keep a firm hold on the handlebars."
+  },
+  {
+    "term": "depositing",
+    "category": "ECON Added",
+    "translation": "การฝาก",
+    "example": "A crocodile deposits her eggs in the sand."
+  },
+  {
+    "term": "incentive",
+    "category": "ECON Added",
+    "translation": "แรงจูงใจ",
+    "example": "I have no incentive to do housework right now."
+  },
+  {
+    "term": "aggregate",
+    "category": "ECON Added",
+    "translation": "การรวมกัน",
+    "example": "aaggregate demand"
+  },
+  {
+    "term": "Collude",
+    "category": "ECON Added",
+    "translation": "สมรู้ร่วมคิด",
+    "example": "firms do not collude"
+  },
+  {
+    "term": "storage",
+    "category": "ECON Added",
+    "translation": "การจัดเก็บ",
+    "example": "in a cold storage warehous"
+  },
+  {
+    "term": "warehous",
+    "category": "ECON Added",
+    "translation": "คลังสินค้า",
+    "example": "in a cold storage warehous"
+  },
+  {
+    "term": "elsewhere",
+    "category": "ECON Added",
+    "translation": "ที่อื่น",
+    "example": ""
+  },
+  {
+    "term": "such",
+    "category": "ECON Added",
+    "translation": "เช่น",
+    "example": ""
+  },
+  {
+    "term": "negotiates",
+    "category": "ECON Added",
+    "translation": "เจรจา",
+    "example": "the government negotiates to redduce tariffs"
+  },
+  {
+    "term": "However",
+    "category": "ECON Added",
+    "translation": "อย่างไรก็ตาม",
+    "example": "He told me not to do it. I, however, did it anyway. / I did it anyway, however. / (sometimes proscribed:) However, I did it anyway."
+  },
+  {
+    "term": "vital role",
+    "category": "ECON Added",
+    "translation": "บทบาทสำคัญ",
+    "example": "exchange rate plays a vital role"
+  },
+  {
+    "term": "practices",
+    "category": "ECON Added",
+    "translation": "การปฎิบัติ",
+    "example": "He will need lots of practice with the lines before he performs them."
+  },
+  {
+    "term": "financial instruments",
+    "category": "ECON Added",
+    "translation": "เครื่องมือทางการเงิน",
+    "example": ""
+  },
+  {
+    "term": "essential",
+    "category": "ECON Added",
+    "translation": "จำเป็น",
+    "example": "understanding is essential"
+  },
+  {
+    "term": "imposes",
+    "category": "ECON Added",
+    "translation": "imposes",
+    "example": "a country imposes a tariff"
+  },
+  {
+    "term": "cooperation",
+    "category": "ECON Added",
+    "translation": "การร่วมมือ",
+    "example": "without cooperation(ไม่มีการร่วมมือ)"
+  },
+  {
+    "term": "simultaneously",
+    "category": "ECON Added",
+    "translation": "พร้อมกัน",
+    "example": "simultaneously fising inflation and rising unemployment"
+  },
+  {
+    "term": "circumstances",
+    "category": "ECON Added",
+    "translation": "สถานการณ์",
+    "example": ""
+  },
+  {
+    "term": "contractionary",
+    "category": "ECON Added",
+    "translation": "การหดตัว",
+    "example": "contractionary monetary policy"
+  },
+  {
+    "term": "measure",
+    "category": "ECON Added",
+    "translation": "มาตรการ",
+    "example": "measure aim"
+  },
+  {
+    "term": "struggle",
+    "category": "ECON Added",
+    "translation": "ต่อสู้",
+    "example": "struggle with behavioral biases"
+  },
+  {
+    "term": "expenditures",
+    "category": "ECON Added",
+    "translation": "ค่าใช้จ่าย",
+    "example": "Lower government expenditures in thailand"
+  },
+  {
+    "term": "refers",
+    "category": "ECON Added",
+    "translation": "หมายถึง",
+    "example": "The liquidity of an asset refers to"
+  },
+  {
+    "term": "easily",
+    "category": "ECON Added",
+    "translation": "อย่างง่ายดาย",
+    "example": "How easily it can be converted into cash"
+  },
+  {
+    "term": "converted",
+    "category": "ECON Added",
+    "translation": "แปลงแล้ว",
+    "example": "How easily it can be converted into cash"
+  },
+  {
+    "term": "illustrates",
+    "category": "ECON Added",
+    "translation": "แสดงให้เห็น",
+    "example": "We illustrate our definitions by including quotations or simple examples."
+  },
+  {
+    "term": "restricting",
+    "category": "ECON Added",
+    "translation": "การจำกัด",
+    "example": "restricting imports"
+  },
+  {
+    "term": "exceeds",
+    "category": "ECON Added",
+    "translation": "เกินกว่า,มากกว่า",
+    "example": "Price exceeds marginal cost(P>MC)"
+  },
+  {
+    "term": "must either",
+    "category": "ECON Added",
+    "translation": "ต้องอย่างใดอย่างหนึ่ง",
+    "example": ""
+  },
+  {
+    "term": "propensity",
+    "category": "ECON Added",
+    "translation": "ความโน้มเอียง",
+    "example": "He has a propensity for lengthy discussions of certain favorite topics."
+  },
+  {
+    "term": "expected",
+    "category": "ECON Added",
+    "translation": "ที่คาดหวัง",
+    "example": "unexpected inflation"
+  },
+  {
+    "term": "Lenders",
+    "category": "ECON Added",
+    "translation": "ผู้ให้กู้",
+    "example": ""
+  },
+  {
+    "term": "excludable",
+    "category": "ECON Added",
+    "translation": "กีดกัน หรือ ยกเว้นไได้",
+    "example": "Whatt kinds of goods are excludable"
+  },
+  {
+    "term": "residents",
+    "category": "ECON Added",
+    "translation": "ผู้อยู่อาศัย",
+    "example": "The tiger lily is a resident of Asia."
+  },
+  {
+    "term": "elimination",
+    "category": "ECON Added",
+    "translation": "การกำจัด",
+    "example": ""
+  },
+  {
+    "term": "mandatory",
+    "category": "ECON Added",
+    "translation": "บังคับ",
+    "example": "elimination of mandatory school attendance laws"
+  },
+  {
+    "term": "military",
+    "category": "ECON Added",
+    "translation": "ทหาร",
+    "example": "increased military spending"
+  },
+  {
+    "term": "burden",
+    "category": "ECON Added",
+    "translation": "ภาระ",
+    "example": "a ship of a hundred tons burden"
+  },
+  {
+    "term": "prohibits",
+    "category": "ECON Added",
+    "translation": "ห้าม",
+    "example": "government prohibits all imports of good y"
+  },
+  {
+    "term": "diminishing",
+    "category": "ECON Added",
+    "translation": "ลดลง",
+    "example": ""
+  },
+  {
+    "term": "precisely",
+    "category": "ECON Added",
+    "translation": "แม่นยำ",
+    "example": "I always try to express myself precisely."
+  },
+  {
+    "term": "estimate",
+    "category": "ECON Added",
+    "translation": "ประมาณการ",
+    "example": ""
+  },
+  {
+    "term": "each",
+    "category": "ECON Added",
+    "translation": "แต่ละ",
+    "example": "The apples cost 50 cents each."
+  },
+  {
+    "term": "exactly",
+    "category": "ECON Added",
+    "translation": "อย่างแน่นอน",
+    "example": "He divided the coins exactly in half."
+  },
+  {
+    "term": "barriers",
+    "category": "ECON Added",
+    "translation": "กีดขวาง",
+    "example": ""
+  },
+  {
+    "term": "excess capacity",
+    "category": "ECON Added",
+    "translation": "กำลังการผลิตส่วนเกิน",
+    "example": ""
+  },
+  {
+    "term": "identical",
+    "category": "ECON Added",
+    "translation": "เหมือนกัน",
+    "example": ""
+  },
+  {
+    "term": "Rivalry in consumption",
+    "category": "ECON Added",
+    "translation": "การแข่งขันในการบริโภค(เป็นปรปักษ์)",
+    "example": "ใช้ทรัพยากรอย่างนึงแล้วไปลดโอกาสของอีกคน"
+  },
+  {
+    "term": "misleading",
+    "category": "ECON Added",
+    "translation": "ทำให้เข้าใจผิด",
+    "example": "nominal GDP can be misleading"
+  },
+  {
+    "term": "Struggling",
+    "category": "ECON Added",
+    "translation": "ประสบปัญหา/ดิ้นรน",
+    "example": "unemployment rate often signals that the economy is struggling"
+  },
+  {
+    "term": "finished goods",
+    "category": "ECON Added",
+    "translation": "สินค้าสำเร็จรูป",
+    "example": "finished goods produced within a country"
+  },
+  {
+    "term": "harms",
+    "category": "ECON Added",
+    "translation": "อันตราย",
+    "example": "a negative externality that harms the health"
+  },
+  {
+    "term": "provide",
+    "category": "ECON Added",
+    "translation": "จัดเตรียม",
+    "example": "Governments often step in to provide public goods"
+  },
+  {
+    "term": "private companies",
+    "category": "ECON Added",
+    "translation": "บริษัทเอกชน",
+    "example": "these goods would not be produced enough by private companies."
+  },
+  {
+    "term": "Step in",
+    "category": "ECON Added",
+    "translation": "เข้ามาแทรกแซง/มีบทบาท",
+    "example": "Governments often step in to provide public goods"
+  },
+  {
+    "term": "volatility",
+    "category": "ECON Added",
+    "translation": "ความผันผวน",
+    "example": "which are known for high volatility"
+  },
+  {
+    "term": "through",
+    "category": "ECON Added",
+    "translation": "ผ่าน",
+    "example": "potential earning capacity through interest rates"
+  },
+  {
+    "term": "worth",
+    "category": "ECON Added",
+    "translation": "คุณค่า",
+    "example": "which states that money available now is worth more than the same amount in the future"
+  },
+  {
+    "term": "stability",
+    "category": "ECON Added",
+    "translation": "เสถียรภาพ/ความมั่นคง",
+    "example": "manages the money supply to maintain price stability"
+  },
+  {
+    "term": "Conversely",
+    "category": "ECON Added",
+    "translation": "ในทางตรงกันข้าม",
+    "example": "low down spending in the economy. Conversely, when the economy is in a recession"
+  },
+  {
+    "term": "Encourage",
+    "category": "ECON Added",
+    "translation": "จูงใจ/สนับสนุน",
+    "example": "lower interest rates to encourage borrowing and investment."
+  },
+  {
+    "term": "quickly",
+    "category": "ECON Added",
+    "translation": "อย่างรวดเร็ว",
+    "example": "How quickly it can be transferred across international borders"
+  },
+  {
+    "term": "breakthrough",
+    "category": "ECON Added",
+    "translation": "ความก้าวหน้า",
+    "example": "Technoland experiences a massive breakthrough in AI"
+  },
+  {
+    "term": "intergrated",
+    "category": "ECON Added",
+    "translation": "บูรณาการ",
+    "example": "which is integrated into 80% of its service sectors."
+  },
+  {
+    "term": "personalized pricing",
+    "category": "ECON Added",
+    "translation": "การกำหนดราคาแต่ละคน",
+    "example": "firms often use personalized pricing"
+  },
+  {
+    "term": "Leveraging",
+    "category": "ECON Added",
+    "translation": "การใช้ประโยชน์จาก...",
+    "example": "personalized pricing by leveraging data"
+  },
+  {
+    "term": "price discrimination",
+    "category": "ECON Added",
+    "translation": "การเลือกปฏิบัติทางราคา",
+    "example": "form of price discrimination aimed at capturing the maximum consumer surplus."
+  },
+  {
+    "term": "determines",
+    "category": "ECON Added",
+    "translation": "เป็นตัวกำหนด",
+    "example": "which determines the ratio at which goods are exchanged."
+  },
+  {
+    "term": "ratio",
+    "category": "ECON Added",
+    "translation": "อัตราส่วน",
+    "example": "which determines the ratio at which goods are exchanged."
+  },
+  {
+    "term": "forcing",
+    "category": "ECON Added",
+    "translation": "การบังคับ",
+    "example": "Instead of forcing people"
+  },
+  {
+    "term": "automatic enrollment",
+    "category": "ECON Added",
+    "translation": "การลงทะเบียนอัตตโนมัติ",
+    "example": "automatic enrollment in savings plans."
+  },
+  {
+    "term": "relies",
+    "category": "ECON Added",
+    "translation": "พึ่งพา",
+    "example": "This policy relies on the status quo bias,"
+  },
+  {
+    "term": "tend",
+    "category": "ECON Added",
+    "translation": "มีแนวโน้ม",
+    "example": "where people tend to stick with the default option"
+  },
+  {
+    "term": "stick",
+    "category": "ECON Added",
+    "translation": "ยืด",
+    "example": "where people tend to stick with the default option"
+  },
+  {
+    "term": "retirement",
+    "category": "ECON Added",
+    "translation": "การเกษียณอายุ",
+    "example": "helps in designing better financial planning goals for retirement."
+  },
+  {
+    "term": "portion",
+    "category": "ECON Added",
+    "translation": "ส่วน",
+    "example": "the bank must keep a portion as required reserves"
+  },
+  {
+    "term": "excessive",
+    "category": "ECON Added",
+    "translation": "มากเกินไป",
+    "example": "the economy does not experience excessive inflation"
+  },
+  {
+    "term": "principle",
+    "category": "ECON Added",
+    "translation": "หลักการ",
+    "example": "The principle of comparative advantage"
+  },
+  {
+    "term": "floating exchange rate system",
+    "category": "ECON Added",
+    "translation": "ระบบอัตราแลกเปลี่ยนลอยตัว",
+    "example": ""
+  },
+  {
+    "term": "seek",
+    "category": "ECON Added",
+    "translation": "แสวงหา",
+    "example": "foreign investors seek higher returns"
+  },
+  {
+    "term": "Relative to",
+    "category": "ECON Added",
+    "translation": "เมื่อเทียบกับ",
+    "example": "Thailand’s real interest rates rise relative to other countries"
+  },
+  {
+    "term": "crucial",
+    "category": "ECON Added",
+    "translation": "สำคัญ",
+    "example": "interest rates and asset prices is crucial for financial planning."
+  },
+  {
+    "term": "distinguish",
+    "category": "ECON Added",
+    "translation": "แยกแยะ",
+    "example": "investors must distinguish"
+  },
+  {
+    "term": "Attractive",
+    "category": "ECON Added",
+    "translation": "น่าสนใจ",
+    "example": "making older bonds less attractive"
+  },
+  {
+    "term": "sudden",
+    "category": "ECON Added",
+    "translation": "กระทันหัน",
+    "example": "sudden price drops"
+  },
+  {
+    "term": "Furthermore",
+    "category": "ECON Added",
+    "translation": "นอกจากนี้",
+    "example": "He skillfully took charge of the event, and furthermore, he stayed late after it to clean up."
+  },
+  {
+    "term": "meaning",
+    "category": "ECON Added",
+    "translation": "ความหมาย",
+    "example": "meaning they feel more pain from losing $100 than joy from gaining $100"
+  },
+  {
+    "term": "Policymakers",
+    "category": "ECON Added",
+    "translation": "ผู้กำหนดนโยบาย",
+    "example": "Policymakers can use this knowledge to nudge citizens toward better habits"
+  },
+  {
+    "term": "citizens",
+    "category": "ECON Added",
+    "translation": "พลเมือง",
+    "example": "citizens toward better habits"
+  },
+  {
+    "term": "sectors",
+    "category": "ECON Added",
+    "translation": "ภาคส่วน",
+    "example": "which is integrated into 80% of its service sectors."
+  },
+  {
+    "term": "significantly",
+    "category": "ECON Added",
+    "translation": "อย่างมีนัยสำคัญ",
+    "example": "This shift increases the efficiency of labor significantly"
+  },
+  {
+    "term": "manufacturing",
+    "category": "ECON Added",
+    "translation": "การผลิต",
+    "example": "which raises the cost of electricity for all manufacturing firms"
+  },
+  {
+    "term": "permanent",
+    "category": "ECON Added",
+    "translation": "ถาวร",
+    "example": "LRAS shifts right due to permanent productivity gains"
+  },
+  {
+    "term": "Debt Snowball",
+    "category": "ECON Added",
+    "translation": "ปิดยอดเล็กก่อนเพื่อสร้างกำลังใจ",
+    "example": ""
+  },
+  {
+    "term": "Debt Avalanche",
+    "category": "ECON Added",
+    "translation": "ปิดหนี้ที่ดอกเบี้ยสูงที่สุดก่อน (Rational Choice - เสียน้อยที่สุด)",
+    "example": ""
+  },
+  {
+    "term": "human capital",
+    "category": "ECON Added",
+    "translation": "ความสามารถในการทำเงินในอนาคต",
+    "example": ""
+  },
+  {
+    "term": "Loans",
+    "category": "ECON Added",
+    "translation": "สินเชื่อ",
+    "example": "(สินทรัพย์ของธนาคาร): เงินที่ธนาคารปล่อยกู้เพื่อการลงทุนหรือบริโภค ธนาคารจะได้รับดอกเบี้ย"
+  },
+  {
+    "term": "Lender of Last Resort",
+    "category": "ECON Added",
+    "translation": "ผู้ให้กู้ยืมแหล่งสุดท้าย",
+    "example": "The Central Bank is lender of last resort for protection financial system"
+  },
+  {
+    "term": "Open Market Operations (OMO)",
+    "category": "ECON Added",
+    "translation": "การซื้อ-ขายพันธบัตรรัฐบาลเพื่อเพิ่ม/ลดปริมาณเงินในระบบ",
+    "example": ""
+  },
+  {
+    "term": "Grace Period",
+    "category": "ECON Added",
+    "translation": "ระยะเวลาปลอดดอกเบี้ย",
+    "example": "หากคุณชำระเต็มจำนวนตามกำหนด คุณจะได้ใช้เงินฟรีๆ (ดอกเบี้ย 0%)"
+  },
+  {
+    "term": "Minimum Payment Trap",
+    "category": "ECON Added",
+    "translation": "การชำระขั้นต่ำ (มักจะ 5-10%)",
+    "example": "จะถูกนำไปตัด \"ดอกเบี้ย\" ก่อน แล้วค่อยไปตัด \"เงินต้น\" เพียงเล็กน้อย ทำให้หนี้พอกพูนเป็นดอกเบี้ยทบต้นในฝั่งลบ"
+  },
+  {
+    "term": "Credit Utilization Ratio",
+    "category": "ECON Added",
+    "translation": "สัดส่วนการใช้เงินเทียบกับวงเงิน",
+    "example": "(เช่น วงเงิน 1 แสน ใช้ไป 8 หมื่น = 80%) หากสูงเกิน 30% จะส่งผลเสียต่อคะแนนเครดิตทันที"
+  },
+  {
+    "term": "Installment Credit",
+    "category": "ECON Added",
+    "translation": "สินเชื่อผ่อนชำระ",
+    "example": "มักมาในรูปแบบที่มีกำหนดระยะเวลาแน่นอน เช่น สินเชื่อบ้าน (Mortgage) หรือสินเชื่อรถ:"
+  },
+  {
+    "term": "Installment Credit Unsecured",
+    "category": "ECON Added",
+    "translation": "สินเชื่อผ่อนชำระแบบไม่มีหลักประกัน",
+    "example": "เช่น สินเชื่อส่วนบุคคล ดอกเบี้ยจะ \"สูง\" เพราะผู้ให้กู้มีความเสี่ยงสูงกว่า"
+  },
+  {
+    "term": "Installment Credit Secured",
+    "category": "ECON Added",
+    "translation": "สินเชื่อผ่อนชำระที่มีหลักประกัน",
+    "example": "เช่น บ้าน/รถ ถ้าไม่จ่ายจะถูกยึด ดอกเบี้ยจึงมักจะ \"ต่ำ"
+  },
+  {
+    "term": "Amortization",
+    "category": "ECON Added",
+    "translation": "กระบวนการผ่อนชำระที่แบ่งเป็นเงินต้นและดอกเบี้ยในแต่ละงวด",
+    "example": ""
+  },
+  {
+    "term": "Dividends",
+    "category": "ECON Added",
+    "translation": "เงินปันผล",
+    "example": "In \"42 ÷ 3\" the dividend is the 42."
+  },
+  {
+    "term": "Capital Gains",
+    "category": "ECON Added",
+    "translation": "กำไรจากส่วนต่างราคา",
+    "example": ""
+  },
+  {
+    "term": "coverage",
+    "category": "ECON Added",
+    "translation": "วงเงินคุ้มครอง",
+    "example": "มุลค่ามากที่สุดที่บริษัทประกันจะจ่าย"
+  },
+  {
+    "term": "deductible",
+    "category": "ECON Added",
+    "translation": "ค่าเสียหายส่วนแรก",
+    "example": "จ่ายหน้างานก่อนประกันค่อยจ่าย"
+  },
+  {
+    "term": "Liability",
+    "category": "ECON Added",
+    "translation": "ความรับผิดชอบต่อคนภายนอก",
+    "example": "การประกันความเสียหายที่เราไปก่อให้กับผู้อื่น"
+  },
+  {
+    "term": "Price taker",
+    "category": "ECON Added",
+    "translation": "ยอมรับราคา",
+    "example": "ในตลาดแข่งขันสมบูณร์ทุกคนยอมรับราคา"
+  },
+  {
+    "term": "Price Maker",
+    "category": "ECON Added",
+    "translation": "ผู้กำหนดราคา",
+    "example": ""
+  },
+  {
+    "term": "Subsidy",
+    "category": "ECON Added",
+    "translation": "เงินอุดหนุด",
+    "example": "Subsidy from governments"
+  },
+  {
+    "term": "associated",
+    "category": "ECON Added",
+    "translation": "ที่เกี่ยวข้อง",
+    "example": "associated with the opportunity cost"
+  },
+  {
+    "term": "worse",
+    "category": "ECON Added",
+    "translation": "แย่ลง",
+    "example": "worse without making another person worse off"
+  },
+  {
+    "term": "condition",
+    "category": "ECON Added",
+    "translation": "เงื่อนไข",
+    "example": "under what condition"
+  },
+  {
+    "term": "eventually",
+    "category": "ECON Added",
+    "translation": "ท้ายที่สุด",
+    "example": "eventually occur"
+  },
+  {
+    "term": "tangent",
+    "category": "ECON Added",
+    "translation": "สัมผัส",
+    "example": "tangent to the budget constraint"
+  },
+  {
+    "term": "steadily",
+    "category": "ECON Added",
+    "translation": "อย่างต่อเนื่อง",
+    "example": "gini coefficient has been steadily increasing"
+  },
+  {
+    "term": "access",
+    "category": "ECON Added",
+    "translation": "เข้าถึง",
+    "example": "increasing access to bank loans"
+  },
+  {
+    "term": "allocate",
+    "category": "ECON Added",
+    "translation": "จัดสรรร",
+    "example": "Allocation of public goods by the government"
+  },
+  {
+    "term": "continuous",
+    "category": "ECON Added",
+    "translation": "ต่อเนื่อง",
+    "example": "continuous expansion of the money supply to finance government budget deficits"
+  },
+  {
+    "term": "dapendably",
+    "category": "ECON Added",
+    "translation": "เชื่อถือได้",
+    "example": "how dependably it maintains its value"
+  },
+  {
+    "term": "devalue",
+    "category": "ECON Added",
+    "translation": "ลดค่า",
+    "example": "devalue the currency to improve competitiveness"
+  },
+  {
+    "term": "prevent",
+    "category": "ECON Added",
+    "translation": "ป้องกัน",
+    "example": "implement capital controls to prevent further outflows"
+  },
+  {
+    "term": "undertakes",
+    "category": "ECON Added",
+    "translation": "ดำเนินการ",
+    "example": "economy undertakes a significant expansionary fiscal policy"
+  },
+  {
+    "term": "mobility",
+    "category": "ECON Added",
+    "translation": "คล่องตัว",
+    "example": "perfect capital mobility"
+  },
+  {
+    "term": "consequence",
+    "category": "ECON Added",
+    "translation": "ผลที่ตามมา",
+    "example": "which of the following is the most likely consequence for this economy"
+  },
+  {
+    "term": "according",
+    "category": "ECON Added",
+    "translation": "ตาม",
+    "example": "according to Mundell-Fleming Model"
+  },
+  {
+    "term": "requiring",
+    "category": "ECON Added",
+    "translation": "ต้องใช้",
+    "example": "Instead of requiring them to opt in to a savings plan"
+  },
+  {
+    "term": "initiative",
+    "category": "ECON Added",
+    "translation": "ความคิดริเริ่ม",
+    "example": "initiative has successfully attracted advanced electronics and EV manufacturing investments"
+  },
+  {
+    "term": "population",
+    "category": "ECON Added",
+    "translation": "ประชากร",
+    "example": "Thailand's working-age population is projected to decline by 11%"
+  },
+  {
+    "term": "proportion",
+    "category": "ECON Added",
+    "translation": "สัดส่วน",
+    "example": "he proportion of citizens over 65 expected to reach nearly 30% of the population."
+  },
+  {
+    "term": "initially",
+    "category": "ECON Added",
+    "translation": "ในตอนแรก",
+    "example": "LRAS initially shifts right but faces downward pressure in the longer term due to demographic constraints"
+  },
+  {
+    "term": "currently",
+    "category": "ECON Added",
+    "translation": "ตอนนี้",
+    "example": "Assume that domestic consumption needs are currently fully met"
+  },
+  {
+    "term": "underutilization",
+    "category": "ECON Added",
+    "translation": "การใช้ประโยชน์ไม่เต็มที่",
+    "example": "Producing at point Z results in the underutilization of resources"
+  },
+  {
+    "term": "attainable",
+    "category": "ECON Added",
+    "translation": "สามารถเข้าถึงได้",
+    "example": "point Y is currently unattainable but could become attainable with technological advancement."
+  },
+  {
+    "term": "depletes",
+    "category": "ECON Added",
+    "translation": "ทำให้หมดไป",
+    "example": "A fishing company depletes a common fishing ground"
+  },
+  {
+    "term": "regarding",
+    "category": "ECON Added",
+    "translation": "เกี่ยวกับ",
+    "example": "which of the following statements is true regarding the market equilibrium compared to the socially optimal equilibrium?"
+  },
+  {
+    "term": "consumer sentiment index",
+    "category": "ECON Added",
+    "translation": "ดัชนีความเชื่อมั่นผู้บริโภค",
+    "example": ""
+  },
+  {
+    "term": "remain",
+    "category": "ECON Added",
+    "translation": "ยังคง",
+    "example": "nominal rates remain unchanged"
+  },
+  {
+    "term": "potentially",
+    "category": "ECON Added",
+    "translation": "อาจเป็นไปได้",
+    "example": "potentially stimulating more borrowing."
+  },
+  {
+    "term": "existing",
+    "category": "ECON Added",
+    "translation": "ที่มีอยู่จริง",
+    "example": "reducing the real burden of existing debt"
+  },
+  {
+    "term": "securities",
+    "category": "ECON Added",
+    "translation": "หลักทรัพย์",
+    "example": "Conducting open market sales of government securities to reduce excess reserves in the banking system"
+  },
+  {
+    "term": "Issuing",
+    "category": "ECON Added",
+    "translation": "การออก",
+    "example": "The rents issuing from the land permitted him to live as a man of independent means."
+  },
+  {
+    "term": "guidance",
+    "category": "ECON Added",
+    "translation": "คำแนะนำ",
+    "example": "divine guidance"
+  },
+  {
+    "term": "indicating",
+    "category": "ECON Added",
+    "translation": "บ่งชี้",
+    "example": "The guard blew his whistle to indicate imminent departure."
+  },
+  {
+    "term": "prolonged",
+    "category": "ECON Added",
+    "translation": "ยืดเยื้อ",
+    "example": "The government shouldn't prolong deciding on this issue any further."
+  },
+  {
+    "term": "accommodative monetary policy.",
+    "category": "ECON Added",
+    "translation": "นโยบายการเงินแบบผ่อนปรน\"",
+    "example": "Issuing forward guidance indicating a prolonged period of accommodative monetary policy."
+  },
+  {
+    "term": "Expanding quantitative easing .",
+    "category": "ECON Added",
+    "translation": "การขยายมาตรการผ่อนคลายเชิงปริมาณ(QE)",
+    "example": "Expanding quantitative easing to provide additional liquidity in the face of falling consumer sentiment."
+  },
+  {
+    "term": "deteriorating",
+    "category": "ECON Added",
+    "translation": "เสื่อมโทรมลง",
+    "example": "The US economy in 2025 faces both deteriorating consumer sentiment"
+  },
+  {
+    "term": "surge",
+    "category": "ECON Added",
+    "translation": "พุ่งสูงขึ้น",
+    "example": "a surge in long-term inflation expectations (to above 4.5%, highest since 1991)."
+  },
+  {
+    "term": "concerned",
+    "category": "ECON Added",
+    "translation": "น่ากังวล",
+    "example": "Assume policymakers are concerned about triggering a recession"
+  },
+  {
+    "term": "triggering",
+    "category": "ECON Added",
+    "translation": "การกระตุ้น",
+    "example": "triggering a recession through excessive tightening"
+  },
+  {
+    "term": "unanchored inflation expectations.",
+    "category": "ECON Added",
+    "translation": "ความคาดหวังเงินเฟ้อที่ไม่แน่นอน",
+    "example": ""
+  },
+  {
+    "term": "policy combinations",
+    "category": "ECON Added",
+    "translation": "ชุดของนโยบายที่ใช้ร่วมกัน นโยบายAช้พร้อมกับ B",
+    "example": "นโยบายการเงินแบบตึงตัว + นโยบายการคลังแบบขยายตัว"
+  },
+  {
+    "term": "consistent.",
+    "category": "ECON Added",
+    "translation": "สอดคล้องกัน / ไปในทิศทางเดียวกัน / ไม่ขัดแย้งกัน",
+    "example": "Which of the following policy combinations is most consistent"
+  },
+  {
+    "term": "disinflation",
+    "category": "ECON Added",
+    "translation": "เงินฝืด",
+    "example": ""
+  },
+  {
+    "term": "severely",
+    "category": "ECON Added",
+    "translation": "อย่างรุนแรง",
+    "example": "achieving disinflation without severely damaging short-run output"
+  },
+  {
+    "term": "rational,imperfect,credibility",
+    "category": "ECON Added",
+    "translation": "มีเหตุผล,ไม่สมบูรณ์,ความน่าเชื่อถือ",
+    "example": "assuming rational expectations and imperfect credibility of the central bank?"
+  },
+  {
+    "term": "Gradualism",
+    "category": "ECON Added",
+    "translation": "การค่อยเป็นค่อยไป",
+    "example": "Gradual interest rate increases"
+  },
+  {
+    "term": "regime",
+    "category": "ECON Added",
+    "translation": "ระบบ",
+    "example": "forward guidance regime"
+  },
+  {
+    "term": "temporary",
+    "category": "ECON Added",
+    "translation": "ชั่วคราว",
+    "example": "temporary targeted fiscal transfers to vulnerable consumers"
+  },
+  {
+    "term": "Demand Deposit",
+    "category": "ECON Added",
+    "translation": "เงินฝากกระแสรายวัน",
+    "example": ""
+  },
+  {
+    "term": "uncertainty",
+    "category": "ECON Added",
+    "translation": "ความไม่แน่นอน",
+    "example": "During a period of high inflation uncertainty"
+  },
+  {
+    "term": "Neutrality of Money",
+    "category": "ECON Added",
+    "translation": "เป็นแนวคิดที่ว่าปริมาณเงินไม่กระทบตัวแปรที่แท้จริงในระยะยาว",
+    "example": ""
+  },
+  {
+    "term": "Fisher Effect",
+    "category": "ECON Added",
+    "translation": "อธิบายความสัมพันธ์ของดอกเบี้ยและเงินเฟ้อ",
+    "example": ""
+  },
+  {
+    "term": "Ricardian Equivalence Hypothesis",
+    "category": "ECON Added",
+    "translation": "รัฐบาลลดภาษีแล้วกู้เงิน → คนคาดว่าอนาคตต้องเสียภาษีเพิ่ม → จึงออมแทนใช้",
+    "example": "การบริโภคไม่เปลี่ยน นโยบายการคลังไม่มีผลต่ออุปสงค์รวม"
+  },
+  {
+    "term": "Quantity Theory of Money",
+    "category": "ECON Added",
+    "translation": "สมการ: MV = PY ถ้า V คงที่ → เงิน (M) เพิ่ม → ราคา (P) เพิ่ม",
+    "example": "เงินเพิ่ม = เงินเฟ้อ (ระยะยาว)"
+  },
+  {
+    "term": "Keynesian Liquidity Preference Theory",
+    "category": "ECON Added",
+    "translation": "คนถือเงินเพราะ 3 เหตุผล: ใช้จ่าย, เผื่อฉุกเฉิน, เก็งกำไร",
+    "example": "เมื่อ ดอกเบี้ยสูง → คนไม่อยากถือเงิน (ไปลงทุน) เมื่อ ดอกเบี้ยต่ำ → คนอยากถือเงินมากขึ้น"
+  },
+  {
+    "term": "absence",
+    "category": "ECON Added",
+    "translation": "การขาดหายไป",
+    "example": "absence of technological progress"
+  },
+  {
+    "term": "regardless.",
+    "category": "ECON Added",
+    "translation": "โดยไม่คำนึงถึง",
+    "example": "Jack consistently allocates exactly 500 baht each month to purchasing shirts, regardless of the price per shirt."
+  },
+  {
+    "term": "appropriate.",
+    "category": "ECON Added",
+    "translation": "เหมาะสม",
+    "example": "what type of policy action would be most appropriate"
+  },
+  {
+    "term": "annualv",
+    "category": "ECON Added",
+    "translation": "ประจำปี",
+    "example": "A credit card has an annual percentage rate (APR) of 18%."
+  },
+  {
+    "term": "demonstrates",
+    "category": "ECON Added",
+    "translation": "แสดงให้เห็น",
+    "example": "Which of the following scenarios best demonstrates an effective strategy"
+  },
+  {
+    "term": "exclusively",
+    "category": "ECON Added",
+    "translation": "โดยเฉพาะ",
+    "example": "A retiree invests exclusively in short-term money market funds"
+  },
+  {
+    "term": "abnormal",
+    "category": "ECON Added",
+    "translation": "ผิดปกติ",
+    "example": "what is the stock's abnormal return"
+  },
+  {
+    "term": "appraisal",
+    "category": "ECON Added",
+    "translation": "การประเมิน",
+    "example": "Under which investment appraisal method"
+  },
+  {
+    "term": "contribute",
+    "category": "ECON Added",
+    "translation": "มีส่วนช่วย",
+    "example": "C)Individuals benefit from a national defense system regardless of whether they contribute to its funding through taxes"
+  },
+  {
+    "term": "committed",
+    "category": "ECON Added",
+    "translation": "มุ่งมั่น",
+    "example": "Federal Reserve remains committed to mandate of price stability"
+  },
+  {
+    "term": "shrink",
+    "category": "ECON Added",
+    "translation": "หด",
+    "example": "Allowing the balance sheet to shrink"
+  },
+  {
+    "term": "winhdraw money",
+    "category": "ECON Added",
+    "translation": "ถอนเงิน",
+    "example": "return to banks more often to withdraw money?"
+  },
+  {
+    "term": "adjust",
+    "category": "ECON Added",
+    "translation": "ปรับ",
+    "example": "How does the economy naturally adjust to correct an inflationary gap and return to long-run equilibrium?"
+  },
+  {
+    "term": "recently",
+    "category": "ECON Added",
+    "translation": "ล่าสุด",
+    "example": "The economy has recently experienced technological progress"
+  },
+  {
+    "term": "discharges",
+    "category": "ECON Added",
+    "translation": "การปล่อย",
+    "example": "A paper mill discharges waste into a river"
+  },
+  {
+    "term": "downstream",
+    "category": "ECON Added",
+    "translation": "ปลายน้ำ",
+    "example": "reducing fish populations for downstream fishermen"
+  },
+  {
+    "term": "equal",
+    "category": "ECON Added",
+    "translation": "เท่ากัน(=)",
+    "example": "This beer has no equal."
+  },
+  {
+    "term": "grants",
+    "category": "ECON Added",
+    "translation": "เงินอุดหนุน",
+    "example": "The government grants exclusive production rights to a single firm."
+  },
+  {
+    "term": "critical",
+    "category": "ECON Added",
+    "translation": "วิกฤต",
+    "example": "One firm controls a critical natural resource such as a diamond mine"
+  },
+  {
+    "term": "patents",
+    "category": "ECON Added",
+    "translation": "สิทธิบัตร",
+    "example": "A firm holds patents that prevent competitors from entering the market"
+  },
+  {
+    "term": "peg",
+    "category": "ECON Added",
+    "translation": "ตรึง",
+    "example": "the central bank must buy foreign reserves to maintain the peg."
+  },
+  {
+    "term": "intermediate goods",
+    "category": "ECON Added",
+    "translation": "สินค้าขั้นกลาง",
+    "example": ""
+  },
+  {
+    "term": "duration",
+    "category": "ECON Added",
+    "translation": "ระยะเวลา",
+    "example": "longer duration"
+  },
+  {
+    "term": "drougt",
+    "category": "ECON Added",
+    "translation": "ความแห้งแล้ง",
+    "example": "A severe drought destroys a significant portion of agricultural output"
+  },
+  {
+    "term": "quarterly",
+    "category": "ECON Added",
+    "translation": "ไตรมาส",
+    "example": "Nadia invests 100,000 baht in an account paying 8% annual interest, compounded quarterly."
+  },
+  {
+    "term": "Bank Run",
+    "category": "ECON Added",
+    "translation": "คนแห่ถอนเงิน",
+    "example": ""
+  },
+  {
+    "term": "Savings Account",
+    "category": "ECON Added",
+    "translation": "ออมทรัพย์): สภาพคล่องสูงที่สุด ถอนเมื่อไหร่ก็ได้",
+    "example": ""
+  },
+  {
+    "term": "Fixed Deposit / Certificate of Deposit",
+    "category": "ECON Added",
+    "translation": "(เงินฝากประจำ): ต้องฝากเงินไว้ตามระยะที่กำหนด (เช่น 6 เดือน, 1 ปี) แลกกับดอกเบี้ยที่สูงขึ้น",
+    "example": ""
+  },
+  {
+    "term": "High-Yield Savings",
+    "category": "ECON Added",
+    "translation": "(เงินฝากดอกเบี้ยสูง): มักมาในรูปแบบ Digital Banking ที่ไม่มีสาขา",
+    "example": ""
   }
 ];
 
