@@ -3349,7 +3349,7 @@ const rawVocabData = [
                 var list = {};
                 if (doc.exists) { list = doc.data().list || {}; }
                 var results = [];
-                for (var name in list) { if (list.hasOwnProperty(name)) { if (!query || name.toLowerCase().indexOf(query) !== -1) { results.push({ username: name, wordCount: list[name] || 0 }); } } }
+                for (var name in list) { if (list.hasOwnProperty(name) && (list[name] || 0) >= 1) { if (!query || name.toLowerCase().indexOf(query) !== -1) { results.push({ username: name, wordCount: list[name] || 0 }); } } }
                 if (results.length === 0) { resultsEl.innerHTML = '<div class="text-center py-6 text-slate-500"><i class="fa-solid fa-user-slash text-2xl mb-2 block"></i><p class="text-sm">ไม่พบผู้ใช้' + (query ? ' "' + query + '"' : '') + '</p></div>'; return; }
                 results.sort(function(a, b) { return b.wordCount - a.wordCount; });
                 resultsEl.innerHTML = results.map(function(r) {
@@ -3682,8 +3682,8 @@ const rawVocabData = [
             words = shuffled; fcIndex = 0; if (isFlipped) flipCard();
             setTimeout(updateFlashcardUI, 300); showToast('สลับคำศัพท์เรียบร้อย!', 'success');
         }
-        function flashcardKnow() { if (words.length === 0) return; words[fcIndex].status = 'mastered'; saveWords(); updateFlashcardStatusCounts(); nextCard(); }
-        function flashcardDontKnow() { if (words.length === 0) return; words[fcIndex].status = 'learning'; saveWords(); updateFlashcardStatusCounts(); nextCard(); }
+        function flashcardKnow() { if (words.length === 0) return; if (isOwner) { words[fcIndex].status = 'mastered'; saveWords(); } updateFlashcardStatusCounts(); nextCard(); }
+        function flashcardDontKnow() { if (words.length === 0) return; if (isOwner) { words[fcIndex].status = 'learning'; saveWords(); } updateFlashcardStatusCounts(); nextCard(); }
 
         // ==========================================
         // QUIZ
@@ -3723,9 +3723,9 @@ const rawVocabData = [
             if (quizAnswered) return; quizAnswered = true;
             var selectedChoice = quizCurrentChoices[choiceIndex];
             var currentWord = quizQueue[quizCurrentIndex]; quizTotalAttempts++;
-            if (selectedChoice.isCorrect) { quizTotalCorrect++; var w1 = words.find(function(w) { return w.id === currentWord.id; }); if (w1) w1.status = 'mastered'; }
-            else { quizWrongPool.push(currentWord); var w2 = words.find(function(w) { return w.id === currentWord.id; }); if (w2) w2.status = 'learning'; }
-            saveQuizStats(); saveWords();
+            if (selectedChoice.isCorrect) { quizTotalCorrect++; if (isOwner) { var w1 = words.find(function(w) { return w.id === currentWord.id; }); if (w1) w1.status = 'mastered'; } }
+            else { quizWrongPool.push(currentWord); if (isOwner) { var w2 = words.find(function(w) { return w.id === currentWord.id; }); if (w2) w2.status = 'learning'; } }
+            if (isOwner) { saveQuizStats(); saveWords(); }
             var labels = ['A','B','C','D','E'];
             quizCurrentChoices.forEach(function(choice, i) {
                 var btn = document.getElementById('quiz-choice-' + i);
