@@ -110,11 +110,53 @@
                     <h2 class="text-xl font-semibold text-white"><i class="fa-solid fa-plus-circle text-primary mr-2"></i>เพิ่มคำศัพท์เศรษฐศาสตร์</h2>
                     <span id="connection-status" class="text-xs text-slate-400 flex items-center gap-1"><i class="fa-solid fa-cloud text-slate-500"></i> กำลังเชื่อมต่อ...</span>
                 </div>
+                <div class="flex items-center gap-2 mb-3 relative z-10">
+                    <button type="button" onclick="setAddMode('ai')" id="mode-ai-btn" class="text-xs px-3 py-1.5 rounded-lg font-medium bg-primary text-white transition-colors"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>AI อัตโนมัติ</button>
+                    <button type="button" onclick="setAddMode('manual')" id="mode-manual-btn" class="text-xs px-3 py-1.5 rounded-lg font-medium bg-slate-700 text-slate-300 hover:text-white transition-colors border border-slate-600"><i class="fa-solid fa-pen mr-1"></i>กรอกเอง</button>
+                </div>
                 <form id="addWordForm" class="flex flex-col gap-4 relative z-10">
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <div class="relative flex-1">
+                    <!-- AI Mode: single input -->
+                    <div id="ai-mode-fields">
+                        <div class="relative">
                             <i class="fa-solid fa-language absolute left-4 top-3.5 text-slate-400"></i>
-                            <input type="text" id="wordInput" placeholder="พิมพ์คำศัพท์ภาษาอังกฤษ (AI จะหาคำแปลให้อัตโนมัติ)..." class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block pl-10 p-3 outline-none transition-all disabled:opacity-50" required autocomplete="off" disabled>
+                            <input type="text" id="wordInput" placeholder="พิมพ์คำศัพท์ภาษาอังกฤษ (AI จะหาคำแปลให้อัตโนมัติ)..." class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block pl-10 p-3 outline-none transition-all disabled:opacity-50" autocomplete="off" disabled>
+                        </div>
+                    </div>
+                    <!-- Manual Mode: all fields -->
+                    <div id="manual-mode-fields" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="relative">
+                                <i class="fa-solid fa-language absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="text" id="manualWord" placeholder="คำศัพท์ (เช่น abandon)..." class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block pl-10 p-3 outline-none" autocomplete="off">
+                            </div>
+                            <div class="relative">
+                                <i class="fa-solid fa-comment-dots absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="text" id="manualDef" placeholder="คำแปลไทย (เช่น ละทิ้ง)..." class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block pl-10 p-3 outline-none" autocomplete="off">
+                            </div>
+                            <div class="relative">
+                                <i class="fa-solid fa-volume-high absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="text" id="manualPhonetic" placeholder="คำอ่านไทย (เช่น อะแบนดัน)..." class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block pl-10 p-3 outline-none" autocomplete="off">
+                            </div>
+                            <div class="relative">
+                                <i class="fa-solid fa-tag absolute left-4 top-3.5 text-slate-400"></i>
+                                <select id="manualPos" class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block pl-10 p-3 outline-none">
+                                    <option value="noun">noun (คำนาม)</option>
+                                    <option value="verb">verb (คำกริยา)</option>
+                                    <option value="adjective">adjective (คำคุณศัพท์)</option>
+                                    <option value="adverb">adverb (คำกริยาวิเศษณ์)</option>
+                                    <option value="preposition">preposition (คำบุพบท)</option>
+                                    <option value="conjunction">conjunction (คำสันธาน)</option>
+                                    <option value="ECON Added">ECON term</option>
+                                </select>
+                            </div>
+                            <div class="relative md:col-span-2">
+                                <i class="fa-solid fa-lightbulb absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="text" id="manualExample" placeholder="ประโยคตัวอย่าง (English)..." class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block pl-10 p-3 outline-none" autocomplete="off">
+                            </div>
+                            <div class="relative md:col-span-2">
+                                <i class="fa-solid fa-globe absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="text" id="manualExampleThai" placeholder="คำแปลประโยคตัวอย่าง (ไทย)..." class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-lg focus:ring-primary focus:border-primary block pl-10 p-3 outline-none" autocomplete="off">
+                            </div>
                         </div>
                     </div>
                     <div class="flex items-center gap-3 justify-end">
@@ -3431,6 +3473,20 @@ const rawVocabData = [
         }
 
         // ==========================================
+        // ADD MODE TOGGLE
+        // ==========================================
+        var addMode = 'ai';
+        function setAddMode(mode) {
+            addMode = mode;
+            document.getElementById('ai-mode-fields').classList.toggle('hidden', mode !== 'ai');
+            document.getElementById('manual-mode-fields').classList.toggle('hidden', mode !== 'manual');
+            document.getElementById('mode-ai-btn').className = mode === 'ai' ? 'text-xs px-3 py-1.5 rounded-lg font-medium bg-primary text-white transition-colors' : 'text-xs px-3 py-1.5 rounded-lg font-medium bg-slate-700 text-slate-300 hover:text-white transition-colors border border-slate-600';
+            document.getElementById('mode-manual-btn').className = mode === 'manual' ? 'text-xs px-3 py-1.5 rounded-lg font-medium bg-primary text-white transition-colors' : 'text-xs px-3 py-1.5 rounded-lg font-medium bg-slate-700 text-slate-300 hover:text-white transition-colors border border-slate-600';
+            var btnText = document.getElementById('btnText');
+            btnText.innerHTML = mode === 'ai' ? '<i class="fa-solid fa-wand-magic-sparkles"></i> เพิ่มคำศัพท์ (AI)' : '<i class="fa-solid fa-plus"></i> เพิ่มคำศัพท์';
+        }
+
+        // ==========================================
         // GEMINI AI API
         // ==========================================
         function sleep(ms) { return new Promise(function(resolve) { setTimeout(resolve, ms); }); }
@@ -3534,15 +3590,50 @@ const rawVocabData = [
             document.getElementById('addWordForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 if (!isOwner) { showToast('คุณไม่มีสิทธิ์เพิ่มคำในบัญชีนี้', 'error'); return; }
+
+                if (addMode === 'manual') {
+                    // === MANUAL MODE ===
+                    var mWord = document.getElementById('manualWord').value.trim();
+                    var mDef = document.getElementById('manualDef').value.trim();
+                    if (!mWord || !mDef) { showToast('กรุณากรอกคำศัพท์และคำแปล', 'warning'); return; }
+                    if (words.some(function(w) { return w.word.toLowerCase() === mWord.toLowerCase(); })) { showToast('คำศัพท์นี้มีอยู่ในคลังแล้ว', 'warning'); return; }
+                    var mPos = document.getElementById('manualPos').value;
+                    var mIsVerb = (mPos === 'verb');
+                    words.unshift({
+                        id: 'manual_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+                        word: mWord,
+                        phonetic: document.getElementById('manualPhonetic').value.trim(),
+                        pos: mPos,
+                        definition: mDef,
+                        example: document.getElementById('manualExample').value.trim(),
+                        exampleThai: document.getElementById('manualExampleThai').value.trim(),
+                        category: 'Manual',
+                        status: 'new',
+                        isVerb: mIsVerb,
+                        v2: '', v3: '',
+                        createdAt: Date.now()
+                    });
+                    saveWords(); renderWordList();
+                    showToast('เพิ่ม "' + mWord + '" สำเร็จ! (รวม ' + words.length + ' คำ)', 'success');
+                    document.getElementById('manualWord').value = '';
+                    document.getElementById('manualDef').value = '';
+                    document.getElementById('manualPhonetic').value = '';
+                    document.getElementById('manualExample').value = '';
+                    document.getElementById('manualExampleThai').value = '';
+                    document.getElementById('manualWord').focus();
+                    return;
+                }
+
+                // === AI MODE ===
                 var wordText = document.getElementById('wordInput').value.trim();
                 if (!wordText) return;
                 if (words.some(function(w) { return w.word.toLowerCase() === wordText.toLowerCase(); })) { showToast('คำศัพท์นี้มีอยู่ในคลังแล้ว', 'warning'); return; }
                 var apiKey = localStorage.getItem('gemini_api_key');
-                if (!apiKey) { showToast('กรุณาตั้งค่า Gemini API Key ก่อน', 'warning'); showSettingsModal(); return; }
-                var btnText = document.getElementById('btnText');
+                if (!apiKey) { showToast('ยังไม่มี API Key — สลับไปโหมด "กรอกเอง" หรือตั้งค่า API Key', 'warning'); setAddMode('manual'); return; }
+                var btnTextEl = document.getElementById('btnText');
                 var btnSpinner = document.getElementById('btnSpinner');
                 var addBtn = document.getElementById('addBtn');
-                btnText.classList.add('hidden'); btnSpinner.classList.remove('hidden');
+                btnTextEl.classList.add('hidden'); btnSpinner.classList.remove('hidden');
                 addBtn.disabled = true; addBtn.classList.add('opacity-70');
                 try {
                     var result = await callGeminiForWord(wordText, apiKey);
@@ -3551,9 +3642,19 @@ const rawVocabData = [
                         saveWords(); renderWordList();
                         showToast('เพิ่ม "' + wordText + '" สำเร็จ! (รวม ' + words.length + ' คำ)', 'success');
                         document.getElementById('wordInput').value = '';
-                    } else { showToast('ไม่สามารถแปลคำนี้ได้ ลองใหม่อีกครั้ง', 'error'); }
-                } catch (e) { console.error('AI add error:', e); showToast('เกิดข้อผิดพลาด: ' + e.message, 'error'); }
-                btnText.classList.remove('hidden'); btnSpinner.classList.add('hidden');
+                    } else { showToast('AI ไม่สามารถแปลได้ — ลองโหมด "กรอกเอง"', 'error'); }
+                } catch (e) {
+                    console.error('AI add error:', e);
+                    if (e.message.indexOf('429') !== -1) {
+                        showToast('API ถูกจำกัด — สลับไปโหมด "กรอกเอง" แทน', 'warning');
+                        setAddMode('manual');
+                        document.getElementById('manualWord').value = wordText;
+                        document.getElementById('manualWord').focus();
+                    } else {
+                        showToast('เกิดข้อผิดพลาด: ' + e.message, 'error');
+                    }
+                }
+                btnTextEl.classList.remove('hidden'); btnSpinner.classList.add('hidden');
                 addBtn.disabled = false; addBtn.classList.remove('opacity-70');
                 document.getElementById('wordInput').focus();
             });
