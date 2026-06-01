@@ -3412,6 +3412,7 @@ const rawVocabData = [
                 document.getElementById('bulk-progress-count').textContent = (i + 1) + '/' + wordsList.length;
                 document.getElementById('bulk-progress-bar').style.width = ((i + 1) / wordsList.length * 100) + '%';
                 if (words.some(function(existing) { return existing.word.toLowerCase() === w.toLowerCase(); })) { skipped++; continue; }
+                if (i > 0) await sleep(2000);
                 try {
                     var result = await callGeminiForWord(w, apiKey);
                     if (result) {
@@ -3432,7 +3433,9 @@ const rawVocabData = [
         // ==========================================
         // GEMINI AI API
         // ==========================================
-        async function callGeminiForWord(englishWord, apiKey) {
+        function sleep(ms) { return new Promise(function(resolve) { setTimeout(resolve, ms); }); }
+        async function callGeminiForWord(englishWord, apiKey, retryCount) {
+            retryCount = retryCount || 0;
             var prompt = 'For the English word "' + englishWord + '", return ONLY a valid JSON object (no markdown, no explanation) with these fields:\n' +
                 '- "definition": Thai meaning (คำแปลภาษาไทย)\n' +
                 '- "phonetic": Thai pronunciation/transliteration (คำอ่านภาษาไทย เช่น อะแบนดัน)\n' +
@@ -3445,7 +3448,13 @@ const rawVocabData = [
                 'Return ONLY the JSON object, nothing else.';
             var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + apiKey;
             var response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } }) });
-            if (!response.ok) { var errText = await response.text(); throw new Error('Gemini API error: ' + response.status); }
+            if (response.status === 429 && retryCount < 3) {
+                var waitSec = (retryCount + 1) * 5;
+                showToast('API ถูกจำกัด — รอ ' + waitSec + ' วินาทีแล้วลองใหม่...', 'warning');
+                await sleep(waitSec * 1000);
+                return callGeminiForWord(englishWord, apiKey, retryCount + 1);
+            }
+            if (!response.ok) { throw new Error('Gemini API error: ' + response.status); }
             var data = await response.json();
             var text = data.candidates[0].content.parts[0].text;
             text = text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
