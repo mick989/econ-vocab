@@ -3522,9 +3522,9 @@
                 }
                 var results = [];
                 for (var name in list) {
-                    if (list.hasOwnProperty(name) && list[name] > 0) {
+                    if (list.hasOwnProperty(name)) {
                         if (!query || name.toLowerCase().indexOf(query) !== -1) {
-                            results.push({ username: name, wordCount: list[name] });
+                            results.push({ username: name, wordCount: list[name] || 0 });
                         }
                     }
                 }
